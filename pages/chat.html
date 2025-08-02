@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Chat - ZERO</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/emoji.css">
+    <link rel="stylesheet" href="../css/comments.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <link rel="stylesheet" href="../css/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text" data-i18n="loading.initializing">Initializing System...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../index.html" data-i18n="header.home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="languages/index.html" data-i18n="header.programming"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="tools/index.html" data-i18n="header.hackingTools"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="security/index.html" data-i18n="header.cybersecurity"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="ai/index.html" data-i18n="header.ai"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="tutorials/index.html" data-i18n="header.tutorials"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="chat.html" class="active" data-i18n="header.chat"><i class="fas fa-comments"></i> Chat</a></li>
+                    <li><a href="contact.html" data-i18n="header.contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="COMMUNITY CHAT">COMMUNITY CHAT</h1>
+                <p data-i18n="chat.description">Join the hacker community and discuss topics in real-time. Share knowledge, ask questions, and connect with like-minded individuals.</p>
+                <div class="cta-buttons">
+                    <a href="#chat-section" class="btn primary-btn glow-effect" data-i18n="chat.start">Start Chatting <i class="fas fa-arrow-down"></i></a>
+                    <a href="#chat-rules" class="btn secondary-btn glow-effect" data-i18n="chat.rules">Chat Rules <i class="fas fa-list"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section id="chat-section" class="chat-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="chat.title">HACKER COMMUNITY CHAT</h2>
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-title">
+                            <i class="fas fa-terminal chat-icon"></i>
+                            <h2 data-i18n="chat.globalChat">Global Chat</h2>
+                            <span class="online-count" id="online-count">0</span>
+                        </div>
+                        <div class="chat-controls">
+                            <button class="chat-control" id="toggle-users" title="Show/Hide Users">
+                                <i class="fas fa-users"></i>
+                            </button>
+                            <button class="chat-control" id="clear-chat" title="Clear Chat (for you only)">
+                                <i class="fas fa-eraser"></i>
+                            </button>
+                            <button class="chat-control" id="toggle-sounds" title="Toggle Sound Effects">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="empty-chat">
+                            <i class="fas fa-comments empty-chat-icon"></i>
+                            <h3 class="empty-chat-title" data-i18n="chat.welcome">Welcome to ZERO Chat!</h3>
+                            <p data-i18n="chat.startConversation">Be the first to start a conversation. Messages will appear here.</p>
+                        </div>
+                    </div>
+                    <div id="reply-container" class="reply-container" style="display: none;">
+                        <div class="reply-content">
+                            <div class="reply-bar"></div>
+                            <div class="reply-text" id="reply-text"></div>
+                        </div>
+                        <button class="reply-cancel" id="cancel-reply">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="chat-input-container">
+                        <div class="chat-input-box">
+                            <textarea class="chat-input" id="chat-input" placeholder="Type your message..." data-i18n-attr="placeholder" data-i18n="chat.typePlaceholder"></textarea>
+                            <div class="chat-input-actions">
+                                <button class="input-action" id="emoji-btn" title="Insert Emoji">
+                                    <i class="fas fa-smile"></i>
+                                </button>
+                                <button class="input-action" id="image-btn" title="Upload Image">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <input type="file" id="image-upload" style="display: none;" accept="image/*">
+                            </div>
+                        </div>
+                        <button class="send-btn" id="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Chat Rules Section -->
+        <section id="chat-rules" class="chat-rules">
+            <div class="container">
+                <h2 class="section-title" data-i18n="chat.rulesTitle">CHAT RULES & GUIDELINES</h2>
+                <div class="rules-container">
+                    <div class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 data-i18n="chat.rule1Title">Respect Other Users</h3>
+                            <p data-i18n="chat.rule1Description">Be respectful to other users. Harassment, hate speech, and personal attacks will not be tolerated.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 data-i18n="chat.rule2Title">No Illegal Activities</h3>
+                            <p data-i18n="chat.rule2Description">Do not discuss illegal activities or share illegal content. This platform is for educational purposes only.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 data-i18n="chat.rule3Title">Protect Your Privacy</h3>
+                            <p data-i18n="chat.rule3Description">Do not share personal information in the chat. Your chat ID is randomly generated for your privacy.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 data-i18n="chat.rule4Title">No Spamming</h3>
+                            <p data-i18n="chat.rule4Description">Avoid spamming the chat with repeated messages, excessive emojis, or irrelevant content.</p>
+                        </div>
+                    </div>
+                    <div class="rule-item">
+                        <div class="rule-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="rule-content">
+                            <h3 data-i18n="chat.rule5Title">English and Arabic Languages</h3>
+                            <p data-i18n="chat.rule5Description">Please use either English or Arabic in the chat for better communication with all users.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Emoji Picker (hidden by default) -->
+        <div class="chat-emoji-picker" id="emoji-picker" style="display: none;"></div>
+        
+        <!-- Image Overlay (hidden by default) -->
+        <div class="image-overlay" id="image-overlay" style="display: none;">
+            <img id="overlay-image" src="" alt="Enlarged image">
+            <button class="close-overlay" id="close-overlay">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p data-i18n="footer.resource">The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.navigation">Navigation</h3>
+                        <ul>
+                            <li><a href="../index.html" data-i18n="header.home">Home</a></li>
+                            <li><a href="languages/index.html" data-i18n="header.programming">Programming</a></li>
+                            <li><a href="tools/index.html" data-i18n="header.hackingTools">Hacking Tools</a></li>
+                            <li><a href="security/index.html" data-i18n="header.cybersecurity">Cybersecurity</a></li>
+                            <li><a href="ai/index.html" data-i18n="header.ai">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.resources">Resources</h3>
+                        <ul>
+                            <li><a href="tutorials/index.html" data-i18n="header.tutorials">Tutorials</a></li>
+                            <li><a href="articles/index.html">Articles</a></li>
+                            <li><a href="downloads/index.html">Downloads</a></li>
+                            <li><a href="forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.contact">Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-i18n="header.contact">Contact Form</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/emoji.js"></script>
+    <script src="../js/comments.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chat Variables
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendBtn = document.getElementById('send-btn');
+            const onlineCount = document.getElementById('online-count');
+            const clearChatBtn = document.getElementById('clear-chat');
+            const toggleSoundsBtn = document.getElementById('toggle-sounds');
+            const emojiBtn = document.getElementById('emoji-btn');
+            const emojiPicker = document.getElementById('emoji-picker');
+            const imageBtn = document.getElementById('image-btn');
+            const imageUpload = document.getElementById('image-upload');
+            const imageOverlay = document.getElementById('image-overlay');
+            const overlayImage = document.getElementById('overlay-image');
+            const closeOverlay = document.getElementById('close-overlay');
+            const replyContainer = document.getElementById('reply-container');
+            const replyText = document.getElementById('reply-text');
+            const cancelReply = document.getElementById('cancel-reply');
+            
+            // User Identification
+            let userId = localStorage.getItem('chat_user_id');
+            if (!userId) {
+                userId = 'user_' + Math.floor(Math.random() * 100000);
+                localStorage.setItem('chat_user_id', userId);
+            }
+            
+            // Chat Settings
+            let soundsEnabled = localStorage.getItem('chat_sounds') !== 'disabled';
+            let currentReply = null;
+            const emojis = ['😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '😊', '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚', '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🤩', '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁', '☹️', '😣', '😖', '😫', '😩', '🥺', '😢', '😭', '😤', '😠', '😡', '🤬', '🤯', '😳', '🥵', '🥶', '😱', '😨', '😰', '😥', '😓', '🤗', '🤔', '🤭', '🤫', '🤥', '😶', '😐', '😑', '😬', '🙄', '😯', '😦', '😧', '😮', '😲', '🥱', '😴', '🤤', '😪', '😵', '🤐', '🥴', '🤢', '🤮', '🤧', '😷', '🤒', '🤕', '🤑', '🤠', '💯', '👍', '👎', '👏', '🙌', '👋', '🤝', '👀', '💪', '🧠', '❤️', '🔥', '💯'];
+            
+            // Initialize Chat
+            initChat();
+            
+            function initChat() {
+                // Clear empty chat message when real messages arrive
+                chatMessages.addEventListener('DOMNodeInserted', function(e) {
+                    if (e.target.classList && (e.target.classList.contains('message') || e.target.classList.contains('system-message'))) {
+                        const emptyChat = document.querySelector('.empty-chat');
+                        if (emptyChat) {
+                            emptyChat.remove();
+                        }
+                    }
+                });
+                
+                // Initialize emoji picker
+                initEmojiPicker();
+                
+                // Load mock messages (for demo)
+                loadMockMessages();
+                
+                // Set online count (simulated)
+                updateOnlineCount();
+                
+                // Event listeners
+                chatInput.addEventListener('input', validateInput);
+                chatInput.addEventListener('keydown', handleKeyPress);
+                sendBtn.addEventListener('click', sendMessage);
+                clearChatBtn.addEventListener('click', clearChat);
+                toggleSoundsBtn.addEventListener('click', toggleSounds);
+                emojiBtn.addEventListener('click', toggleEmojiPicker);
+                imageBtn.addEventListener('click', () => imageUpload.click());
+                imageUpload.addEventListener('change', uploadImage);
+                closeOverlay.addEventListener('click', () => imageOverlay.style.display = 'none');
+                cancelReply.addEventListener('click', cancelReplyMode);
+                document.addEventListener('click', closeEmojiPicker);
+                
+                // Update sound icon based on saved preference
+                updateSoundIcon();
+                
+                // Simulate typing indicator occasionally
+                setInterval(simulateTypingIndicator, 20000);
+            }
+            
+            function validateInput() {
+                sendBtn.disabled = chatInput.value.trim() === '';
+            }
+            
+            function handleKeyPress(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    if (!sendBtn.disabled) {
+                        sendMessage();
+                    }
+                }
+            }
+            
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message === '') return;
+                
+                // Create message object
+                const messageObj = {
+                    id: generateMessageId(),
+                    userId: userId,
+                    username: userId,
+                    text: message,
+                    timestamp: new Date().getTime(),
+                    replyTo: currentReply
+                };
+                
+                // Add message to chat
+                addMessageToChat(messageObj, true);
+                
+                // Clear input and reply
+                chatInput.value = '';
+                cancelReplyMode();
+                validateInput();
+                
+                // Play send sound
+                playSound('send');
+                
+                // Simulate response after a delay
+                if (message.toLowerCase().includes('hello') || message.toLowerCase().includes('hi')) {
+                    simulateResponse("Hello! How can I help you today?");
+                } else if (message.toLowerCase().includes('tool') || message.toLowerCase().includes('hack')) {
+                    simulateResponse("Check out our hacking tools section for various security tools!");
+                }
+            }
+            
+            function addMessageToChat(message, isOutgoing = false) {
+                const messageEl = document.createElement('div');
+                messageEl.classList.add('message');
+                messageEl.classList.add(isOutgoing ? 'outgoing' : 'incoming');
+                messageEl.dataset.messageId = message.id;
+                
+                // Create avatar
+                const avatar = document.createElement('div');
+                avatar.classList.add('message-avatar');
+                avatar.textContent = message.username.substring(0, 2).toUpperCase();
+                
+                // Create message content
+                const content = document.createElement('div');
+                content.classList.add('message-content');
+                
+                // If replying to message, show the replied message
+                if (message.replyTo) {
+                    messageEl.classList.add('replied-to');
+                    const repliedMessage = document.createElement('div');
+                    repliedMessage.classList.add('replied-message');
+                    
+                    const repliedUser = document.createElement('span');
+                    repliedUser.classList.add('replied-user');
+                    repliedUser.textContent = message.replyTo.username;
+                    
+                    repliedMessage.appendChild(repliedUser);
+                    repliedMessage.appendChild(document.createTextNode(message.replyTo.text.length > 50 ? message.replyTo.text.substring(0, 50) + '...' : message.replyTo.text));
+                    
+                    content.appendChild(repliedMessage);
+                }
+                
+                // Add username for incoming messages
+                if (!isOutgoing) {
+                    const username = document.createElement('span');
+                    username.classList.add('message-username');
+                    username.textContent = message.username;
+                    content.appendChild(username);
+                }
+                
+                // Process message text for mentions
+                let messageText = message.text;
+                messageText = messageText.replace(/\/(to|mention) (user_\d+)/gi, '<span class="mention">$2</span>');
+                
+                // Create message text
+                const text = document.createElement('p');
+                text.classList.add('message-text');
+                
+                // Check if message contains an image
+                if (message.image) {
+                    const img = document.createElement('img');
+                    img.classList.add('message-image');
+                    img.src = message.image;
+                    img.alt = 'Shared image';
+                    img.addEventListener('click', () => showImageOverlay(message.image));
+                    text.appendChild(img);
+                } else {
+                    text.innerHTML = messageText;
+                }
+                
+                // Add message metadata
+                const meta = document.createElement('div');
+                meta.classList.add('message-meta');
+                
+                const time = document.createElement('span');
+                time.classList.add('message-time');
+                time.textContent = formatTime(message.timestamp);
+                
+                const actions = document.createElement('div');
+                actions.classList.add('message-actions');
+                
+                const replyButton = document.createElement('button');
+                replyButton.classList.add('message-action');
+                replyButton.title = 'Reply';
+                replyButton.innerHTML = '<i class="fas fa-reply"></i>';
+                replyButton.addEventListener('click', () => replyToMessage(message));
+                
+                actions.appendChild(replyButton);
+                meta.appendChild(time);
+                meta.appendChild(actions);
+                
+                content.appendChild(text);
+                content.appendChild(meta);
+                
+                messageEl.appendChild(avatar);
+                messageEl.appendChild(content);
+                
+                chatMessages.appendChild(messageEl);
+                scrollToBottom();
+            }
+            
+            function addSystemMessage(text) {
+                const messageEl = document.createElement('div');
+                messageEl.classList.add('system-message');
+                messageEl.textContent = text;
+                
+                chatMessages.appendChild(messageEl);
+                scrollToBottom();
+            }
+            
+            function replyToMessage(message) {
+                currentReply = {
+                    id: message.id,
+                    username: message.username,
+                    text: message.text
+                };
+                
+                replyText.textContent = `${message.username}: ${message.text.substring(0, 50)}${message.text.length > 50 ? '...' : ''}`;
+                replyContainer.style.display = 'flex';
+                chatInput.focus();
+            }
+            
+            function cancelReplyMode() {
+                currentReply = null;
+                replyContainer.style.display = 'none';
+            }
+            
+            function clearChat() {
+                while (chatMessages.firstChild) {
+                    chatMessages.removeChild(chatMessages.firstChild);
+                }
+                
+                // Add empty chat message
+                const emptyChat = document.createElement('div');
+                emptyChat.classList.add('empty-chat');
+                emptyChat.innerHTML = `
+                    <i class="fas fa-comments empty-chat-icon"></i>
+                    <h3 class="empty-chat-title">Chat cleared!</h3>
+                    <p>Your chat history has been cleared locally.</p>
+                `;
+                chatMessages.appendChild(emptyChat);
+            }
+            
+            function toggleSounds() {
+                soundsEnabled = !soundsEnabled;
+                localStorage.setItem('chat_sounds', soundsEnabled ? 'enabled' : 'disabled');
+                updateSoundIcon();
+                
+                // Show notification
+                showChatNotification(soundsEnabled ? 'Sound effects enabled' : 'Sound effects disabled');
+            }
+            
+            function updateSoundIcon() {
+                const icon = toggleSoundsBtn.querySelector('i');
+                icon.className = soundsEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            }
+            
+            function playSound(type) {
+                if (!soundsEnabled) return;
+                
+                // Implement sound playing here (for real implementation)
+                console.log(`Playing ${type} sound`);
+            }
+            
+            function initEmojiPicker() {
+                // Populate emoji picker
+                emojis.forEach(emoji => {
+                    const emojiEl = document.createElement('div');
+                    emojiEl.classList.add('emoji-item');
+                    emojiEl.textContent = emoji;
+                    emojiEl.addEventListener('click', () => {
+                        insertEmoji(emoji);
+                        toggleEmojiPicker();
+                    });
+                    emojiPicker.appendChild(emojiEl);
+                });
+            }
+            
+            function toggleEmojiPicker(e) {
+                if (e) e.stopPropagation();
+                
+                if (emojiPicker.style.display === 'none' || emojiPicker.style.display === '') {
+                    emojiPicker.style.display = 'grid';
+                } else {
+                    emojiPicker.style.display = 'none';
+                }
+            }
+            
+            function closeEmojiPicker(e) {
+                if (emojiPicker.style.display === 'grid' && e.target !== emojiBtn && !emojiPicker.contains(e.target)) {
+                    emojiPicker.style.display = 'none';
+                }
+            }
+            
+            function insertEmoji(emoji) {
+                const cursorPos = chatInput.selectionStart;
+                const textBefore = chatInput.value.substring(0, cursorPos);
+                const textAfter = chatInput.value.substring(cursorPos);
+                
+                chatInput.value = textBefore + emoji + textAfter;
+                chatInput.selectionStart = cursorPos + emoji.length;
+                chatInput.selectionEnd = cursorPos + emoji.length;
+                chatInput.focus();
+                validateInput();
+            }
+            
+            function uploadImage(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const messageObj = {
+                            id: generateMessageId(),
+                            userId: userId,
+                            username: userId,
+                            text: 'Shared an image:',
+                            image: event.target.result,
+                            timestamp: new Date().getTime(),
+                            replyTo: currentReply
+                        };
+                        
+                        addMessageToChat(messageObj, true);
+                        cancelReplyMode();
+                        playSound('send');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    showChatNotification('Only image files are allowed');
+                }
+                
+                // Clear the input
+                e.target.value = '';
+            }
+            
+            function showImageOverlay(src) {
+                overlayImage.src = src;
+                imageOverlay.style.display = 'flex';
+            }
+            
+            function showChatNotification(text) {
+                const notification = document.createElement('div');
+                notification.classList.add('chat-notification');
+                notification.innerHTML = `<i class="fas fa-info-circle"></i> ${text}`;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            function showTypingIndicator(username) {
+                // Remove existing typing indicator first
+                removeTypingIndicator();
+                
+                const indicator = document.createElement('div');
+                indicator.classList.add('typing-indicator');
+                indicator.id = 'typing-indicator';
+                indicator.innerHTML = `
+                    <span>${username} is typing</span>
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                `;
+                
+                chatMessages.appendChild(indicator);
+                scrollToBottom();
+                
+                // Auto-remove after a few seconds
+                setTimeout(removeTypingIndicator, 3000);
+            }
+            
+            function removeTypingIndicator() {
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+            }
+            
+            function simulateTypingIndicator() {
+                const usernames = ['user_12345', 'user_67890', 'user_54321'];
+                const randomUser = usernames[Math.floor(Math.random() * usernames.length)];
+                
+                // 30% chance to show typing indicator
+                if (Math.random() < 0.3) {
+                    showTypingIndicator(randomUser);
+                }
+            }
+            
+            function simulateResponse(text) {
+                // Show typing indicator
+                showTypingIndicator('user_12345');
+                
+                // Send message after a delay
+                setTimeout(() => {
+                    const messageObj = {
+                        id: generateMessageId(),
+                        userId: 'user_12345',
+                        username: 'user_12345',
+                        text: text,
+                        timestamp: new Date().getTime()
+                    };
+                    
+                    addMessageToChat(messageObj);
+                    playSound('receive');
+                }, 2000);
+            }
+            
+            function updateOnlineCount() {
+                // Simulate random number of online users between 5 and 15
+                const randomCount = Math.floor(Math.random() * 10) + 5;
+                onlineCount.textContent = randomCount;
+            }
+            
+            function scrollToBottom() {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function formatTime(timestamp) {
+                const date = new Date(timestamp);
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            
+            function generateMessageId() {
+                return 'msg_' + Math.random().toString(36).substring(2, 15);
+            }
+            
+            function loadMockMessages() {
+                const mockMessages = [
+                    {
+                        id: 'msg_1',
+                        userId: 'user_12345',
+                        username: 'user_12345',
+                        text: 'Welcome to the ZERO hacking community chat! Feel free to discuss cybersecurity topics and share knowledge.',
+                        timestamp: new Date().getTime() - 3600000
+                    },
+                    {
+                        id: 'msg_2',
+                        userId: 'user_67890',
+                        username: 'user_67890',
+                        text: 'Hey everyone! Has anyone tried the new cryptography tools in the interactive section?',
+                        timestamp: new Date().getTime() - 1800000
+                    },
+                    {
+                        id: 'msg_3',
+                        userId: 'user_12345',
+                        username: 'user_12345',
+                        text: 'Yes, the JWT decoder is pretty useful for analyzing web tokens.',
+                        timestamp: new Date().getTime() - 1700000,
+                        replyTo: {
+                            id: 'msg_2',
+                            username: 'user_67890',
+                            text: 'Hey everyone! Has anyone tried the new cryptography tools in the interactive section?'
+                        }
+                    },
+                    {
+                        id: 'msg_4',
+                        userId: 'user_54321',
+                        username: 'user_54321',
+                        text: 'I just joined this platform. Looking forward to learning from everyone here!',
+                        timestamp: new Date().getTime() - 900000
+                    },
+                    {
+                        id: 'msg_5',
+                        userId: 'user_12345',
+                        username: 'user_12345',
+                        text: '/mention user_54321 Welcome! Feel free to check out the tutorials section for beginners.',
+                        timestamp: new Date().getTime() - 800000
+                    }
+                ];
+                
+                // Add system message
+                addSystemMessage('Welcome to ZERO Chat! Messages are stored locally for demo purposes.');
+                
+                // Add mock messages
+                mockMessages.forEach(message => {
+                    addMessageToChat(message, message.userId === userId);
+                });
+            }
+        });
+    </script>
+</body>
+</html> 

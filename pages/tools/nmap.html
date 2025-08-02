@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Complete guide to Nmap network discovery and security auditing">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="index.html" class="active"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="tool-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="NMAP">NMAP</h1>
+                <p>Network discovery and security auditing utility for network exploration and security assessment.</p>
+                <div class="cta-buttons">
+                    <a href="#installation" class="btn primary-btn glow-effect">Installation <i class="fas fa-download"></i></a>
+                    <a href="#usage" class="btn secondary-btn glow-effect">Usage Guide <i class="fas fa-book"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="installation" class="installation-guide">
+            <h2 class="section-title">INSTALLATION GUIDE</h2>
+            
+            <div class="installation-methods">
+                <div class="method-card">
+                    <h3><i class="fab fa-linux"></i> Linux Installation</h3>
+                    <div class="code-block">
+                        <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install nmap
+
+# CentOS/RHEL
+sudo yum install nmap
+
+# Arch Linux
+sudo pacman -S nmap
+
+# Compile from source
+git clone https://github.com/nmap/nmap.git
+cd nmap
+./configure
+make
+sudo make install</code></pre>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3><i class="fab fa-windows"></i> Windows Installation</h3>
+                    <div class="code-block">
+                        <pre><code># Download from official website
+https://nmap.org/download.html
+
+# Or use Chocolatey
+choco install nmap
+
+# Or use winget
+winget install Nmap.Nmap
+
+# Install Npcap for packet capture
+# Download from https://npcap.com/</code></pre>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3><i class="fab fa-apple"></i> macOS Installation</h3>
+                    <div class="code-block">
+                        <pre><code># Using Homebrew
+brew install nmap
+
+# Or download from official website
+https://nmap.org/download.html
+
+# Install XQuartz if needed for GUI
+brew install --cask xquartz</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="usage" class="usage-guide">
+            <h2 class="section-title">USAGE GUIDE</h2>
+            
+            <div class="usage-steps">
+                <div class="step-card">
+                    <h3>Step 1: Basic Scanning</h3>
+                    <div class="code-block">
+                        <pre><code># Basic syntax
+nmap [options] target
+
+# Scan single host
+nmap 192.168.1.1
+
+# Scan multiple hosts
+nmap 192.168.1.1 192.168.1.2 192.168.1.3
+
+# Scan network range
+nmap 192.168.1.0/24
+
+# Scan specific ports
+nmap -p 80,443,22 192.168.1.1
+
+# Scan all ports
+nmap -p- 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3>Step 2: Scan Types</h3>
+                    <div class="code-block">
+                        <pre><code># TCP SYN scan (default)
+nmap -sS 192.168.1.1
+
+# TCP connect scan
+nmap -sT 192.168.1.1
+
+# UDP scan
+nmap -sU 192.168.1.1
+
+# Ping scan
+nmap -sn 192.168.1.0/24
+
+# Service detection
+nmap -sV 192.168.1.1
+
+# OS detection
+nmap -O 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3>Step 3: Output Formats</h3>
+                    <div class="code-block">
+                        <pre><code># Normal output
+nmap 192.168.1.1
+
+# Verbose output
+nmap -v 192.168.1.1
+
+# Save to file
+nmap -oN output.txt 192.168.1.1
+
+# XML output
+nmap -oX output.xml 192.168.1.1
+
+# Grepable output
+nmap -oG output.grep 192.168.1.1
+
+# All formats
+nmap -oA output 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3>Step 4: Advanced Options</h3>
+                    <div class="code-block">
+                        <pre><code># Timing templates
+nmap -T0 192.168.1.1  # Paranoid
+nmap -T1 192.168.1.1  # Sneaky
+nmap -T2 192.168.1.1  # Polite
+nmap -T3 192.168.1.1  # Normal
+nmap -T4 192.168.1.1  # Aggressive
+nmap -T5 192.168.1.1  # Insane
+
+# Custom timing
+nmap --min-rate 1000 192.168.1.1
+nmap --max-rate 100 192.168.1.1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="scan-types">
+            <h2 class="section-title">SCAN TYPES</h2>
+            
+            <div class="scan-types-grid">
+                <div class="scan-type">
+                    <h3><i class="fas fa-sync"></i> TCP SYN Scan (-sS)</h3>
+                    <p>Default scan type that sends SYN packets and analyzes responses.</p>
+                    <div class="code-block">
+                        <pre><code># SYN scan (default)
+nmap -sS 192.168.1.1
+
+# SYN scan with specific ports
+nmap -sS -p 22,80,443 192.168.1.1
+
+# SYN scan with service detection
+nmap -sS -sV 192.168.1.1
+
+# Advantages:
+# - Fast and stealthy
+# - Doesn't complete TCP handshake
+# - Less likely to be logged
+
+# Disadvantages:
+# - Requires root/administrator privileges
+# - May be blocked by firewalls</code></pre>
+                    </div>
+                </div>
+
+                <div class="scan-type">
+                    <h3><i class="fas fa-handshake"></i> TCP Connect Scan (-sT)</h3>
+                    <p>Completes the full TCP handshake to determine port status.</p>
+                    <div class="code-block">
+                        <pre><code># Connect scan
+nmap -sT 192.168.1.1
+
+# Connect scan with service detection
+nmap -sT -sV 192.168.1.1
+
+# Connect scan with OS detection
+nmap -sT -O 192.168.1.1
+
+# Advantages:
+# - No special privileges required
+# - More reliable results
+# - Works through most firewalls
+
+# Disadvantages:
+# - Slower than SYN scan
+# - More likely to be logged
+# - Completes full connection</code></pre>
+                    </div>
+                </div>
+
+                <div class="scan-type">
+                    <h3><i class="fas fa-wifi"></i> UDP Scan (-sU)</h3>
+                    <p>Scans UDP ports to identify open UDP services.</p>
+                    <div class="code-block">
+                        <pre><code># UDP scan
+nmap -sU 192.168.1.1
+
+# UDP scan with common ports
+nmap -sU -p 53,67,68,69,123,161,162 192.168.1.1
+
+# UDP scan with service detection
+nmap -sU -sV 192.168.1.1
+
+# Advantages:
+# - Discovers UDP services
+# - Useful for DNS, DHCP, SNMP
+
+# Disadvantages:
+# - Very slow
+# - Unreliable results
+# - Many false positives</code></pre>
+                    </div>
+                </div>
+
+                <div class="scan-type">
+                    <h3><i class="fas fa-ping"></i> Ping Scan (-sn)</h3>
+                    <p>Discovers live hosts without port scanning.</p>
+                    <div class="code-block">
+                        <pre><code># Ping scan
+nmap -sn 192.168.1.0/24
+
+# Ping scan with different methods
+nmap -sn -PE -PP -PS21,22,23,25,80,443 192.168.1.0/24
+
+# Ping scan with traceroute
+nmap -sn --traceroute 192.168.1.0/24
+
+# Advantages:
+# - Fast host discovery
+# - Network mapping
+# - Minimal network impact
+
+# Disadvantages:
+# - No port information
+# - May miss hosts blocking ICMP</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="service-detection">
+            <h2 class="section-title">SERVICE DETECTION</h2>
+            
+            <div class="detection-methods">
+                <div class="detection-method">
+                    <h3><i class="fas fa-search"></i> Version Detection (-sV)</h3>
+                    <p>Determine service and version information for open ports.</p>
+                    <div class="code-block">
+                        <pre><code># Basic version detection
+nmap -sV 192.168.1.1
+
+# Version detection with intensity
+nmap -sV --version-intensity 5 192.168.1.1
+
+# Version detection with light intensity
+nmap -sV --version-intensity 0 192.168.1.1
+
+# Version detection with all intensity
+nmap -sV --version-intensity 9 192.168.1.1
+
+# Version detection with specific ports
+nmap -sV -p 22,80,443 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="detection-method">
+                    <h3><i class="fas fa-desktop"></i> OS Detection (-O)</h3>
+                    <p>Detect the operating system running on target hosts.</p>
+                    <div class="code-block">
+                        <pre><code># OS detection
+nmap -O 192.168.1.1
+
+# OS detection with version detection
+nmap -O -sV 192.168.1.1
+
+# OS detection with aggressive timing
+nmap -O -T4 192.168.1.1
+
+# OS detection with maximum effort
+nmap -O --osscan-guess 192.168.1.1
+
+# OS detection with fingerprint submission
+nmap -O --fuzzy 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="detection-method">
+                    <h3><i class="fas fa-script"></i> Script Scanning (-sC)</h3>
+                    <p>Run default NSE scripts for additional information gathering.</p>
+                    <div class="code-block">
+                        <pre><code># Default script scan
+nmap -sC 192.168.1.1
+
+# Script scan with version detection
+nmap -sC -sV 192.168.1.1
+
+# Specific script categories
+nmap --script=auth 192.168.1.1
+nmap --script=default 192.168.1.1
+nmap --script=discovery 192.168.1.1
+nmap --script=vuln 192.168.1.1
+
+# Individual scripts
+nmap --script=http-title 192.168.1.1
+nmap --script=ssl-cert 192.168.1.1
+nmap --script=smb-enum-shares 192.168.1.1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="nse-scripts">
+            <h2 class="section-title">NSE SCRIPTS</h2>
+            
+            <div class="script-categories">
+                <div class="script-category">
+                    <h3><i class="fas fa-shield-alt"></i> Auth Scripts</h3>
+                    <p>Scripts for testing authentication and authorization.</p>
+                    <div class="code-block">
+                        <pre><code># Run all auth scripts
+nmap --script=auth 192.168.1.1
+
+# Specific auth scripts
+nmap --script=auth-brute 192.168.1.1
+nmap --script=ssh-brute 192.168.1.1
+nmap --script=ftp-anon 192.168.1.1
+nmap --script=smb-enum-users 192.168.1.1
+
+# Brute force with wordlist
+nmap --script=ssh-brute --script-args userdb=users.txt,passdb=passwords.txt 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-category">
+                    <h3><i class="fas fa-search"></i> Discovery Scripts</h3>
+                    <p>Scripts for network and service discovery.</p>
+                    <div class="code-block">
+                        <pre><code># Run all discovery scripts
+nmap --script=discovery 192.168.1.1
+
+# Specific discovery scripts
+nmap --script=dns-brute 192.168.1.1
+nmap --script=snmp-info 192.168.1.1
+nmap --script=smb-enum-shares 192.168.1.1
+nmap --script=http-enum 192.168.1.1
+
+# DNS enumeration
+nmap --script=dns-brute --script-args dns-brute.domain=example.com 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-category">
+                    <h3><i class="fas fa-bug"></i> Vuln Scripts</h3>
+                    <p>Scripts for vulnerability assessment and testing.</p>
+                    <div class="code-block">
+                        <pre><code># Run all vulnerability scripts
+nmap --script=vuln 192.168.1.1
+
+# Specific vulnerability scripts
+nmap --script=vulners 192.168.1.1
+nmap --script=ssl-heartbleed 192.168.1.1
+nmap --script=smb-vuln-ms17-010 192.168.1.1
+nmap --script=http-vuln-cve2017-5638 192.168.1.1
+
+# Vulnerability database
+nmap --script=vulners --script-args vulners.showall 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-category">
+                    <h3><i class="fas fa-globe"></i> HTTP Scripts</h3>
+                    <p>Scripts for web application and HTTP service analysis.</p>
+                    <div class="code-block">
+                        <pre><code># HTTP information gathering
+nmap --script=http-title 192.168.1.1
+nmap --script=http-headers 192.168.1.1
+nmap --script=http-enum 192.168.1.1
+nmap --script=http-robots.txt 192.168.1.1
+
+# Web application testing
+nmap --script=http-vuln-* 192.168.1.1
+nmap --script=http-wordpress-enum 192.168.1.1
+nmap --script=http-joomla-enum 192.168.1.1
+
+# SSL/TLS testing
+nmap --script=ssl-cert 192.168.1.1
+nmap --script=ssl-enum-ciphers 192.168.1.1
+nmap --script=ssl-heartbleed 192.168.1.1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="output-formats">
+            <h2 class="section-title">OUTPUT FORMATS</h2>
+            
+            <div class="output-formats-grid">
+                <div class="output-format">
+                    <h3><i class="fas fa-file-text"></i> Normal Output (-oN)</h3>
+                    <p>Human-readable output format for easy analysis.</p>
+                    <div class="code-block">
+                        <pre><code># Normal output
+nmap -oN scan_results.txt 192.168.1.1
+
+# Normal output with verbose
+nmap -v -oN scan_results.txt 192.168.1.1
+
+# Normal output with all options
+nmap -sS -sV -O -oN scan_results.txt 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="output-format">
+                    <h3><i class="fas fa-file-code"></i> XML Output (-oX)</h3>
+                    <p>Structured XML format for programmatic processing.</p>
+                    <div class="code-block">
+                        <pre><code># XML output
+nmap -oX scan_results.xml 192.168.1.1
+
+# XML output with stylesheet
+nmap -oX scan_results.xml --stylesheet=nmap.xsl 192.168.1.1
+
+# XML output for web display
+nmap -oX scan_results.xml --webxml 192.168.1.1</code></pre>
+                    </div>
+                </div>
+
+                <div class="output-format">
+                    <h3><i class="fas fa-file-alt"></i> Grepable Output (-oG)</h3>
+                    <p>Simple format for text processing and filtering.</p>
+                    <div class="code-block">
+                        <pre><code># Grepable output
+nmap -oG scan_results.grep 192.168.1.1
+
+# Grepable output with specific ports
+nmap -p 22,80,443 -oG scan_results.grep 192.168.1.1
+
+# Process grepable output
+grep "open" scan_results.grep
+grep "22/open" scan_results.grep</code></pre>
+                    </div>
+                </div>
+
+                <div class="output-format">
+                    <h3><i class="fas fa-folder"></i> All Formats (-oA)</h3>
+                    <p>Generate all output formats simultaneously.</p>
+                    <div class="code-block">
+                        <pre><code># All output formats
+nmap -oA scan_results 192.168.1.1
+
+# This creates:
+# scan_results.nmap (normal)
+# scan_results.xml (XML)
+# scan_results.gnmap (grepable)
+
+# All formats with custom basename
+nmap -oA my_scan 192.168.1.1</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="best-practices">
+            <h2 class="section-title">BEST PRACTICES</h2>
+            
+            <div class="practices-list">
+                <div class="practice-item">
+                    <h3><i class="fas fa-shield-alt"></i> Legal and Ethical Use</h3>
+                    <p>Always obtain proper authorization before scanning any network. Only scan systems you own or have explicit permission to test.</p>
+                </div>
+
+                <div class="practice-item">
+                    <h3><i class="fas fa-clock"></i> Timing Considerations</h3>
+                    <p>Use appropriate timing templates to avoid overwhelming target systems and to minimize detection by security systems.</p>
+                </div>
+
+                <div class="practice-item">
+                    <h3><i class="fas fa-save"></i> Documentation</h3>
+                    <p>Always save scan results and document your scanning methodology for future reference and compliance purposes.</p>
+                </div>
+
+                <div class="practice-item">
+                    <h3><i class="fas fa-tools"></i> Script Selection</h3>
+                    <p>Choose NSE scripts carefully based on your objectives and the target environment to avoid unnecessary network traffic.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../languages/index.html">Programming</a></li>
+                        <li><a href="index.html">Hacking Tools</a></li>
+                        <li><a href="../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="../articles/index.html">Articles</a></li>
+                        <li><a href="../downloads/index.html">Downloads</a></li>
+                        <li><a href="../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/terminal.js"></script>
+</body>
+</html> 

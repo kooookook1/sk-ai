@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorials - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Step-by-step tutorials on programming, hacking, cybersecurity, and more - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text">Loading Tutorials...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../tutorials/index.html" class="active"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="TUTORIALS HUB">TUTORIALS HUB</h1>
+                <p>Step-by-step guides to master programming, hacking, cybersecurity, and more.</p>
+                <div class="cta-buttons">
+                    <a href="#tutorial-categories" class="btn primary-btn glow-effect">Browse Categories <i class="fas fa-arrow-down"></i></a>
+                    <a href="#featured-tutorials" class="btn secondary-btn glow-effect">Featured Tutorials <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Tutorial Categories -->
+        <section id="tutorial-categories" class="tutorial-categories">
+            <h2 class="section-title">TUTORIAL CATEGORIES</h2>
+            <div class="categories-grid">
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-code"></i></div>
+                    <h3>Programming</h3>
+                    <p>Learn various programming languages and development techniques.</p>
+                    <span class="tooltip-text">Tutorials on Python, JavaScript, Java, C++, and more!</span>
+                    <a href="categories/programming.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3>Ethical Hacking</h3>
+                    <p>Master ethical hacking techniques and penetration testing.</p>
+                    <span class="tooltip-text">Learn network hacking, web app security, and more!</span>
+                    <a href="categories/ethical-hacking.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Cybersecurity</h3>
+                    <p>Learn to protect systems, networks, and data from digital attacks.</p>
+                    <span class="tooltip-text">Tutorials on security fundamentals, threat detection, and defense!</span>
+                    <a href="categories/cybersecurity.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Dive into artificial intelligence and machine learning concepts.</p>
+                    <span class="tooltip-text">Learn neural networks, NLP, computer vision, and more!</span>
+                    <a href="categories/ai-ml.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Development</h3>
+                    <p>Build applications for iOS, Android, and cross-platform.</p>
+                    <span class="tooltip-text">Tutorials on Swift, Kotlin, React Native, and Flutter!</span>
+                    <a href="categories/mobile-dev.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-server"></i></div>
+                    <h3>DevOps & Cloud</h3>
+                    <p>Learn about continuous integration, deployment, and cloud services.</p>
+                    <span class="tooltip-text">Tutorials on Docker, Kubernetes, AWS, Azure, and more!</span>
+                    <a href="categories/devops-cloud.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-database"></i></div>
+                    <h3>Databases</h3>
+                    <p>Master database design, management, and optimization.</p>
+                    <span class="tooltip-text">Learn SQL, NoSQL, database security, and more!</span>
+                    <a href="categories/databases.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Build modern, responsive, and secure web applications.</p>
+                    <span class="tooltip-text">Tutorials on HTML/CSS, JavaScript frameworks, backend development!</span>
+                    <a href="categories/web-dev.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Tutorials -->
+        <section id="featured-tutorials" class="featured-tutorials">
+            <h2 class="section-title">FEATURED TUTORIALS</h2>
+            <div class="tutorials-grid">
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="../../images/tutorials/web-hacking.jpg" alt="Web Application Hacking Tutorial">
+                        <div class="tutorial-level advanced">Advanced</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>Web Application Hacking Masterclass</h3>
+                        <p>Learn to identify and exploit common web vulnerabilities like XSS, CSRF, SQL injection, and more.</p>
+                        <div class="tutorial-meta">
+                            <span><i class="fas fa-clock"></i> 5 Hours</span>
+                            <span><i class="fas fa-user-graduate"></i> 8,200+ Students</span>
+                        </div>
+                        <a href="web-hacking-masterclass.html" class="btn primary-btn">Start Learning <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="../../images/tutorials/python-ml.jpg" alt="Python Machine Learning Tutorial">
+                        <div class="tutorial-level intermediate">Intermediate</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>Python for Machine Learning</h3>
+                        <p>Master the fundamentals of machine learning using Python, scikit-learn, and TensorFlow.</p>
+                        <div class="tutorial-meta">
+                            <span><i class="fas fa-clock"></i> 8 Hours</span>
+                            <span><i class="fas fa-user-graduate"></i> 12,500+ Students</span>
+                        </div>
+                        <a href="python-machine-learning.html" class="btn primary-btn">Start Learning <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <img src="../../images/tutorials/network-security.jpg" alt="Network Security Tutorial">
+                        <div class="tutorial-level beginner">Beginner</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <h3>Network Security Fundamentals</h3>
+                        <p>Learn the basics of network security, including protocols, firewalls, VPNs, and threat detection.</p>
+                        <div class="tutorial-meta">
+                            <span><i class="fas fa-clock"></i> 4 Hours</span>
+                            <span><i class="fas fa-user-graduate"></i> 9,800+ Students</span>
+                        </div>
+                        <a href="network-security-fundamentals.html" class="btn primary-btn">Start Learning <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all-tutorials">
+                <a href="all-tutorials.html" class="btn secondary-btn glow-effect">View All Tutorials <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Latest Tutorials -->
+        <section class="latest-tutorials">
+            <h2 class="section-title">LATEST TUTORIALS</h2>
+            <div class="tutorials-list">
+                <div class="tutorial-item">
+                    <div class="tutorial-date">May 18, 2025</div>
+                    <h3><a href="latest/kubernetes-security.html">Kubernetes Security Best Practices</a></h3>
+                    <p>Learn how to secure your Kubernetes clusters and protect your containerized applications.</p>
+                    <div class="tutorial-tags">
+                        <span class="tag">DevOps</span>
+                        <span class="tag">Security</span>
+                        <span class="tag">Kubernetes</span>
+                    </div>
+                </div>
+                <div class="tutorial-item">
+                    <div class="tutorial-date">May 15, 2025</div>
+                    <h3><a href="latest/flutter-firebase.html">Building a Real-time Chat App with Flutter and Firebase</a></h3>
+                    <p>Step-by-step guide to creating a cross-platform chat application with Flutter and Firebase.</p>
+                    <div class="tutorial-tags">
+                        <span class="tag">Mobile</span>
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+                <div class="tutorial-item">
+                    <div class="tutorial-date">May 12, 2025</div>
+                    <h3><a href="latest/gpt-fine-tuning.html">Fine-tuning GPT Models for Custom Applications</a></h3>
+                    <p>Learn how to customize large language models for specific use cases and domains.</p>
+                    <div class="tutorial-tags">
+                        <span class="tag">AI</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">GPT</span>
+                    </div>
+                </div>
+                <div class="tutorial-item">
+                    <div class="tutorial-date">May 10, 2025</div>
+                    <h3><a href="latest/reverse-engineering-malware.html">Introduction to Malware Reverse Engineering</a></h3>
+                    <p>Learn the basics of analyzing malicious software to understand its behavior and capabilities.</p>
+                    <div class="tutorial-tags">
+                        <span class="tag">Security</span>
+                        <span class="tag">Malware</span>
+                        <span class="tag">Reverse Engineering</span>
+                    </div>
+                </div>
+                <div class="tutorial-item">
+                    <div class="tutorial-date">May 8, 2025</div>
+                    <h3><a href="latest/graphql-api.html">Building Efficient APIs with GraphQL</a></h3>
+                    <p>Learn how to design and implement GraphQL APIs for modern web and mobile applications.</p>
+                    <div class="tutorial-tags">
+                        <span class="tag">Web Dev</span>
+                        <span class="tag">API</span>
+                        <span class="tag">GraphQL</span>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more-latest">
+                <a href="latest/index.html" class="btn secondary-btn">View More Latest Tutorials <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Learning Paths -->
+        <section class="learning-paths">
+            <h2 class="section-title">LEARNING PATHS</h2>
+            <p class="section-description">Structured learning journeys to help you master complex topics step by step.</p>
+            <div class="paths-grid">
+                <div class="path-card">
+                    <div class="path-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Ethical Hacker Path</h3>
+                    <p>From beginner to professional ethical hacker in 12 weeks.</p>
+                    <div class="path-details">
+                        <span><i class="fas fa-list"></i> 8 Modules</span>
+                        <span><i class="fas fa-clock"></i> 60+ Hours</span>
+                    </div>
+                    <a href="paths/ethical-hacker.html" class="btn primary-btn">View Path <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="path-card">
+                    <div class="path-icon"><i class="fas fa-code"></i></div>
+                    <h3>Full-Stack Developer Path</h3>
+                    <p>Master front-end and back-end development with modern technologies.</p>
+                    <div class="path-details">
+                        <span><i class="fas fa-list"></i> 10 Modules</span>
+                        <span><i class="fas fa-clock"></i> 80+ Hours</span>
+                    </div>
+                    <a href="paths/full-stack.html" class="btn primary-btn">View Path <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="path-card">
+                    <div class="path-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI Engineer Path</h3>
+                    <p>Build a strong foundation in AI and machine learning engineering.</p>
+                    <div class="path-details">
+                        <span><i class="fas fa-list"></i> 9 Modules</span>
+                        <span><i class="fas fa-clock"></i> 70+ Hours</span>
+                    </div>
+                    <a href="paths/ai-engineer.html" class="btn primary-btn">View Path <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="view-all-paths">
+                <a href="paths/index.html" class="btn secondary-btn glow-effect">View All Learning Paths <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p>The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navigation</h3>
+                        <ul>
+                            <li><a href="../../index.html">Home</a></li>
+                            <li><a href="../languages/index.html">Programming</a></li>
+                            <li><a href="../tools/index.html">Hacking Tools</a></li>
+                            <li><a href="../security/index.html">Cybersecurity</a></li>
+                            <li><a href="../ai/index.html">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="../tutorials/index.html">Tutorials</a></li>
+                            <li><a href="../articles/index.html">Articles</a></li>
+                            <li><a href="../downloads/index.html">Downloads</a></li>
+                            <li><a href="../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/interactive.js"></script>
+</body>
+</html>

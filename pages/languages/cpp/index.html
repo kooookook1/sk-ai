@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Programming - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Learn C++ programming for system hacking and reverse engineering - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../index.html" class="active"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="../../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+        <div class="settings">
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="iq">العراقية</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="language-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="C++ PROGRAMMING">C++ PROGRAMMING</h1>
+                <p>Master C++ for system programming, reverse engineering, and low-level hacking.</p>
+                <div class="cta-buttons">
+                    <a href="#basics" class="btn primary-btn glow-effect">C++ Basics <i class="fas fa-arrow-down"></i></a>
+                    <a href="#advanced" class="btn secondary-btn glow-effect">Advanced Topics <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <section id="basics" class="cpp-basics">
+            <h2 class="section-title">C++ BASICS</h2>
+            
+            <div class="basics-grid">
+                <div class="basics-card">
+                    <h3><i class="fas fa-cog"></i> Setup & Compilation</h3>
+                    <div class="code-block">
+                        <pre><code>// Install GCC/G++ compiler
+// Ubuntu/Debian: sudo apt install g++
+// CentOS/RHEL: sudo yum install gcc-c++
+// Windows: Install MinGW or Visual Studio
+
+// Compile C++ program
+g++ -o program program.cpp
+./program
+
+// With optimization
+g++ -O2 -o program program.cpp
+
+// With debugging symbols
+g++ -g -o program program.cpp
+
+// Using Makefile
+make program</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-code"></i> Core Syntax</h3>
+                    <div class="code-block">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+class Hacker {
+private:
+    string name;
+    vector&lt;string&gt; skills;
+    
+public:
+    Hacker(string n, vector&lt;string&gt; s) : name(n), skills(s) {}
+    
+    void hack() {
+        cout &lt;&lt; name &lt;&lt; " is hacking with: ";
+        for (const auto& skill : skills) {
+            cout &lt;&lt; skill &lt;&lt; " ";
+        }
+        cout &lt;&lt; endl;
+    }
+    
+    string getName() const { return name; }
+};
+
+int main() {
+    vector&lt;string&gt; skills = {"C++", "Reverse Engineering", "Exploitation"};
+    Hacker zero("ZERO", skills);
+    zero.hack();
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-memory"></i> Memory Management</h3>
+                    <div class="code-block">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+
+// Smart pointers (C++11+)
+unique_ptr&lt;int&gt; ptr1 = make_unique&lt;int&gt;(42);
+shared_ptr&lt;int&gt; ptr2 = make_shared&lt;int&gt;(100);
+
+// Manual memory management
+int* raw_ptr = new int(10);
+delete raw_ptr;
+
+// RAII - Resource Acquisition Is Initialization
+class ResourceManager {
+private:
+    int* resource;
+    
+public:
+    ResourceManager() : resource(new int(0)) {}
+    ~ResourceManager() { delete resource; }
+    
+    // Copy constructor
+    ResourceManager(const ResourceManager& other) {
+        resource = new int(*other.resource);
+    }
+    
+    // Move constructor
+    ResourceManager(ResourceManager&& other) noexcept {
+        resource = other.resource;
+        other.resource = nullptr;
+    }
+};</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="advanced" class="advanced-topics">
+            <h2 class="section-title">ADVANCED TOPICS</h2>
+            
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <h3><i class="fas fa-bug"></i> Buffer Overflow</h3>
+                    <p>Understanding and exploiting buffer overflows</p>
+                    <div class="code-block">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+
+// Vulnerable function
+void vulnerable_function(char* input) {
+    char buffer[64];
+    strcpy(buffer, input);  // Buffer overflow vulnerability
+    cout &lt;&lt; "Buffer content: " &lt;&lt; buffer &lt;&lt; endl;
+}
+
+// Safe version with bounds checking
+void safe_function(const char* input) {
+    char buffer[64];
+    strncpy(buffer, input, sizeof(buffer) - 1);
+    buffer[sizeof(buffer) - 1] = '\0';  // Ensure null termination
+    cout &lt;&lt; "Safe buffer content: " &lt;&lt; buffer &lt;&lt; endl;
+}
+
+// Exploit demonstration (for educational purposes)
+void demonstrate_overflow() {
+    char large_input[128];
+    memset(large_input, 'A', sizeof(large_input) - 1);
+    large_input[sizeof(large_input) - 1] = '\0';
+    
+    cout &lt;&lt; "Demonstrating buffer overflow..." &lt;&lt; endl;
+    // vulnerable_function(large_input);  // This would crash
+    safe_function(large_input);
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3><i class="fas fa-network-wired"></i> Network Programming</h3>
+                    <p>Socket programming for network hacking</p>
+                    <div class="code-block">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;netinet/in.h&gt;
+#include &lt;arpa/inet.h&gt;
+#include &lt;unistd.h&gt;
+
+class NetworkScanner {
+private:
+    int sockfd;
+    
+public:
+    NetworkScanner() {
+        sockfd = socket(AF_INET, SOCK_STREAM, 0);
+        if (sockfd &lt; 0) {
+            cerr &lt;&lt; "Socket creation failed" &lt;&lt; endl;
+        }
+    }
+    
+    ~NetworkScanner() {
+        if (sockfd &gt;= 0) {
+            close(sockfd);
+        }
+    }
+    
+    bool scanPort(const string& ip, int port) {
+        struct sockaddr_in server_addr;
+        server_addr.sin_family = AF_INET;
+        server_addr.sin_port = htons(port);
+        server_addr.sin_addr.s_addr = inet_addr(ip.c_str());
+        
+        // Set timeout
+        struct timeval timeout;
+        timeout.tv_sec = 1;
+        timeout.tv_usec = 0;
+        setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        setsockopt(sockfd, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
+        
+        int result = connect(sockfd, (struct sockaddr*)&server_addr, sizeof(server_addr));
+        return result == 0;
+    }
+    
+    void scanRange(const string& ip, int startPort, int endPort) {
+        cout &lt;&lt; "Scanning " &lt;&lt; ip &lt;&lt; " from port " &lt;&lt; startPort &lt;&lt; " to " &lt;&lt; endPort &lt;&lt; endl;
+        
+        for (int port = startPort; port &lt;= endPort; port++) {
+            if (scanPort(ip, port)) {
+                cout &lt;&lt; "[+] Port " &lt;&lt; port &lt;&lt; " is open" &lt;&lt; endl;
+            }
+        }
+    }
+};
+
+int main() {
+    NetworkScanner scanner;
+    scanner.scanRange("192.168.1.1", 80, 100);
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3><i class="fas fa-key"></i> Cryptography</h3>
+                    <p>Implementing cryptographic algorithms</p>
+                    <div class="code-block">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;openssl/evp.h&gt;
+#include &lt;openssl/rand.h&gt;
+
+class CryptoUtils {
+public:
+    // Simple XOR encryption
+    static string xorEncrypt(const string& data, const string& key) {
+        string result;
+        for (size_t i = 0; i &lt; data.length(); i++) {
+            result += data[i] ^ key[i % key.length()];
+        }
+        return result;
+    }
+    
+    // SHA-256 hashing
+    static string sha256(const string& input) {
+        EVP_MD_CTX* context = EVP_MD_CTX_new();
+        EVP_DigestInit_ex(context, EVP_sha256(), NULL);
+        EVP_DigestUpdate(context, input.c_str(), input.length());
+        
+        unsigned char hash[EVP_MAX_MD_SIZE];
+        unsigned int lengthOfHash = 0;
+        EVP_DigestFinal_ex(context, hash, &lengthOfHash);
+        EVP_MD_CTX_free(context);
+        
+        string result;
+        for (unsigned int i = 0; i &lt; lengthOfHash; i++) {
+            char hex[3];
+            sprintf(hex, "%02x", hash[i]);
+            result += hex;
+        }
+        return result;
+    }
+    
+    // Generate random bytes
+    static vector&lt;unsigned char&gt; generateRandomBytes(size_t length) {
+        vector&lt;unsigned char&gt; bytes(length);
+        if (RAND_bytes(bytes.data(), length) != 1) {
+            cerr &lt;&lt; "Failed to generate random bytes" &lt;&lt; endl;
+        }
+        return bytes;
+    }
+    
+    // Password hashing with salt
+    static string hashPassword(const string& password, const string& salt) {
+        return sha256(password + salt);
+    }
+};
+
+// Usage example
+int main() {
+    string message = "Secret message";
+    string key = "ZERO_KEY";
+    
+    // XOR encryption
+    string encrypted = CryptoUtils::xorEncrypt(message, key);
+    string decrypted = CryptoUtils::xorEncrypt(encrypted, key);
+    
+    cout &lt;&lt; "Original: " &lt;&lt; message &lt;&lt; endl;
+    cout &lt;&lt; "Encrypted: " &lt;&lt; encrypted &lt;&lt; endl;
+    cout &lt;&lt; "Decrypted: " &lt;&lt; decrypted &lt;&lt; endl;
+    
+    // SHA-256 hash
+    string hash = CryptoUtils::sha256(message);
+    cout &lt;&lt; "SHA-256: " &lt;&lt; hash &lt;&lt; endl;
+    
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3><i class="fas fa-memory"></i> Process Injection</h3>
+                    <p>Process manipulation and injection techniques</p>
+                    <div class="code-block">
+                        <pre><code>#include &lt;iostream&gt;
+#include &lt;windows.h&gt;
+#include &lt;tlhelp32.h&gt;
+#include &lt;vector&gt;
+
+class ProcessInjector {
+public:
+    // Find process by name
+    static DWORD findProcessByName(const string& processName) {
+        HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if (snapshot == INVALID_HANDLE_VALUE) {
+            return 0;
+        }
+        
+        PROCESSENTRY32 processEntry;
+        processEntry.dwSize = sizeof(PROCESSENTRY32);
+        
+        if (Process32First(snapshot, &processEntry)) {
+            do {
+                if (processName == processEntry.szExeFile) {
+                    CloseHandle(snapshot);
+                    return processEntry.th32ProcessID;
+                }
+            } while (Process32Next(snapshot, &processEntry));
+        }
+        
+        CloseHandle(snapshot);
+        return 0;
+    }
+    
+    // DLL injection using CreateRemoteThread
+    static bool injectDLL(DWORD processId, const string& dllPath) {
+        // Open target process
+        HANDLE processHandle = OpenProcess(PROCESS_ALL_ACCESS, FALSE, processId);
+        if (processHandle == NULL) {
+            cerr &lt;&lt; "Failed to open process" &lt;&lt; endl;
+            return false;
+        }
+        
+        // Allocate memory in target process
+        LPVOID remoteMemory = VirtualAllocEx(processHandle, NULL, dllPath.length() + 1,
+                                           MEM_COMMIT, PAGE_READWRITE);
+        if (remoteMemory == NULL) {
+            cerr &lt;&lt; "Failed to allocate memory" &lt;&lt; endl;
+            CloseHandle(processHandle);
+            return false;
+        }
+        
+        // Write DLL path to target process memory
+        if (!WriteProcessMemory(processHandle, remoteMemory, dllPath.c_str(),
+                              dllPath.length() + 1, NULL)) {
+            cerr &lt;&lt; "Failed to write memory" &lt;&lt; endl;
+            VirtualFreeEx(processHandle, remoteMemory, 0, MEM_RELEASE);
+            CloseHandle(processHandle);
+            return false;
+        }
+        
+        // Get LoadLibraryA address
+        HMODULE kernel32 = GetModuleHandleA("kernel32.dll");
+        LPVOID loadLibraryAddr = GetProcAddress(kernel32, "LoadLibraryA");
+        
+        // Create remote thread to load DLL
+        HANDLE threadHandle = CreateRemoteThread(processHandle, NULL, 0,
+                                               (LPTHREAD_START_ROUTINE)loadLibraryAddr,
+                                               remoteMemory, 0, NULL);
+        if (threadHandle == NULL) {
+            cerr &lt;&lt; "Failed to create remote thread" &lt;&lt; endl;
+            VirtualFreeEx(processHandle, remoteMemory, 0, MEM_RELEASE);
+            CloseHandle(processHandle);
+            return false;
+        }
+        
+        // Wait for thread completion
+        WaitForSingleObject(threadHandle, INFINITE);
+        
+        // Cleanup
+        CloseHandle(threadHandle);
+        VirtualFreeEx(processHandle, remoteMemory, 0, MEM_RELEASE);
+        CloseHandle(processHandle);
+        
+        return true;
+    }
+    
+    // Shellcode injection
+    static bool injectShellcode(DWORD processId, const vector&lt;unsigned char&gt;& shellcode) {
+        HANDLE processHandle = OpenProcess(PROCESS_ALL_ACCESS, FALSE, processId);
+        if (processHandle == NULL) {
+            return false;
+        }
+        
+        // Allocate memory for shellcode
+        LPVOID remoteMemory = VirtualAllocEx(processHandle, NULL, shellcode.size(),
+                                           MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
+        if (remoteMemory == NULL) {
+            CloseHandle(processHandle);
+            return false;
+        }
+        
+        // Write shellcode to target process
+        if (!WriteProcessMemory(processHandle, remoteMemory, shellcode.data(),
+                              shellcode.size(), NULL)) {
+            VirtualFreeEx(processHandle, remoteMemory, 0, MEM_RELEASE);
+            CloseHandle(processHandle);
+            return false;
+        }
+        
+        // Create remote thread to execute shellcode
+        HANDLE threadHandle = CreateRemoteThread(processHandle, NULL, 0,
+                                               (LPTHREAD_START_ROUTINE)remoteMemory,
+                                               NULL, 0, NULL);
+        if (threadHandle == NULL) {
+            VirtualFreeEx(processHandle, remoteMemory, 0, MEM_RELEASE);
+            CloseHandle(processHandle);
+            return false;
+        }
+        
+        CloseHandle(threadHandle);
+        CloseHandle(processHandle);
+        return true;
+    }
+};
+
+// Example shellcode (MessageBox)
+vector&lt;unsigned char&gt; createMessageBoxShellcode() {
+    // This is a simplified example - real shellcode would be more complex
+    return {
+        0x68, 0x00, 0x00, 0x00, 0x00,  // push 0
+        0x68, 0x00, 0x00, 0x00, 0x00,  // push 0
+        0x68, 0x00, 0x00, 0x00, 0x00,  // push message
+        0x68, 0x00, 0x00, 0x00, 0x00,  // push title
+        0xB8, 0x00, 0x00, 0x00, 0x00,  // mov eax, MessageBoxA
+        0xFF, 0xD0,                    // call eax
+        0xC3                           // ret
+    };
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources">
+            <h2 class="section-title">LEARNING RESOURCES</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3><i class="fas fa-book"></i> Essential Libraries</h3>
+                    <ul>
+                        <li><strong>OpenSSL</strong> - Cryptographic functions</li>
+                        <li><strong>Boost</strong> - General-purpose libraries</li>
+                        <li><strong>Qt</strong> - GUI framework</li>
+                        <li><strong>STL</strong> - Standard Template Library</li>
+                        <li><strong>WinAPI</strong> - Windows API</li>
+                        <li><strong>POSIX</strong> - Unix/Linux APIs</li>
+                        <li><strong>CMake</strong> - Build system</li>
+                        <li><strong>GTest</strong> - Unit testing</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-link"></i> Useful Links</h3>
+                    <ul>
+                        <li><a href="https://isocpp.org/" target="_blank">C++ Standards Committee</a></li>
+                        <li><a href="https://en.cppreference.com/" target="_blank">C++ Reference</a></li>
+                        <li><a href="https://www.boost.org/" target="_blank">Boost Libraries</a></li>
+                        <li><a href="https://www.openssl.org/" target="_blank">OpenSSL Documentation</a></li>
+                        <li><a href="https://docs.microsoft.com/en-us/cpp/" target="_blank">Microsoft C++ Docs</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../index.html">Programming</a></li>
+                        <li><a href="../../tools/index.html">Hacking Tools</a></li>
+                        <li><a href="../../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="../../articles/index.html">Articles</a></li>
+                        <li><a href="../../downloads/index.html">Downloads</a></li>
+                        <li><a href="../../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/terminal.js"></script>
+</body>
+</html> 

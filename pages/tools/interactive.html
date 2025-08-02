@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tools - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: var(--card-hover-glow);
+        }
+        
+        .tool-image {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .tool-card:hover .tool-image img {
+            transform: scale(1.1);
+        }
+        
+        .tool-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+            z-index: 1;
+        }
+        
+        .tool-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tool-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .tool-description {
+            color: var(--text-color-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .tool-features {
+            margin-bottom: 20px;
+        }
+        
+        .tool-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .tool-feature i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .tool-actions {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .tool-label {
+            display: inline-block;
+            background-color: var(--background-color-lighter);
+            color: var(--primary-color);
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        
+        .tool-category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .category-link {
+            background-color: var(--background-color-lighter);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .category-link:hover,
+        .category-link.active {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            box-shadow: 0 0 10px var(--shadow-color);
+        }
+        
+        .category-icon {
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .tool-title {
+                font-size: 18px;
+            }
+            
+            .tool-category-nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .category-link {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text" data-i18n="loading.initializing">Initializing System...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../index.html" data-i18n="header.home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../languages/index.html" data-i18n="header.programming"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../tools/index.html" class="active" data-i18n="header.hackingTools"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../security/index.html" data-i18n="header.cybersecurity"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../ai/index.html" data-i18n="header.ai"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../tutorials/index.html" data-i18n="header.tutorials"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../contact.html" data-i18n="header.contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="INTERACTIVE HACKING TOOLS">INTERACTIVE HACKING TOOLS</h1>
+                <p>Powerful browser-based tools for security analysis, penetration testing, and cybersecurity learning.</p>
+                <div class="cta-buttons">
+                    <a href="#interactive-tools" class="btn primary-btn glow-effect">Explore Tools <i class="fas fa-arrow-down"></i></a>
+                    <a href="index.html" class="btn secondary-btn glow-effect">All Tools Categories <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Interactive Tools Section -->
+        <section id="interactive-tools" class="interactive-tools">
+            <div class="container">
+                <h2 class="section-title">BROWSER-BASED HACKING TOOLKIT</h2>
+                <p class="section-description">Powerful security tools that run directly in your browser. No installation required - perfect for quick testing, learning, and demonstration.</p>
+                
+                <div class="tool-category-nav">
+                    <a href="#" class="category-link active" data-category="all">
+                        <i class="fas fa-th category-icon"></i> All Tools
+                    </a>
+                    <a href="#" class="category-link" data-category="cryptography">
+                        <i class="fas fa-key category-icon"></i> Cryptography
+                    </a>
+                    <a href="#" class="category-link" data-category="network">
+                        <i class="fas fa-network-wired category-icon"></i> Network
+                    </a>
+                    <a href="#" class="category-link" data-category="forensics">
+                        <i class="fas fa-search category-icon"></i> Forensics
+                    </a>
+                    <a href="#" class="category-link" data-category="simulation">
+                        <i class="fas fa-terminal category-icon"></i> Simulation
+                    </a>
+                    <a href="#" class="category-link" data-category="web">
+                        <i class="fas fa-globe category-icon"></i> Web Security
+                    </a>
+                </div>
+                
+                <div class="tools-grid">
+                    <!-- Cryptography Tools -->
+                    <div class="tool-card" data-category="cryptography">
+                        <div class="tool-image">
+                            <img src="../../images/tools/crypto-tools.jpg" alt="Cryptography Tools">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Cryptography Toolkit</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Cryptography</span>
+                                <span class="tool-label">Encoding</span>
+                                <span class="tool-label">Hashing</span>
+                            </div>
+                            <p class="tool-description">Comprehensive suite of encryption and decryption tools, including Base64, JWT decoder, hash generation, Caesar cipher, and more.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/crypto-tools.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Terminal Simulator -->
+                    <div class="tool-card" data-category="simulation">
+                        <div class="tool-image">
+                            <img src="../../images/tools/terminal-simulator.jpg" alt="Terminal Simulator">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Terminal Simulator</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Simulation</span>
+                                <span class="tool-label">Linux</span>
+                                <span class="tool-label">Command Line</span>
+                            </div>
+                            <p class="tool-description">Practice Linux commands in a realistic terminal environment. Explore the file system, test basic hacking commands, and learn terminal usage safely.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/terminal-simulator.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Network Scanner -->
+                    <div class="tool-card" data-category="network">
+                        <div class="tool-image">
+                            <img src="../../images/tools/network-scanner.jpg" alt="Network Scanner">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Network Scanner</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Network</span>
+                                <span class="tool-label">Port Scanning</span>
+                                <span class="tool-label">Recon</span>
+                            </div>
+                            <p class="tool-description">Discover open ports and network services using this simulated network scanner. Great for learning about network security and port enumeration.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/network-scanner.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Code Analyzer -->
+                    <div class="tool-card" data-category="forensics">
+                        <div class="tool-image">
+                            <img src="../../images/tools/code-analyzer.jpg" alt="Code Analyzer">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Code Analyzer</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Forensics</span>
+                                <span class="tool-label">Code Audit</span>
+                                <span class="tool-label">Security</span>
+                            </div>
+                            <p class="tool-description">Analyze source code for security vulnerabilities and best practices. Supports multiple programming languages including JavaScript, PHP, and Python.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/code-analyzer.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Password Strength Tester -->
+                    <div class="tool-card" data-category="cryptography">
+                        <div class="tool-image">
+                            <img src="../../images/tools/password-tester.jpg" alt="Password Strength Tester">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Password Strength Tester</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Security</span>
+                                <span class="tool-label">Authentication</span>
+                                <span class="tool-label">Analysis</span>
+                            </div>
+                            <p class="tool-description">Test password strength against common cracking techniques. Learn what makes a strong password and how to protect your accounts.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/password-tester.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- URL Analyzer -->
+                    <div class="tool-card" data-category="web">
+                        <div class="tool-image">
+                            <img src="../../images/tools/url-analyzer.jpg" alt="URL Analyzer">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">URL Analyzer</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Web Security</span>
+                                <span class="tool-label">Phishing</span>
+                                <span class="tool-label">Analysis</span>
+                            </div>
+                            <p class="tool-description">Analyze URLs for potential security threats, phishing indicators, and suspicious patterns. Stay safe from malicious websites.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/url-analyzer.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SQL Injection Lab -->
+                    <div class="tool-card" data-category="web">
+                        <div class="tool-image">
+                            <img src="../../images/tools/sql-injection.jpg" alt="SQL Injection Lab">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">SQL Injection Lab</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Web Security</span>
+                                <span class="tool-label">Database</span>
+                                <span class="tool-label">Learning</span>
+                            </div>
+                            <p class="tool-description">Interactive lab for practicing SQL injection techniques in a safe environment. Learn about this critical web vulnerability and how to prevent it.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/sql-injection-lab.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Binary Explorer -->
+                    <div class="tool-card" data-category="forensics">
+                        <div class="tool-image">
+                            <img src="../../images/tools/binary-explorer.jpg" alt="Binary Explorer">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Binary Explorer</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Forensics</span>
+                                <span class="tool-label">Binary Analysis</span>
+                                <span class="tool-label">Reverse Engineering</span>
+                            </div>
+                            <p class="tool-description">Explore and analyze binary files, view hexadecimal data, and identify file signatures. Essential for digital forensics and reverse engineering.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/binary-explorer.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Network Traffic Analyzer -->
+                    <div class="tool-card" data-category="network">
+                        <div class="tool-image">
+                            <img src="../../images/tools/traffic-analyzer.jpg" alt="Network Traffic Analyzer">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Traffic Analyzer</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Network</span>
+                                <span class="tool-label">Packet Analysis</span>
+                                <span class="tool-label">Monitoring</span>
+                            </div>
+                            <p class="tool-description">Analyze network traffic patterns, visualize data flows, and detect anomalies. Educational tool for understanding network monitoring.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/traffic-analyzer.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Steganography Studio -->
+                    <div class="tool-card" data-category="cryptography">
+                        <div class="tool-image">
+                            <img src="../../images/tools/steganography.jpg" alt="Steganography Studio">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Steganography Studio</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Steganography</span>
+                                <span class="tool-label">Hidden Data</span>
+                                <span class="tool-label">Image Analysis</span>
+                            </div>
+                            <p class="tool-description">Hide and extract secret messages in images using steganography techniques. Learn how data can be concealed within digital media.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/steganography.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- XSS Attack Simulator -->
+                    <div class="tool-card" data-category="web">
+                        <div class="tool-image">
+                            <img src="../../images/tools/xss-simulator.jpg" alt="XSS Attack Simulator">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">XSS Attack Simulator</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Web Security</span>
+                                <span class="tool-label">JavaScript</span>
+                                <span class="tool-label">Sandbox</span>
+                            </div>
+                            <p class="tool-description">Practice cross-site scripting (XSS) techniques in a safe, sandboxed environment. Learn about this common web vulnerability and how to defend against it.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/xss-simulator.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Engineering Toolkit -->
+                    <div class="tool-card" data-category="simulation">
+                        <div class="tool-image">
+                            <img src="../../images/tools/social-engineering.jpg" alt="Social Engineering Toolkit">
+                        </div>
+                        <div class="tool-content">
+                            <h3 class="tool-title">Social Engineering Simulator</h3>
+                            <div class="tool-features">
+                                <span class="tool-label">Social Engineering</span>
+                                <span class="tool-label">Awareness</span>
+                                <span class="tool-label">Training</span>
+                            </div>
+                            <p class="tool-description">Interactive scenarios to identify and learn about social engineering attacks. Improve your security awareness and recognize common manipulation tactics.</p>
+                            <div class="tool-actions">
+                                <a href="interactive/social-engineering.html" class="btn small-btn primary-btn">Open Tool</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="coming-soon-section">
+                    <h3>More Tools Coming Soon!</h3>
+                    <p>Our team is continuously developing new interactive tools. Check back regularly for updates!</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+            <div class="disclaimer-content">
+                <h2><i class="fas fa-exclamation-triangle"></i> <span data-i18n="disclaimer.title">IMPORTANT DISCLAIMER</span></h2>
+                <p data-i18n="disclaimer.content">All tools and information provided on this website are for educational purposes only. The use of these tools for unauthorized access to computer systems is illegal and punishable by law. Always obtain proper authorization before testing security measures. We are not responsible for any misuse of the information provided.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p data-i18n="footer.resource">The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.navigation">Navigation</h3>
+                        <ul>
+                            <li><a href="../../index.html" data-i18n="header.home">Home</a></li>
+                            <li><a href="../languages/index.html" data-i18n="header.programming">Programming</a></li>
+                            <li><a href="../tools/index.html" data-i18n="header.hackingTools">Hacking Tools</a></li>
+                            <li><a href="../security/index.html" data-i18n="header.cybersecurity">Cybersecurity</a></li>
+                            <li><a href="../ai/index.html" data-i18n="header.ai">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.resources">Resources</h3>
+                        <ul>
+                            <li><a href="../tutorials/index.html" data-i18n="header.tutorials">Tutorials</a></li>
+                            <li><a href="../articles/index.html">Articles</a></li>
+                            <li><a href="../downloads/index.html">Downloads</a></li>
+                            <li><a href="../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.contact">Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../contact.html"><i class="fas fa-envelope"></i> <span data-i18n="header.contact">Contact Form</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/interactive.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tool category filtering
+            const categoryLinks = document.querySelectorAll('.category-link');
+            const toolCards = document.querySelectorAll('.tool-card');
+            
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    categoryLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Get category to filter by
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filter tools
+                    toolCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = '';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = '';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Create placeholder images for tools
+            function createPlaceholderImages() {
+                // Check if actual images exist, if not, create placeholders
+                const toolImages = document.querySelectorAll('.tool-image img');
+                toolImages.forEach(img => {
+                    img.onerror = function() {
+                        // Create canvas element
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 400;
+                        canvas.height = 200;
+                        const ctx = canvas.getContext('2d');
+                        
+                        // Get tool category and set color based on it
+                        const category = this.closest('.tool-card').getAttribute('data-category');
+                        let bgColor;
+                        
+                        switch(category) {
+                            case 'cryptography':
+                                bgColor = 'rgba(0, 255, 0, 0.2)';
+                                break;
+                            case 'network':
+                                bgColor = 'rgba(0, 0, 255, 0.2)';
+                                break;
+                            case 'forensics':
+                                bgColor = 'rgba(255, 165, 0, 0.2)';
+                                break;
+                            case 'simulation':
+                                bgColor = 'rgba(128, 0, 128, 0.2)';
+                                break;
+                            case 'web':
+                                bgColor = 'rgba(255, 0, 0, 0.2)';
+                                break;
+                            default:
+                                bgColor = 'rgba(100, 100, 100, 0.2)';
+                        }
+                        
+                        // Fill background
+                        ctx.fillStyle = bgColor;
+                        ctx.fillRect(0, 0, 400, 200);
+                        
+                        // Draw grid pattern
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                        ctx.lineWidth = 1;
+                        
+                        // Horizontal lines
+                        for (let y = 0; y < 200; y += 20) {
+                            ctx.beginPath();
+                            ctx.moveTo(0, y);
+                            ctx.lineTo(400, y);
+                            ctx.stroke();
+                        }
+                        
+                        // Vertical lines
+                        for (let x = 0; x < 400; x += 20) {
+                            ctx.beginPath();
+                            ctx.moveTo(x, 0);
+                            ctx.lineTo(x, 200);
+                            ctx.stroke();
+                        }
+                        
+                        // Get tool name
+                        const toolName = this.closest('.tool-content').querySelector('.tool-title').textContent;
+                        
+                        // Draw tool name
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                        ctx.font = 'bold 24px Orbitron, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(toolName, 200, 100);
+                        
+                        // Set placeholder image
+                        this.src = canvas.toDataURL('image/png');
+                    };
+                });
+            }
+            
+            // Call the function after page is loaded
+            createPlaceholderImages();
+        });
+    </script>
+</body>
+</html> 

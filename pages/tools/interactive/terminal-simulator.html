@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Simulator - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .terminal-simulator {
+            margin-top: 40px;
+        }
+        
+        .terminal-container {
+            background-color: var(--terminal-bg);
+            color: var(--terminal-color);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 20px var(--shadow-color);
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .terminal-header {
+            background-color: var(--background-color-lighter);
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .terminal-title {
+            display: flex;
+            align-items: center;
+        }
+        
+        .terminal-icon {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .terminal-name {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+        
+        .terminal-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .terminal-control {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .control-red {
+            background-color: #ff5f56;
+        }
+        
+        .control-yellow {
+            background-color: #ffbd2e;
+        }
+        
+        .control-green {
+            background-color: #27c93f;
+        }
+        
+        .terminal-content {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .terminal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .terminal-content::-webkit-scrollbar-track {
+            background: var(--background-color-light);
+        }
+        
+        .terminal-content::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .terminal-content::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+        
+        .terminal-output {
+            margin: 0;
+            padding: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        
+        .terminal-prompt {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .terminal-command {
+            color: var(--text-color);
+        }
+        
+        .terminal-input-line {
+            display: flex;
+            margin: 5px 0;
+        }
+        
+        .terminal-input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .terminal-input-field {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 16px;
+            width: 100%;
+            padding: 0;
+            margin-left: 5px;
+            outline: none;
+            caret-color: var(--primary-color);
+        }
+        
+        .terminal-instructions {
+            background-color: var(--background-color-lighter);
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .terminal-instructions h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .terminal-instructions ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .terminal-instructions li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .terminal-instructions li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .command-example {
+            background-color: var(--background-color);
+            color: var(--primary-color);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .terminal-directory {
+            color: var(--accent-color);
+        }
+        
+        .terminal-success {
+            color: var(--success-color);
+        }
+        
+        .terminal-error {
+            color: var(--danger-color);
+        }
+        
+        .terminal-warning {
+            color: var(--warning-color);
+        }
+        
+        .terminal-info {
+            color: var(--info-color);
+        }
+        
+        .terminal-files {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .terminal-file {
+            color: var(--text-color);
+        }
+        
+        .terminal-directory-item {
+            color: var(--primary-color);
+        }
+        
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: var(--primary-color);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .terminal-container {
+                height: 400px;
+            }
+            
+            .terminal-input-field {
+                font-size: 14px;
+            }
+            
+            .terminal-instructions li {
+                flex-direction: column;
+            }
+            
+            .terminal-instructions li i {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text" data-i18n="loading.initializing">Initializing System...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../../index.html" data-i18n="header.home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../../languages/index.html" data-i18n="header.programming"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../../tools/index.html" class="active" data-i18n="header.hackingTools"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../../security/index.html" data-i18n="header.cybersecurity"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../../ai/index.html" data-i18n="header.ai"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../../tutorials/index.html" data-i18n="header.tutorials"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../../contact.html" data-i18n="header.contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="TERMINAL SIMULATOR">TERMINAL SIMULATOR</h1>
+                <p>Experience a realistic Linux terminal environment right in your browser. Practice commands and hacking techniques safely.</p>
+                <div class="cta-buttons">
+                    <a href="#terminal-simulator" class="btn primary-btn glow-effect">Start Terminal <i class="fas fa-arrow-down"></i></a>
+                    <a href="../interactive.html" class="btn secondary-btn glow-effect">All Interactive Tools <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Terminal Simulator Section -->
+        <section id="terminal-simulator" class="terminal-simulator">
+            <div class="container">
+                <h2 class="section-title">INTERACTIVE TERMINAL SIMULATOR</h2>
+                
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-title">
+                            <i class="fas fa-terminal terminal-icon"></i>
+                            <span class="terminal-name">kali@zero:~</span>
+                        </div>
+                        <div class="terminal-controls">
+                            <div class="terminal-control control-red" id="terminal-close"></div>
+                            <div class="terminal-control control-yellow" id="terminal-minimize"></div>
+                            <div class="terminal-control control-green" id="terminal-maximize"></div>
+                        </div>
+                    </div>
+                    <div class="terminal-content" id="terminal-content">
+                        <div class="terminal-output" id="terminal-output">
+Welcome to ZERO Terminal v1.0
+Type 'help' for available commands.
+
+<span class="terminal-prompt">kali@zero:~$</span> <span class="terminal-command"></span>
+                        </div>
+                        <div class="terminal-input-line" id="terminal-input-line">
+                            <span class="terminal-prompt">kali@zero:~$</span>
+                            <div class="terminal-input-container">
+                                <input type="text" class="terminal-input-field" id="terminal-input" autofocus>
+                                <span class="terminal-cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terminal-instructions">
+                    <h3>Available Commands</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">help</span> - Display available commands
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">ls</span> - List directory contents
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">cd [directory]</span> - Change directory
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">pwd</span> - Print working directory
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">cat [file]</span> - Display file contents
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">clear</span> - Clear the terminal screen
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">whoami</span> - Display current user
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">date</span> - Display current date and time
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">echo [text]</span> - Display a line of text
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">ifconfig</span> - Display network interfaces
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">nmap [options] [target]</span> - Network exploration tool
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <span class="command-example">ping [host]</span> - Send ICMP ECHO_REQUEST to network hosts
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+            <div class="disclaimer-content">
+                <h2><i class="fas fa-exclamation-triangle"></i> <span data-i18n="disclaimer.title">IMPORTANT DISCLAIMER</span></h2>
+                <p data-i18n="disclaimer.content">All tools and information provided on this website are for educational purposes only. The use of these tools for unauthorized access to computer systems is illegal and punishable by law. Always obtain proper authorization before testing security measures. We are not responsible for any misuse of the information provided.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p data-i18n="footer.resource">The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.navigation">Navigation</h3>
+                        <ul>
+                            <li><a href="../../../index.html" data-i18n="header.home">Home</a></li>
+                            <li><a href="../../languages/index.html" data-i18n="header.programming">Programming</a></li>
+                            <li><a href="../../tools/index.html" data-i18n="header.hackingTools">Hacking Tools</a></li>
+                            <li><a href="../../security/index.html" data-i18n="header.cybersecurity">Cybersecurity</a></li>
+                            <li><a href="../../ai/index.html" data-i18n="header.ai">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.resources">Resources</h3>
+                        <ul>
+                            <li><a href="../../tutorials/index.html" data-i18n="header.tutorials">Tutorials</a></li>
+                            <li><a href="../../articles/index.html">Articles</a></li>
+                            <li><a href="../../downloads/index.html">Downloads</a></li>
+                            <li><a href="../../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.contact">Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../../contact.html"><i class="fas fa-envelope"></i> <span data-i18n="header.contact">Contact Form</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/interactive.js"></script>
+    
+    <!-- Terminal Simulator Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const terminalContent = document.getElementById('terminal-content');
+            const terminalOutput = document.getElementById('terminal-output');
+            const terminalInput = document.getElementById('terminal-input');
+            const terminalControls = {
+                close: document.getElementById('terminal-close'),
+                minimize: document.getElementById('terminal-minimize'),
+                maximize: document.getElementById('terminal-maximize')
+            };
+            
+            // Terminal environment state
+            const terminalState = {
+                currentDir: '~',
+                currentPath: ['/home/kali'],
+                user: 'kali',
+                host: 'zero',
+                history: [],
+                historyIndex: -1,
+                fileSystem: {
+                    '/home/kali': {
+                        type: 'directory',
+                        content: {
+                            'Documents': { 
+                                type: 'directory',
+                                content: {
+                                    'notes.txt': {
+                                        type: 'file',
+                                        content: 'Target IP: 192.168.1.100\nOpen ports: 22, 80, 443\nVulnerability found: CVE-2023-1234'
+                                    },
+                                    'passwords.txt': {
+                                        type: 'file',
+                                        content: 'Never store passwords in plaintext!\nThis is a security reminder.'
+                                    }
+                                }
+                            },
+                            'Downloads': {
+                                type: 'directory',
+                                content: {
+                                    'tools': {
+                                        type: 'directory',
+                                        content: {
+                                            'exploit.py': {
+                                                type: 'file',
+                                                content: '#!/usr/bin/env python3\n\n# Example exploit script\nprint("This is a demonstration exploit script")\nprint("No actual exploitation is performed")\n\n# Target system details\ntarget = "192.168.1.100"\nport = 80\n\nprint(f"Would connect to {target}:{port} in a real scenario")'
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            'secret.txt': {
+                                type: 'file',
+                                content: 'Congratulations! You found the secret file.\nThis is just a simulation for educational purposes.'
+                            }
+                        }
+                    }
+                }
+            };
+            
+            // Focus on input when clicking anywhere in the terminal
+            terminalContent.addEventListener('click', function() {
+                terminalInput.focus();
+            });
+            
+            // Terminal command processing
+            terminalInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    
+                    const command = terminalInput.value;
+                    terminalState.history.push(command);
+                    terminalState.historyIndex = terminalState.history.length;
+                    
+                    // Update the terminal with the entered command
+                    const commandLine = document.querySelector('#terminal-output .terminal-command:last-child');
+                    commandLine.textContent = command;
+                    
+                    // Process the command
+                    processCommand(command);
+                    
+                    // Clear input field
+                    terminalInput.value = '';
+                }
+                else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (terminalState.historyIndex > 0) {
+                        terminalState.historyIndex--;
+                        terminalInput.value = terminalState.history[terminalState.historyIndex];
+                    }
+                }
+                else if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (terminalState.historyIndex < terminalState.history.length - 1) {
+                        terminalState.historyIndex++;
+                        terminalInput.value = terminalState.history[terminalState.historyIndex];
+                    } else {
+                        terminalState.historyIndex = terminalState.history.length;
+                        terminalInput.value = '';
+                    }
+                }
+            });
+            
+            // Terminal control buttons
+            terminalControls.clear.addEventListener('click', function() {
+                clearTerminal();
+            });
+            
+            terminalControls.minimize.addEventListener('click', function() {
+                // Just a visual effect for now
+                const terminal = document.querySelector('.terminal-container');
+                terminal.style.opacity = '0.5';
+                setTimeout(() => {
+                    terminal.style.opacity = '1';
+                }, 1000);
+            });
+            
+            terminalControls.maximize.addEventListener('click', function() {
+                const terminal = document.querySelector('.terminal-container');
+                if (terminal.style.height === '100vh') {
+                    terminal.style.height = '500px';
+                    terminal.style.maxWidth = '1000px';
+                    terminal.style.position = 'relative';
+                    terminal.style.zIndex = '1';
+                } else {
+                    terminal.style.height = '100vh';
+                    terminal.style.maxWidth = '100%';
+                    terminal.style.position = 'fixed';
+                    terminal.style.top = '0';
+                    terminal.style.left = '0';
+                    terminal.style.width = '100%';
+                    terminal.style.zIndex = '1000';
+                }
+            });
+            
+            // Command processing function
+            function processCommand(command) {
+                const args = command.trim().split(/\s+/);
+                const cmd = args[0].toLowerCase();
+                
+                let output = '';
+                
+                switch (cmd) {
+                    case '':
+                        // Empty command, just add a new prompt
+                        break;
+                        
+                    case 'help':
+                        output = `Available commands:
+  help                  Display this help message
+  ls [directory]        List directory contents
+  cd [directory]        Change directory
+  pwd                   Print working directory
+  cat [file]            Display file contents
+  clear                 Clear the terminal screen
+  whoami                Display current user
+  date                  Display current date and time
+  echo [text]           Display a line of text
+  ifconfig              Display network interfaces
+  nmap [options] [target]  Network exploration tool
+  ping [host]           Send ICMP ECHO_REQUEST to network hosts`;
+                        break;
+                        
+                    case 'ls':
+                        output = listDirectory(args[1] || terminalState.currentDir);
+                        break;
+                        
+                    case 'cd':
+                        output = changeDirectory(args[1] || '~');
+                        break;
+                        
+                    case 'pwd':
+                        output = getCurrentPath();
+                        break;
+                        
+                    case 'cat':
+                        if (args.length < 2) {
+                            output = '<span class="terminal-error">Error: Missing file operand</span>';
+                        } else {
+                            output = getFileContents(args[1]);
+                        }
+                        break;
+                        
+                    case 'clear':
+                        clearTerminal();
+                        return; // Skip adding new prompt line since we're clearing
+                        
+                    case 'whoami':
+                        output = terminalState.user;
+                        break;
+                        
+                    case 'date':
+                        output = new Date().toString();
+                        break;
+                        
+                    case 'echo':
+                        output = args.slice(1).join(' ');
+                        break;
+                        
+                    case 'ifconfig':
+                        output = `eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.5  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 fe80::216:3eff:fe74:5555  prefixlen 64  scopeid 0x20<link>
+        ether 00:16:3e:74:55:55  txqueuelen 1000  (Ethernet)
+        RX packets 837404  bytes 91940396 (87.6 MiB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 493171  bytes 61868283 (59.0 MiB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 1296  bytes 113308 (110.6 KiB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 1296  bytes 113308 (110.6 KiB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0`;
+                        break;
+                        
+                    case 'nmap':
+                        if (args.length < 2) {
+                            output = '<span class="terminal-error">Error: No target specified</span>';
+                        } else {
+                            const target = args[args.length - 1];
+                            output = `Starting Nmap scan for ${target}...
+Nmap scan report for ${target}
+Host is up (0.015s latency).
+Not shown: 997 closed ports
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http
+443/tcp open  https
+
+Nmap done: 1 IP address (1 host up) scanned in 0.43 seconds`;
+                        }
+                        break;
+                        
+                    case 'ping':
+                        if (args.length < 2) {
+                            output = '<span class="terminal-error">Error: No host specified</span>';
+                        } else {
+                            const host = args[1];
+                            output = `PING ${host} (192.168.1.100) 56(84) bytes of data.
+64 bytes from ${host}: icmp_seq=1 ttl=64 time=0.035 ms
+64 bytes from ${host}: icmp_seq=2 ttl=64 time=0.046 ms
+64 bytes from ${host}: icmp_seq=3 ttl=64 time=0.063 ms
+64 bytes from ${host}: icmp_seq=4 ttl=64 time=0.057 ms
+
+--- ${host} ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3056ms
+rtt min/avg/max/mdev = 0.035/0.050/0.063/0.011 ms`;
+                        }
+                        break;
+                        
+                    default:
+                        output = `<span class="terminal-error">${cmd}: command not found</span>`;
+                }
+                
+                // Add the command output to the terminal
+                if (output) {
+                    addOutput(output);
+                }
+                
+                // Add a new prompt line
+                addPromptLine();
+                
+                // Scroll to the bottom of the terminal
+                terminalContent.scrollTop = terminalContent.scrollHeight;
+            }
+            
+            // Helper functions for terminal operations
+            function addOutput(text) {
+                const outputLine = document.createElement('div');
+                outputLine.innerHTML = text;
+                terminalOutput.appendChild(outputLine);
+            }
+            
+            function addPromptLine() {
+                const promptLine = document.createElement('div');
+                promptLine.innerHTML = `<span class="terminal-prompt">${terminalState.user}@${terminalState.host}:${terminalState.currentDir}$</span> <span class="terminal-command"></span>`;
+                terminalOutput.appendChild(promptLine);
+            }
+            
+            function clearTerminal() {
+                terminalOutput.innerHTML = '';
+                addPromptLine();
+            }
+            
+            function getFullPath(relativePath) {
+                if (relativePath === '~') {
+                    return '/home/kali';
+                } else if (relativePath.startsWith('~/')) {
+                    return '/home/kali/' + relativePath.substring(2);
+                } else if (relativePath.startsWith('/')) {
+                    return relativePath;
+                } else {
+                    return terminalState.currentPath[terminalState.currentPath.length - 1] + '/' + relativePath;
+                }
+            }
+            
+            function getCurrentPath() {
+                return terminalState.currentPath[terminalState.currentPath.length - 1];
+            }
+            
+            function getNodeAtPath(path) {
+                const fullPath = getFullPath(path);
+                
+                // Break the path into segments
+                const segments = fullPath.split('/').filter(segment => segment);
+                
+                // Start at the root
+                let currentNode = terminalState.fileSystem;
+                let currentPath = '';
+                
+                for (const segment of segments) {
+                    currentPath += '/' + segment;
+                    
+                    if (currentNode[currentPath] && currentNode[currentPath].type === 'directory') {
+                        currentNode = currentNode[currentPath].content;
+                    } else {
+                        return null;
+                    }
+                }
+                
+                return { path: fullPath, node: currentNode };
+            }
+            
+            function listDirectory(path) {
+                const nodeInfo = getNodeAtPath(path);
+                
+                if (!nodeInfo) {
+                    return `<span class="terminal-error">ls: cannot access '${path}': No such file or directory</span>`;
+                }
+                
+                const node = nodeInfo.node;
+                let output = '<div class="terminal-files">';
+                
+                for (const item in node) {
+                    if (node[item].type === 'directory') {
+                        output += `<span class="terminal-directory-item">${item}</span>`;
+                    } else {
+                        output += `<span class="terminal-file">${item}</span>`;
+                    }
+                }
+                
+                output += '</div>';
+                return output;
+            }
+            
+            function changeDirectory(path) {
+                if (path === '..') {
+                    if (terminalState.currentPath.length > 1) {
+                        terminalState.currentPath.pop();
+                        updateCurrentDir();
+                        return '';
+                    } else {
+                        return '<span class="terminal-error">cd: Already at root directory</span>';
+                    }
+                }
+                
+                const fullPath = getFullPath(path);
+                const segments = fullPath.split('/').filter(segment => segment);
+                
+                let currentNode = terminalState.fileSystem;
+                let currentPath = '';
+                let validPath = [];
+                
+                for (const segment of segments) {
+                    currentPath += '/' + segment;
+                    
+                    if (currentNode[currentPath] && currentNode[currentPath].type === 'directory') {
+                        validPath.push(currentPath);
+                        currentNode = currentNode[currentPath].content;
+                    } else {
+                        return `<span class="terminal-error">cd: ${path}: No such directory</span>`;
+                    }
+                }
+                
+                terminalState.currentPath = validPath;
+                updateCurrentDir();
+                return '';
+            }
+            
+            function updateCurrentDir() {
+                const fullPath = terminalState.currentPath[terminalState.currentPath.length - 1];
+                if (fullPath === '/home/kali') {
+                    terminalState.currentDir = '~';
+                } else if (fullPath.startsWith('/home/kali/')) {
+                    terminalState.currentDir = '~' + fullPath.substring('/home/kali'.length);
+                } else {
+                    terminalState.currentDir = fullPath;
+                }
+                
+                // Update the prompt in the UI
+                const promptElements = document.querySelectorAll('.terminal-prompt');
+                promptElements.forEach(element => {
+                    element.textContent = `${terminalState.user}@${terminalState.host}:${terminalState.currentDir}$`;
+                });
+            }
+            
+            function getFileContents(path) {
+                const fullPath = getFullPath(path);
+                const parentPath = fullPath.substring(0, fullPath.lastIndexOf('/'));
+                const fileName = fullPath.substring(fullPath.lastIndexOf('/') + 1);
+                
+                const nodeInfo = getNodeAtPath(parentPath);
+                
+                if (!nodeInfo) {
+                    return `<span class="terminal-error">cat: ${path}: No such file or directory</span>`;
+                }
+                
+                const node = nodeInfo.node;
+                
+                if (node[fileName] && node[fileName].type === 'file') {
+                    return node[fileName].content;
+                } else if (node[fileName] && node[fileName].type === 'directory') {
+                    return `<span class="terminal-error">cat: ${path}: Is a directory</span>`;
+                } else {
+                    return `<span class="terminal-error">cat: ${path}: No such file or directory</span>`;
+                }
+            }
+            
+            // Initialize terminal
+            updateCurrentDir();
+            terminalInput.focus();
+        });
+    </script>
+</body>
+</html> 

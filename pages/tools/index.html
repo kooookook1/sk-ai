@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking Tools - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Explore hacking tools and resources - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text">Loading Hacking Tools...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../tools/index.html" class="active"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="HACKING TOOLS ARSENAL">HACKING TOOLS ARSENAL</h1>
+                <p>Discover powerful tools for ethical hacking, penetration testing, and cybersecurity.</p>
+                <div class="cta-buttons">
+                    <a href="#tool-categories" class="btn primary-btn glow-effect">Browse Categories <i class="fas fa-arrow-down"></i></a>
+                    <a href="#operating-systems" class="btn secondary-btn glow-effect">By Operating System <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Tool Categories -->
+        <section id="tool-categories" class="tool-categories">
+            <h2 class="section-title">TOOL CATEGORIES</h2>
+            <div class="categories-grid">
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-bug"></i></div>
+                    <h3>Reverse Engineering</h3>
+                    <p>Tools for analyzing and understanding how software works.</p>
+                    <span class="tooltip-text">Disassemblers, decompilers, debuggers, and more!</span>
+                    <a href="categories/reverse-engineering.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-key"></i></div>
+                    <h3>Decryption Tools</h3>
+                    <p>Tools for breaking codes, cracking passwords, and analyzing encryption.</p>
+                    <span class="tooltip-text">Password crackers, hash analyzers, and cryptanalysis tools!</span>
+                    <a href="categories/decryption.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-search"></i></div>
+                    <h3>Information Gathering</h3>
+                    <p>Tools for collecting and analyzing information about targets.</p>
+                    <span class="tooltip-text">OSINT, reconnaissance, and intelligence gathering tools!</span>
+                    <a href="categories/information-gathering.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Network Penetration</h3>
+                    <p>Tools for testing and exploiting network vulnerabilities.</p>
+                    <span class="tooltip-text">Scanners, sniffers, exploits, and penetration testing frameworks!</span>
+                    <a href="categories/network-penetration.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Interactive Online Tools</h3>
+                    <p>Browser-based hacking tools that work right in your browser. No installation required.</p>
+                    <span class="tooltip-text">Encryption, network analysis, terminal simulation, and more!</span>
+                    <a href="interactive.html" class="btn small-btn pulse-animation glow-effect">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Security</h3>
+                    <p>Tools for testing and securing mobile applications and devices.</p>
+                    <span class="tooltip-text">Android and iOS security testing tools!</span>
+                    <a href="categories/mobile-security.html" class="btn small-btn pulse-animation">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Operating Systems -->
+        <section id="operating-systems" class="operating-systems">
+            <h2 class="section-title">BY OPERATING SYSTEM</h2>
+            <div class="os-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="windows"><i class="fab fa-windows"></i> Windows</button>
+                    <button class="tab-btn" data-tab="linux"><i class="fab fa-linux"></i> Linux</button>
+                    <button class="tab-btn" data-tab="android"><i class="fab fa-android"></i> Android</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="windows">
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-bug"></i></div>
+                                <h3>Ghidra</h3>
+                                <p>A powerful software reverse engineering framework developed by NSA.</p>
+                                <a href="windows/ghidra.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-key"></i></div>
+                                <h3>Hashcat</h3>
+                                <p>World's fastest password cracking tool with advanced features.</p>
+                                <a href="windows/hashcat.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-wifi"></i></div>
+                                <h3>Wireshark</h3>
+                                <p>Network protocol analyzer for network troubleshooting and analysis.</p>
+                                <a href="windows/wireshark.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-network-wired"></i></div>
+                                <h3>Nmap</h3>
+                                <p>Network discovery and security auditing utility.</p>
+                                <a href="windows/nmap.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-shield-alt"></i></div>
+                                <h3>Burp Suite</h3>
+                                <p>An integrated platform for performing security testing of web applications.</p>
+                                <a href="windows/burp-suite.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-file-code"></i></div>
+                                <h3>IDA Pro</h3>
+                                <p>Multi-processor disassembler and debugger for binary code analysis.</p>
+                                <a href="windows/ida-pro.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-user-secret"></i></div>
+                                <h3>Metasploit</h3>
+                                <p>Advanced open-source platform for developing, testing, and executing exploits.</p>
+                                <a href="windows/metasploit.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-database"></i></div>
+                                <h3>SQLMap</h3>
+                                <p>Automatic SQL injection and database takeover tool.</p>
+                                <a href="windows/sqlmap.html" class="btn small-btn">Learn More</a>
+                            </div>
+                        </div>
+                        <div class="view-more">
+                            <a href="windows/index.html" class="btn primary-btn">View All Windows Tools <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="linux">
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-terminal"></i></div>
+                                <h3>Kali Linux</h3>
+                                <p>Advanced penetration testing Linux distribution with hundreds of tools.</p>
+                                <a href="linux/kali.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-user-secret"></i></div>
+                                <h3>Aircrack-ng</h3>
+                                <p>Network software suite for wireless network security assessment.</p>
+                                <a href="linux/aircrack-ng.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-key"></i></div>
+                                <h3>John the Ripper</h3>
+                                <p>Password security auditing and password recovery tool.</p>
+                                <a href="linux/john-the-ripper.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-network-wired"></i></div>
+                                <h3>Hydra</h3>
+                                <p>Fast and flexible online password cracking tool.</p>
+                                <a href="linux/hydra.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-bug"></i></div>
+                                <h3>Radare2</h3>
+                                <p>Open-source complete framework for reverse-engineering and analyzing binaries.</p>
+                                <a href="linux/radare2.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-search"></i></div>
+                                <h3>Maltego</h3>
+                                <p>Open source intelligence and forensics application.</p>
+                                <a href="linux/maltego.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-shield-alt"></i></div>
+                                <h3>Snort</h3>
+                                <p>Network intrusion detection and prevention system.</p>
+                                <a href="linux/snort.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-wifi"></i></div>
+                                <h3>Kismet</h3>
+                                <p>Wireless network detector, sniffer, and intrusion detection system.</p>
+                                <a href="linux/kismet.html" class="btn small-btn">Learn More</a>
+                            </div>
+                        </div>
+                        <div class="view-more">
+                            <a href="linux/index.html" class="btn primary-btn">View All Linux Tools <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="android">
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-mobile-alt"></i></div>
+                                <h3>Termux</h3>
+                                <p>Android terminal emulator and Linux environment app.</p>
+                                <a href="android/termux.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-wifi"></i></div>
+                                <h3>WIBR+</h3>
+                                <p>WiFi BruteForce tool for testing network security.</p>
+                                <a href="android/wibr.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-network-wired"></i></div>
+                                <h3>zANTI</h3>
+                                <p>Mobile penetration testing toolkit for network assessment.</p>
+                                <a href="android/zanti.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-bug"></i></div>
+                                <h3>Drozer</h3>
+                                <p>Comprehensive security and attack framework for Android.</p>
+                                <a href="android/drozer.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-shield-alt"></i></div>
+                                <h3>NetHunter</h3>
+                                <p>Kali Linux platform for Android devices.</p>
+                                <a href="android/nethunter.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-search"></i></div>
+                                <h3>Fing</h3>
+                                <p>Network discovery and security analysis tool.</p>
+                                <a href="android/fing.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-user-secret"></i></div>
+                                <h3>AndroRAT</h3>
+                                <p>Remote Administration Tool for Android devices.</p>
+                                <a href="android/androrat.html" class="btn small-btn">Learn More</a>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon"><i class="fas fa-key"></i></div>
+                                <h3>DroidSheep</h3>
+                                <p>Session hijacking tool for testing network security.</p>
+                                <a href="android/droidsheep.html" class="btn small-btn">Learn More</a>
+                            </div>
+                        </div>
+                        <div class="view-more">
+                            <a href="android/index.html" class="btn primary-btn">View All Android Tools <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+            <div class="disclaimer-content">
+                <h2><i class="fas fa-exclamation-triangle"></i> IMPORTANT DISCLAIMER</h2>
+                <p>All tools and information provided on this website are for educational purposes only. The use of these tools for unauthorized access to computer systems is illegal and punishable by law. Always obtain proper authorization before testing security measures. We are not responsible for any misuse of the information provided.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p>The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navigation</h3>
+                        <ul>
+                            <li><a href="../../index.html">Home</a></li>
+                            <li><a href="../languages/index.html">Programming</a></li>
+                            <li><a href="../tools/index.html">Hacking Tools</a></li>
+                            <li><a href="../security/index.html">Cybersecurity</a></li>
+                            <li><a href="../ai/index.html">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="../tutorials/index.html">Tutorials</a></li>
+                            <li><a href="../articles/index.html">Articles</a></li>
+                            <li><a href="../downloads/index.html">Downloads</a></li>
+                            <li><a href="../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/interactive.js"></script>
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and panes
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanes.forEach(pane => pane.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show corresponding tab pane
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

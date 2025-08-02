@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Cybersecurity Solutions - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Explore how artificial intelligence is revolutionizing cybersecurity">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Article Content -->
+    <main class="article-content">
+        <article>
+            <header class="article-header">
+                <h1>AI-Powered Cybersecurity Solutions</h1>
+                <div class="article-meta">
+                    <span class="article-category">AI & ML</span>
+                    <span class="article-date">January 10, 2025</span>
+                    <span class="article-author">By ZERO Team</span>
+                </div>
+            </header>
+
+            <div class="article-body">
+                <p>Artificial Intelligence is transforming the cybersecurity landscape, providing advanced capabilities for threat detection, prevention, and response. This article explores how AI is revolutionizing cybersecurity and provides practical implementations.</p>
+
+                <h2>1. AI-Powered Threat Detection</h2>
+                <p>Machine learning algorithms can analyze vast amounts of data to identify patterns and detect threats that traditional signature-based systems might miss.</p>
+                
+                <div class="code-block">
+                    <pre><code>import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+
+class AIThreatDetector:
+    def __init__(self):
+        self.rf_model = RandomForestClassifier(n_estimators=100)
+        self.nn_model = MLPClassifier(hidden_layer_sizes=(100, 50), max_iter=500)
+        self.scaler = StandardScaler()
+        self.feature_columns = [
+            'packet_size', 'protocol', 'port', 'frequency',
+            'payload_entropy', 'connection_duration', 'bytes_sent', 'bytes_received'
+        ]
+    
+    def extract_features(self, network_traffic):
+        """Extract features from network traffic data"""
+        features = []
+        for traffic in network_traffic:
+            feature_vector = [
+                traffic.get('packet_size', 0),
+                traffic.get('protocol', 0),
+                traffic.get('port', 0),
+                traffic.get('frequency', 0),
+                self.calculate_entropy(traffic.get('payload', '')),
+                traffic.get('duration', 0),
+                traffic.get('bytes_sent', 0),
+                traffic.get('bytes_received', 0)
+            ]
+            features.append(feature_vector)
+        return np.array(features)
+    
+    def calculate_entropy(self, payload):
+        """Calculate Shannon entropy of payload"""
+        if not payload:
+            return 0
+        char_counts = {}
+        for char in payload:
+            char_counts[char] = char_counts.get(char, 0) + 1
+        
+        entropy = 0
+        length = len(payload)
+        for count in char_counts.values():
+            probability = count / length
+            entropy -= probability * np.log2(probability)
+        return entropy
+    
+    def train_models(self, training_data, labels):
+        """Train both Random Forest and Neural Network models"""
+        features = self.extract_features(training_data)
+        features_scaled = self.scaler.fit_transform(features)
+        
+        # Train Random Forest
+        self.rf_model.fit(features_scaled, labels)
+        
+        # Train Neural Network
+        self.nn_model.fit(features_scaled, labels)
+    
+    def detect_threats(self, network_traffic):
+        """Detect threats using ensemble of AI models"""
+        features = self.extract_features(network_traffic)
+        features_scaled = self.scaler.transform(features)
+        
+        # Get predictions from both models
+        rf_predictions = self.rf_model.predict_proba(features_scaled)
+        nn_predictions = self.nn_model.predict_proba(features_scaled)
+        
+        # Ensemble prediction (average of both models)
+        ensemble_predictions = (rf_predictions + nn_predictions) / 2
+        
+        threats = []
+        for i, prediction in enumerate(ensemble_predictions):
+            if prediction[1] > 0.8:  # High confidence threat
+                threats.append({
+                    'traffic_index': i,
+                    'threat_score': prediction[1],
+                    'confidence': 'high'
+                })
+            elif prediction[1] > 0.6:  # Medium confidence threat
+                threats.append({
+                    'traffic_index': i,
+                    'threat_score': prediction[1],
+                    'confidence': 'medium'
+                })
+        
+        return threats</code></pre>
+                </div>
+
+                <h2>2. Behavioral Analysis with AI</h2>
+                <p>AI can learn normal user and system behavior patterns to detect anomalies that might indicate security threats.</p>
+                
+                <div class="code-block">
+                    <pre><code>import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import LSTM, Dense, Dropout
+
+class BehavioralAnalyzer:
+    def __init__(self):
+        self.lstm_model = self.build_lstm_model()
+        self.behavioral_baselines = {}
+        self.anomaly_threshold = 0.1
+    
+    def build_lstm_model(self):
+        """Build LSTM model for sequence analysis"""
+        model = Sequential([
+            LSTM(64, return_sequences=True, input_shape=(None, 10)),
+            Dropout(0.2),
+            LSTM(32, return_sequences=False),
+            Dropout(0.2),
+            Dense(16, activation='relu'),
+            Dense(1, activation='sigmoid')
+        ])
+        
+        model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+        return model
+    
+    def extract_behavioral_features(self, user_activity):
+        """Extract behavioral features from user activity"""
+        features = []
+        for activity in user_activity:
+            feature_vector = [
+                activity.get('login_time', 0),
+                activity.get('logout_time', 0),
+                activity.get('commands_executed', 0),
+                activity.get('files_accessed', 0),
+                activity.get('network_connections', 0),
+                activity.get('data_transferred', 0),
+                activity.get('system_calls', 0),
+                activity.get('error_count', 0),
+                activity.get('session_duration', 0),
+                activity.get('geographic_location', 0)
+            ]
+            features.append(feature_vector)
+        return np.array(features)
+    
+    def train_behavioral_model(self, user_id, normal_activity):
+        """Train behavioral model for specific user"""
+        features = self.extract_behavioral_features(normal_activity)
+        
+        # Reshape for LSTM (samples, timesteps, features)
+        features_reshaped = features.reshape((1, features.shape[0], features.shape[1]))
+        
+        # Train model (simplified - in practice, you'd use more data)
+        self.lstm_model.fit(features_reshaped, np.array([0]), epochs=10, verbose=0)
+        
+        # Store baseline
+        self.behavioral_baselines[user_id] = {
+            'model': self.lstm_model,
+            'baseline_features': features
+        }
+    
+    def detect_anomalies(self, user_id, current_activity):
+        """Detect behavioral anomalies"""
+        if user_id not in self.behavioral_baselines:
+            return []
+        
+        current_features = self.extract_behavioral_features(current_activity)
+        baseline = self.behavioral_baselines[user_id]
+        
+        # Compare with baseline
+        anomalies = []
+        for i, feature_vector in enumerate(current_features):
+            # Calculate distance from baseline
+            baseline_mean = np.mean(baseline['baseline_features'], axis=0)
+            distance = np.linalg.norm(feature_vector - baseline_mean)
+            
+            if distance > self.anomaly_threshold:
+                anomalies.append({
+                    'activity_index': i,
+                    'anomaly_score': distance,
+                    'feature_vector': feature_vector
+                })
+        
+        return anomalies</code></pre>
+                </div>
+
+                <h2>3. AI-Powered Malware Detection</h2>
+                <p>Deep learning models can analyze file characteristics and behavior to detect sophisticated malware.</p>
+                
+                <div class="code-block">
+                    <pre><code>import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Conv1D, MaxPooling1D, Dense, Flatten, Dropout
+
+class AIMalwareDetector:
+    def __init__(self):
+        self.cnn_model = self.build_cnn_model()
+        self.feature_extractor = MalwareFeatureExtractor()
+    
+    def build_cnn_model(self):
+        """Build CNN model for malware detection"""
+        model = Sequential([
+            Conv1D(32, 3, activation='relu', input_shape=(1024, 1)),
+            MaxPooling1D(2),
+            Conv1D(64, 3, activation='relu'),
+            MaxPooling1D(2),
+            Conv1D(128, 3, activation='relu'),
+            MaxPooling1D(2),
+            Flatten(),
+            Dense(128, activation='relu'),
+            Dropout(0.5),
+            Dense(64, activation='relu'),
+            Dropout(0.3),
+            Dense(1, activation='sigmoid')
+        ])
+        
+        model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+        return model
+    
+    def extract_file_features(self, file_path):
+        """Extract features from file for malware analysis"""
+        features = []
+        
+        try:
+            with open(file_path, 'rb') as f:
+                # Read file header
+                header = f.read(1024)
+                features.extend(list(header))
+                
+                # Pad or truncate to 1024 bytes
+                if len(features) < 1024:
+                    features.extend([0] * (1024 - len(features)))
+                else:
+                    features = features[:1024]
+                
+                # Extract additional features
+                file_size = len(f.read())
+                f.seek(0)
+                
+                # Calculate entropy
+                content = f.read()
+                entropy = self.calculate_entropy(content)
+                
+                # Extract strings
+                strings = self.extract_strings(content)
+                
+                # Check for suspicious patterns
+                suspicious_patterns = self.check_suspicious_patterns(content)
+                
+        except Exception as e:
+            print(f"Error processing file: {e}")
+            features = [0] * 1024
+        
+        return {
+            'binary_features': features,
+            'file_size': file_size,
+            'entropy': entropy,
+            'string_count': len(strings),
+            'suspicious_patterns': suspicious_patterns
+        }
+    
+    def calculate_entropy(self, data):
+        """Calculate Shannon entropy of data"""
+        if not data:
+            return 0
+        
+        byte_counts = {}
+        for byte in data:
+            byte_counts[byte] = byte_counts.get(byte, 0) + 1
+        
+        entropy = 0
+        length = len(data)
+        for count in byte_counts.values():
+            probability = count / length
+            entropy -= probability * np.log2(probability)
+        return entropy
+    
+    def extract_strings(self, data, min_length=4):
+        """Extract printable strings from binary data"""
+        strings = []
+        current_string = ""
+        
+        for byte in data:
+            if 32 <= byte <= 126:  # Printable ASCII
+                current_string += chr(byte)
+            else:
+                if len(current_string) >= min_length:
+                    strings.append(current_string)
+                current_string = ""
+        
+        if len(current_string) >= min_length:
+            strings.append(current_string)
+        
+        return strings
+    
+    def check_suspicious_patterns(self, data):
+        """Check for suspicious patterns in file content"""
+        suspicious_patterns = []
+        
+        # Check for common malware signatures
+        malware_signatures = [
+            b'CreateRemoteThread',
+            b'VirtualAlloc',
+            b'WriteProcessMemory',
+            b'CreateProcess',
+            b'RegCreateKey',
+            b'URLDownloadToFile'
+        ]
+        
+        for signature in malware_signatures:
+            if signature in data:
+                suspicious_patterns.append(signature.decode())
+        
+        return suspicious_patterns
+    
+    def detect_malware(self, file_path):
+        """Detect malware in file"""
+        features = self.extract_file_features(file_path)
+        
+        # Prepare input for CNN
+        binary_features = np.array(features['binary_features']).reshape(1, 1024, 1)
+        
+        # Get prediction
+        prediction = self.cnn_model.predict(binary_features)[0][0]
+        
+        # Combine with other features
+        risk_score = prediction
+        
+        # Adjust based on other features
+        if features['entropy'] > 7.5:  # High entropy might indicate encryption/packing
+            risk_score += 0.2
+        
+        if features['suspicious_patterns']:
+            risk_score += 0.3
+        
+        if features['file_size'] < 1000:  # Very small files might be suspicious
+            risk_score += 0.1
+        
+        return {
+            'file_path': file_path,
+            'malware_probability': min(risk_score, 1.0),
+            'suspicious_patterns': features['suspicious_patterns'],
+            'entropy': features['entropy'],
+            'file_size': features['file_size']
+        }</code></pre>
+                </div>
+
+                <h2>4. AI-Powered Phishing Detection</h2>
+                <p>Machine learning can analyze emails and websites to detect sophisticated phishing attempts.</p>
+                
+                <div class="code-block">
+                    <pre><code>import re
+from urllib.parse import urlparse
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.ensemble import GradientBoostingClassifier
+
+class AIPhishingDetector:
+    def __init__(self):
+        self.text_classifier = GradientBoostingClassifier()
+        self.url_classifier = GradientBoostingClassifier()
+        self.tfidf_vectorizer = TfidfVectorizer(max_features=1000)
+        self.suspicious_domains = set()
+    
+    def extract_email_features(self, email_content):
+        """Extract features from email content"""
+        features = {
+            'has_urgent_language': self.check_urgent_language(email_content),
+            'has_money_mentions': self.check_money_mentions(email_content),
+            'has_suspicious_links': self.check_suspicious_links(email_content),
+            'has_attachments': self.check_attachments(email_content),
+            'sender_reputation': self.check_sender_reputation(email_content),
+            'grammar_errors': self.count_grammar_errors(email_content),
+            'text_length': len(email_content),
+            'link_count': len(re.findall(r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+', email_content))
+        }
+        return features
+    
+    def check_urgent_language(self, text):
+        """Check for urgent language patterns"""
+        urgent_words = [
+            'urgent', 'immediate', 'action required', 'account suspended',
+            'verify now', 'click here', 'limited time', 'expires soon'
+        ]
+        return any(word in text.lower() for word in urgent_words)
+    
+    def check_money_mentions(self, text):
+        """Check for money-related language"""
+        money_words = [
+            'bank', 'account', 'credit card', 'payment', 'refund',
+            'invoice', 'billing', 'financial', 'money', 'cash'
+        ]
+        return any(word in text.lower() for word in money_words)
+    
+    def check_suspicious_links(self, text):
+        """Check for suspicious links"""
+        urls = re.findall(r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+', text)
+        
+        for url in urls:
+            parsed = urlparse(url)
+            domain = parsed.netloc.lower()
+            
+            # Check for suspicious patterns
+            if any(pattern in domain for pattern in ['bit.ly', 'tinyurl', 'goo.gl']):
+                return True
+            
+            if domain in self.suspicious_domains:
+                return True
+        
+        return False
+    
+    def extract_url_features(self, url):
+        """Extract features from URL"""
+        parsed = urlparse(url)
+        domain = parsed.netloc.lower()
+        path = parsed.path.lower()
+        query = parsed.query.lower()
+        
+        features = {
+            'domain_length': len(domain),
+            'path_length': len(path),
+            'query_length': len(query),
+            'has_https': url.startswith('https'),
+            'subdomain_count': domain.count('.'),
+            'has_suspicious_words': self.check_suspicious_words_in_url(url),
+            'ip_in_domain': self.is_ip_in_domain(domain),
+            'domain_age': self.get_domain_age(domain),
+            'redirect_count': self.count_redirects(url)
+        }
+        
+        return features
+    
+    def check_suspicious_words_in_url(self, url):
+        """Check for suspicious words in URL"""
+        suspicious_words = [
+            'login', 'signin', 'verify', 'secure', 'account',
+            'bank', 'paypal', 'amazon', 'google', 'facebook'
+        ]
+        return any(word in url.lower() for word in suspicious_words)
+    
+    def is_ip_in_domain(self, domain):
+        """Check if domain contains IP address"""
+        ip_pattern = r'\b(?:\d{1,3}\.){3}\d{1,3}\b'
+        return bool(re.search(ip_pattern, domain))
+    
+    def detect_phishing(self, email_content, urls=None):
+        """Detect phishing in email and URLs"""
+        email_features = self.extract_email_features(email_content)
+        
+        # Text-based classification
+        text_features = self.tfidf_vectorizer.transform([email_content])
+        text_score = self.text_classifier.predict_proba(text_features)[0][1]
+        
+        # Feature-based classification
+        feature_score = sum(email_features.values()) / len(email_features)
+        
+        # URL analysis
+        url_scores = []
+        if urls:
+            for url in urls:
+                url_features = self.extract_url_features(url)
+                url_score = self.url_classifier.predict_proba([list(url_features.values())])[0][1]
+                url_scores.append(url_score)
+        
+        # Combine scores
+        final_score = (text_score + feature_score) / 2
+        if url_scores:
+            final_score = (final_score + max(url_scores)) / 2
+        
+        return {
+            'phishing_probability': final_score,
+            'email_features': email_features,
+            'url_scores': url_scores,
+            'risk_level': 'high' if final_score > 0.7 else 'medium' if final_score > 0.4 else 'low'
+        }</code></pre>
+                </div>
+
+                <h2>5. AI-Powered Incident Response</h2>
+                <p>AI can automate incident response and provide intelligent recommendations for threat mitigation.</p>
+                
+                <div class="code-block">
+                    <pre><code>class AIIncidentResponder:
+    def __init__(self):
+        self.response_playbooks = self.load_response_playbooks()
+        self.threat_intelligence = self.load_threat_intelligence()
+        self.automation_engine = AutomationEngine()
+    
+    def analyze_incident(self, incident_data):
+        """Analyze security incident and determine response"""
+        threat_type = self.classify_threat(incident_data)
+        severity = self.assess_severity(incident_data)
+        
+        # Get appropriate response playbook
+        playbook = self.get_response_playbook(threat_type, severity)
+        
+        # Generate automated response
+        response_actions = self.generate_response_actions(incident_data, playbook)
+        
+        return {
+            'threat_type': threat_type,
+            'severity': severity,
+            'playbook': playbook,
+            'response_actions': response_actions,
+            'automation_level': self.determine_automation_level(severity)
+        }
+    
+    def classify_threat(self, incident_data):
+        """Classify the type of threat"""
+        indicators = incident_data.get('indicators', [])
+        
+        if any('ransomware' in indicator.lower() for indicator in indicators):
+            return 'ransomware'
+        elif any('phishing' in indicator.lower() for indicator in indicators):
+            return 'phishing'
+        elif any('ddos' in indicator.lower() for indicator in indicators):
+            return 'ddos'
+        elif any('malware' in indicator.lower() for indicator in indicators):
+            return 'malware'
+        else:
+            return 'unknown'
+    
+    def assess_severity(self, incident_data):
+        """Assess incident severity"""
+        factors = {
+            'affected_systems': len(incident_data.get('affected_systems', [])),
+            'data_compromised': incident_data.get('data_compromised', False),
+            'user_impact': incident_data.get('user_impact', 0),
+            'financial_impact': incident_data.get('financial_impact', 0)
+        }
+        
+        severity_score = (
+            factors['affected_systems'] * 0.3 +
+            factors['data_compromised'] * 0.4 +
+            factors['user_impact'] * 0.2 +
+            factors['financial_impact'] * 0.1
+        )
+        
+        if severity_score > 0.8:
+            return 'critical'
+        elif severity_score > 0.6:
+            return 'high'
+        elif severity_score > 0.4:
+            return 'medium'
+        else:
+            return 'low'
+    
+    def generate_response_actions(self, incident_data, playbook):
+        """Generate automated response actions"""
+        actions = []
+        
+        for step in playbook['steps']:
+            if step['automation_level'] == 'full':
+                # Fully automated action
+                action_result = self.automation_engine.execute_action(step['action'])
+                actions.append({
+                    'action': step['action'],
+                    'status': 'automated',
+                    'result': action_result
+                })
+            elif step['automation_level'] == 'partial':
+                # Partially automated action
+                action_result = self.automation_engine.prepare_action(step['action'])
+                actions.append({
+                    'action': step['action'],
+                    'status': 'prepared',
+                    'result': action_result,
+                    'requires_approval': True
+                })
+            else:
+                # Manual action
+                actions.append({
+                    'action': step['action'],
+                    'status': 'manual',
+                    'requires_approval': True
+                })
+        
+        return actions
+    
+    def determine_automation_level(self, severity):
+        """Determine automation level based on severity"""
+        automation_levels = {
+            'critical': 'full',
+            'high': 'partial',
+            'medium': 'partial',
+            'low': 'manual'
+        }
+        return automation_levels.get(severity, 'manual')</code></pre>
+                </div>
+
+                <h2>6. Implementation Considerations</h2>
+                <p>When implementing AI-powered cybersecurity solutions, consider these important factors:</p>
+                
+                <ul>
+                    <li><strong>Data Quality:</strong> Ensure high-quality training data for accurate AI models</li>
+                    <li><strong>False Positives:</strong> Balance detection sensitivity with false positive rates</li>
+                    <li><strong>Model Updates:</strong> Regularly update AI models with new threat intelligence</li>
+                    <li><strong>Explainability:</strong> Ensure AI decisions can be explained and audited</li>
+                    <li><strong>Integration:</strong> Seamlessly integrate AI solutions with existing security infrastructure</li>
+                </ul>
+
+                <h2>Conclusion</h2>
+                <p>AI-powered cybersecurity solutions represent the future of threat detection and response. By leveraging machine learning and deep learning techniques, organizations can significantly enhance their security posture and stay ahead of evolving threats.</p>
+
+                <div class="article-tags">
+                    <span class="tag">Artificial Intelligence</span>
+                    <span class="tag">Machine Learning</span>
+                    <span class="tag">Cybersecurity</span>
+                    <span class="tag">Threat Detection</span>
+                    <span class="tag">Deep Learning</span>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../languages/index.html">Programming</a></li>
+                        <li><a href="../tools/index.html">Hacking Tools</a></li>
+                        <li><a href="../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="index.html">Articles</a></li>
+                        <li><a href="../downloads/index.html">Downloads</a></li>
+                        <li><a href="../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/terminal.js"></script>
+</body>
+</html> 

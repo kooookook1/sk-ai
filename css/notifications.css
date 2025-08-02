@@ -1,0 +1,184 @@
+/* ===== NOTIFICATIONS STYLES ===== */
+
+/* General Notification */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 14px;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    max-width: 350px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification::before {
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Notification Types */
+.notification.success {
+    background-color: rgba(12, 255, 12, 0.1);
+    border-left: 4px solid var(--success-color);
+}
+
+.notification.success::before {
+    content: '\f00c'; /* check icon */
+    color: var(--success-color);
+}
+
+.notification.error {
+    background-color: rgba(255, 0, 51, 0.1);
+    border-left: 4px solid var(--danger-color);
+}
+
+.notification.error::before {
+    content: '\f00d'; /* times icon */
+    color: var(--danger-color);
+}
+
+.notification.info {
+    background-color: rgba(0, 255, 255, 0.1);
+    border-left: 4px solid var(--info-color);
+}
+
+.notification.info::before {
+    content: '\f129'; /* info icon */
+    color: var(--info-color);
+}
+
+.notification.warning {
+    background-color: rgba(255, 255, 0, 0.1);
+    border-left: 4px solid var(--warning-color);
+}
+
+.notification.warning::before {
+    content: '\f071'; /* exclamation-triangle icon */
+    color: var(--warning-color);
+}
+
+/* Notification Animation */
+@keyframes notificationPulse {
+    0% { box-shadow: 0 0 0 0 rgba(12, 255, 12, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(12, 255, 12, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(12, 255, 12, 0); }
+}
+
+.notification.success.show {
+    animation: notificationPulse 1.5s infinite;
+}
+
+/* RTL Support */
+[dir="rtl"] .notification {
+    right: auto;
+    left: 20px;
+    border-left: none;
+    border-right: 4px solid;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .notification {
+        max-width: 90%;
+        bottom: 10px;
+        right: 5%;
+        left: 5%;
+    }
+    
+    [dir="rtl"] .notification {
+        right: 5%;
+        left: 5%;
+    }
+}
+
+/* Interactive Tooltip Styles */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltip-text {
+    visibility: hidden;
+    width: 120px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--border-color) transparent transparent transparent;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Pulse Animation for Important Elements */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+/* Glow Effect for Highlighted Elements */
+.glow-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(12, 255, 12, 0.4) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-effect:hover::after {
+    opacity: 1;
+}

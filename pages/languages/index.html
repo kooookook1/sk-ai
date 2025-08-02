@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Languages - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Explore programming languages resources - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text">Loading Programming Resources...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../languages/index.html" class="active"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="PROGRAMMING LANGUAGES">PROGRAMMING LANGUAGES</h1>
+                <p>Master the art of coding with comprehensive guides, tutorials, and resources.</p>
+                <div class="cta-buttons">
+                    <a href="#popular-languages" class="btn primary-btn glow-effect">Popular Languages <i class="fas fa-arrow-down"></i></a>
+                    <a href="#learning-paths" class="btn secondary-btn glow-effect">Learning Paths <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Popular Languages -->
+        <section id="popular-languages" class="featured-categories">
+            <h2 class="section-title">POPULAR PROGRAMMING LANGUAGES</h2>
+            <div class="categories-grid">
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python</h3>
+                    <p>A versatile language used for web development, data science, AI, and automation.</p>
+                    <span class="tooltip-text">Perfect for beginners and professionals alike!</span>
+                    <a href="python/index.html" class="btn small-btn pulse-animation">Learn Python <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fab fa-js"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>The language of the web, essential for front-end and back-end development.</p>
+                    <span class="tooltip-text">Power the interactive web with JavaScript!</span>
+                    <a href="javascript/index.html" class="btn small-btn pulse-animation">Learn JavaScript <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fab fa-java"></i></div>
+                    <h3>Java</h3>
+                    <p>A robust language for enterprise applications, Android development, and more.</p>
+                    <span class="tooltip-text">Write once, run anywhere!</span>
+                    <a href="java/index.html" class="btn small-btn pulse-animation">Learn Java <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-copyright"></i></div>
+                    <h3>C/C++</h3>
+                    <p>Powerful languages for system programming, game development, and performance-critical applications.</p>
+                    <span class="tooltip-text">The foundation of modern computing!</span>
+                    <a href="cpp/index.html" class="btn small-btn pulse-animation">Learn C/C++ <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Paths -->
+        <section id="learning-paths" class="learning-paths">
+            <h2 class="section-title">LEARNING PATHS</h2>
+            <div class="path-cards">
+                <div class="path-card">
+                    <div class="path-header">
+                        <div class="path-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Web Development</h3>
+                    </div>
+                    <div class="path-content">
+                        <p>Master the art of building websites and web applications.</p>
+                        <ul class="path-steps">
+                            <li><i class="fas fa-check-circle"></i> HTML & CSS Fundamentals</li>
+                            <li><i class="fas fa-check-circle"></i> JavaScript & DOM Manipulation</li>
+                            <li><i class="fas fa-check-circle"></i> Frontend Frameworks (React, Vue, Angular)</li>
+                            <li><i class="fas fa-check-circle"></i> Backend Development (Node.js, Django, etc.)</li>
+                            <li><i class="fas fa-check-circle"></i> Database Integration</li>
+                        </ul>
+                        <a href="paths/web-development.html" class="btn primary-btn">Start Path <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-header">
+                        <div class="path-icon"><i class="fas fa-robot"></i></div>
+                        <h3>AI & Machine Learning</h3>
+                    </div>
+                    <div class="path-content">
+                        <p>Dive into the world of artificial intelligence and machine learning.</p>
+                        <ul class="path-steps">
+                            <li><i class="fas fa-check-circle"></i> Python for Data Science</li>
+                            <li><i class="fas fa-check-circle"></i> Mathematics for ML</li>
+                            <li><i class="fas fa-check-circle"></i> Machine Learning Algorithms</li>
+                            <li><i class="fas fa-check-circle"></i> Deep Learning & Neural Networks</li>
+                            <li><i class="fas fa-check-circle"></i> AI Project Implementation</li>
+                        </ul>
+                        <a href="paths/ai-ml.html" class="btn primary-btn">Start Path <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="path-card">
+                    <div class="path-header">
+                        <div class="path-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>Mobile Development</h3>
+                    </div>
+                    <div class="path-content">
+                        <p>Create powerful mobile applications for iOS and Android.</p>
+                        <ul class="path-steps">
+                            <li><i class="fas fa-check-circle"></i> Mobile UI/UX Design</li>
+                            <li><i class="fas fa-check-circle"></i> Native Development (Swift, Kotlin)</li>
+                            <li><i class="fas fa-check-circle"></i> Cross-Platform Development (React Native, Flutter)</li>
+                            <li><i class="fas fa-check-circle"></i> App Testing & Deployment</li>
+                            <li><i class="fas fa-check-circle"></i> App Store Optimization</li>
+                        </ul>
+                        <a href="paths/mobile-development.html" class="btn primary-btn">Start Path <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p>The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navigation</h3>
+                        <ul>
+                            <li><a href="../../index.html">Home</a></li>
+                            <li><a href="../languages/index.html">Programming</a></li>
+                            <li><a href="../tools/index.html">Hacking Tools</a></li>
+                            <li><a href="../security/index.html">Cybersecurity</a></li>
+                            <li><a href="../ai/index.html">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="../tutorials/index.html">Tutorials</a></li>
+                            <li><a href="../articles/index.html">Articles</a></li>
+                            <li><a href="../downloads/index.html">Downloads</a></li>
+                            <li><a href="../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/interactive.js"></script>
+</body>
+</html>

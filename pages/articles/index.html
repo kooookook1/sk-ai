@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Latest articles on hacking, programming, and cybersecurity - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text">Loading Articles...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="LATEST ARTICLES">LATEST ARTICLES</h1>
+                <p>Stay updated with the latest insights in hacking, programming, and cybersecurity.</p>
+                <div class="cta-buttons">
+                    <a href="#featured-articles" class="btn primary-btn glow-effect">Featured Articles <i class="fas fa-arrow-down"></i></a>
+                    <a href="#all-articles" class="btn secondary-btn glow-effect">All Articles <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Featured Articles -->
+        <section id="featured-articles" class="latest-articles">
+            <h2 class="section-title">FEATURED ARTICLES</h2>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="../../images/article1.jpg" alt="Advanced Python Techniques">
+                    </div>
+                    <div class="article-content">
+                        <h3>Advanced Python Techniques for Ethical Hackers</h3>
+                        <p>Learn how to leverage Python's powerful libraries for security testing and penetration.</p>
+                        <a href="python-for-hackers.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="../../images/article2.jpg" alt="Network Security">
+                    </div>
+                    <div class="article-content">
+                        <h3>Modern Network Security Protocols</h3>
+                        <p>Explore the latest developments in network security and how to implement them.</p>
+                        <a href="network-security.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="../../images/article3.jpg" alt="AI in Cybersecurity">
+                    </div>
+                    <div class="article-content">
+                        <h3>AI-Powered Cybersecurity Solutions</h3>
+                        <p>Discover how artificial intelligence is revolutionizing the cybersecurity landscape.</p>
+                        <a href="ai-cybersecurity.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- All Articles -->
+        <section id="all-articles" class="all-articles">
+            <h2 class="section-title">ALL ARTICLES</h2>
+            <div class="articles-list">
+                <article class="article-item">
+                    <div class="article-meta">
+                        <span class="article-category">Programming</span>
+                        <span class="article-date">January 15, 2025</span>
+                    </div>
+                    <h3><a href="python-for-hackers.html">Advanced Python Techniques for Ethical Hackers</a></h3>
+                    <p>Master Python for security testing with practical examples and real-world scenarios.</p>
+                </article>
+                <article class="article-item">
+                    <div class="article-meta">
+                        <span class="article-category">Cybersecurity</span>
+                        <span class="article-date">January 12, 2025</span>
+                    </div>
+                    <h3><a href="network-security.html">Modern Network Security Protocols</a></h3>
+                    <p>Comprehensive guide to implementing cutting-edge network security measures.</p>
+                </article>
+                <article class="article-item">
+                    <div class="article-meta">
+                        <span class="article-category">AI & ML</span>
+                        <span class="article-date">January 10, 2025</span>
+                    </div>
+                    <h3><a href="ai-cybersecurity.html">AI-Powered Cybersecurity Solutions</a></h3>
+                    <p>How artificial intelligence is transforming the cybersecurity industry.</p>
+                </article>
+                <article class="article-item">
+                    <div class="article-meta">
+                        <span class="article-category">Hacking Tools</span>
+                        <span class="article-date">January 8, 2025</span>
+                    </div>
+                    <h3><a href="metasploit-guide.html">Complete Metasploit Framework Guide</a></h3>
+                    <p>Step-by-step tutorial on using Metasploit for penetration testing.</p>
+                </article>
+                <article class="article-item">
+                    <div class="article-meta">
+                        <span class="article-category">Web Security</span>
+                        <span class="article-date">January 5, 2025</span>
+                    </div>
+                    <h3><a href="web-vulnerabilities.html">Common Web Vulnerabilities and Prevention</a></h3>
+                    <p>Learn about OWASP Top 10 vulnerabilities and how to prevent them.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p>The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navigation</h3>
+                        <ul>
+                            <li><a href="../../index.html">Home</a></li>
+                            <li><a href="../languages/index.html">Programming</a></li>
+                            <li><a href="../tools/index.html">Hacking Tools</a></li>
+                            <li><a href="../security/index.html">Cybersecurity</a></li>
+                            <li><a href="../ai/index.html">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="../tutorials/index.html">Tutorials</a></li>
+                            <li><a href="index.html">Articles</a></li>
+                            <li><a href="../downloads/index.html">Downloads</a></li>
+                            <li><a href="../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/terminal.js"></script>
+</body>
+</html> 

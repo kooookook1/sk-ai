@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John the Ripper - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Complete guide to John the Ripper password cracking tool">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="index.html" class="active"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="tool-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="JOHN THE RIPPER">JOHN THE RIPPER</h1>
+                <p>Fast password cracker available for many operating systems, supporting hundreds of hash and cipher types.</p>
+                <div class="cta-buttons">
+                    <a href="#installation" class="btn primary-btn glow-effect">Installation <i class="fas fa-download"></i></a>
+                    <a href="#usage" class="btn secondary-btn glow-effect">Usage Guide <i class="fas fa-book"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="installation" class="installation-guide">
+            <h2 class="section-title">INSTALLATION GUIDE</h2>
+            
+            <div class="installation-methods">
+                <div class="method-card">
+                    <h3><i class="fab fa-linux"></i> Linux Installation</h3>
+                    <div class="code-block">
+                        <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install john
+
+# CentOS/RHEL
+sudo yum install john
+
+# Arch Linux
+sudo pacman -S john
+
+# Compile from source
+git clone https://github.com/openwall/john.git
+cd john/src
+make
+sudo make install</code></pre>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3><i class="fab fa-windows"></i> Windows Installation</h3>
+                    <div class="code-block">
+                        <pre><code># Download from official website
+https://www.openwall.com/john/
+
+# Or use Chocolatey
+choco install john
+
+# Or use winget
+winget install Openwall.JohnTheRipper
+
+# Extract and add to PATH
+# Download zip file and extract to C:\john
+# Add C:\john\run to system PATH</code></pre>
+                    </div>
+                </div>
+
+                <div class="method-card">
+                    <h3><i class="fab fa-apple"></i> macOS Installation</h3>
+                    <div class="code-block">
+                        <pre><code># Using Homebrew
+brew install john
+
+# Or compile from source
+git clone https://github.com/openwall/john.git
+cd john/src
+make
+sudo make install</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="usage" class="usage-guide">
+            <h2 class="section-title">USAGE GUIDE</h2>
+            
+            <div class="usage-steps">
+                <div class="step-card">
+                    <h3>Step 1: Basic Usage</h3>
+                    <div class="code-block">
+                        <pre><code># Basic syntax
+john [options] [password_files]
+
+# Crack password file
+john passwd.txt
+
+# Show cracked passwords
+john --show passwd.txt
+
+# Resume interrupted session
+john --restore
+
+# List supported formats
+john --list=formats</code></pre>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3>Step 2: Hash Types</h3>
+                    <div class="code-block">
+                        <pre><code># Specify hash format
+john --format=raw-md5 hashes.txt
+john --format=raw-sha1 hashes.txt
+john --format=raw-sha256 hashes.txt
+
+# Unix password hashes
+john --format=crypt passwd.txt
+john --format=sha512crypt passwd.txt
+
+# Windows password hashes
+john --format=nt hashes.txt
+john --format=lm hashes.txt
+
+# Common formats
+john --format=raw-md5,raw-sha1,raw-sha256 hashes.txt</code></pre>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3>Step 3: Attack Modes</h3>
+                    <div class="code-block">
+                        <pre><code># Dictionary attack
+john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
+
+# Brute force attack
+john --incremental=ASCII hashes.txt
+
+# Mask attack
+john --mask=?l?l?l?l?l?l hashes.txt
+john --mask=?d?d?d?d hashes.txt
+
+# Rule-based attack
+john --rules=Single hashes.txt
+john --rules=Wordlist hashes.txt</code></pre>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <h3>Step 4: Advanced Options</h3>
+                    <div class="code-block">
+                        <pre><code># Multi-threading
+john --threads=4 hashes.txt
+
+# Custom charset
+john --mask=?l?l?l?d --charset=abcdefghijklmnopqrstuvwxyz0123456789
+
+# Session management
+john --session=my_session hashes.txt
+john --restore=my_session
+
+# Output options
+john --show=left hashes.txt
+john --show=loaded hashes.txt</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hash-formats">
+            <h2 class="section-title">SUPPORTED HASH FORMATS</h2>
+            
+            <div class="formats-grid">
+                <div class="format-category">
+                    <h3><i class="fas fa-key"></i> Unix/Linux Hashes</h3>
+                    <div class="code-block">
+                        <pre><code># Traditional DES (crypt)
+$1$salt$hash
+
+# MD5 (crypt)
+$1$salt$hash
+
+# SHA-256 (crypt)
+$5$salt$hash
+
+# SHA-512 (crypt)
+$6$salt$hash
+
+# Blowfish (bcrypt)
+$2a$cost$salt$hash
+$2b$cost$salt$hash
+$2y$cost$salt$hash</code></pre>
+                    </div>
+                </div>
+
+                <div class="format-category">
+                    <h3><i class="fab fa-windows"></i> Windows Hashes</h3>
+                    <div class="code-block">
+                        <pre><code># LM Hash
+LM_HASH:NTLM_HASH
+
+# NTLM Hash
+NTLM_HASH
+
+# NT Hash
+NT_HASH
+
+# Domain Cached Credentials
+DCC_HASH
+
+# Kerberos AS-REP
+$krb5asrep$user$realm$hash</code></pre>
+                    </div>
+                </div>
+
+                <div class="format-category">
+                    <h3><i class="fas fa-database"></i> Database Hashes</h3>
+                    <div class="code-block">
+                        <pre><code># MySQL
+*HASH
+
+# PostgreSQL
+md5$salt$hash
+
+# Oracle
+S:HASH
+
+# MSSQL
+0x0100HASH
+
+# SQLite
+hash</code></pre>
+                    </div>
+                </div>
+
+                <div class="format-category">
+                    <h3><i class="fas fa-globe"></i> Web Application Hashes</h3>
+                    <div class="code-block">
+                        <pre><code># Raw MD5
+hash
+
+# Raw SHA1
+hash
+
+# Raw SHA256
+hash
+
+# WordPress
+$P$salt$hash
+
+# Joomla
+hash:salt
+
+# Drupal
+$S$salt$hash</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="attack-modes">
+            <h2 class="section-title">ATTACK MODES</h2>
+            
+            <div class="attack-modes-grid">
+                <div class="attack-mode">
+                    <h3><i class="fas fa-book"></i> Dictionary Attack</h3>
+                    <p>Use a wordlist to test common passwords against hashes.</p>
+                    <div class="code-block">
+                        <pre><code># Basic dictionary attack
+john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt
+
+# Multiple wordlists
+john --wordlist=wordlist1.txt,wordlist2.txt hashes.txt
+
+# Case variations
+john --wordlist=wordlist.txt --rules=Single hashes.txt
+
+# Common wordlists
+/usr/share/wordlists/rockyou.txt
+/usr/share/wordlists/dirb/common.txt
+/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt</code></pre>
+                    </div>
+                </div>
+
+                <div class="attack-mode">
+                    <h3><i class="fas fa-cogs"></i> Brute Force Attack</h3>
+                    <p>Systematically try all possible character combinations.</p>
+                    <div class="code-block">
+                        <pre><code># Incremental mode
+john --incremental=ASCII hashes.txt
+john --incremental=Alnum hashes.txt
+john --incremental=Lower hashes.txt
+
+# Custom charset
+john --incremental=Custom hashes.txt
+
+# Define custom charset
+john --mask=?l?l?l?l?l?l hashes.txt
+john --mask=?d?d?d?d hashes.txt
+john --mask=?u?l?l?l?d?d hashes.txt</code></pre>
+                    </div>
+                </div>
+
+                <div class="attack-mode">
+                    <h3><i class="fas fa-mask"></i> Mask Attack</h3>
+                    <p>Use pattern-based attacks for passwords with known structure.</p>
+                    <div class="code-block">
+                        <pre><code># Common patterns
+john --mask=?l?l?l?l?l?l hashes.txt  # 6 lowercase letters
+john --mask=?u?l?l?l?l?l hashes.txt # 1 uppercase + 5 lowercase
+john --mask=?d?d?d?d hashes.txt     # 4 digits
+john --mask=?l?l?l?d?d?d hashes.txt # 3 letters + 3 digits
+
+# Custom patterns
+john --mask=admin?d?d hashes.txt    # admin + 2 digits
+john --mask=pass?l?d hashes.txt     # pass + 1 letter + 1 digit
+
+# Character sets
+?l = lowercase letters (a-z)
+?u = uppercase letters (A-Z)
+?d = digits (0-9)
+?s = special characters
+?a = all characters</code></pre>
+                    </div>
+                </div>
+
+                <div class="attack-mode">
+                    <h3><i class="fas fa-magic"></i> Rule-Based Attack</h3>
+                    <p>Apply transformation rules to wordlist entries.</p>
+                    <div class="code-block">
+                        <pre><code># Built-in rules
+john --rules=Single hashes.txt
+john --rules=Wordlist hashes.txt
+john --rules=Extra hashes.txt
+john --rules=Jumbo hashes.txt
+
+# Custom rules
+john --rules=my_rules hashes.txt
+
+# Rule examples
+: = no change
+l = lowercase
+u = uppercase
+c = capitalize
+r = reverse
+d = duplicate
+f = reflect
+{ = rotate left
+} = rotate right</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="advanced-techniques">
+            <h2 class="section-title">ADVANCED TECHNIQUES</h2>
+            
+            <div class="techniques-grid">
+                <div class="technique-card">
+                    <h3><i class="fas fa-tools"></i> Hash Extraction</h3>
+                    <p>Extract hashes from various sources for cracking.</p>
+                    <div class="code-block">
+                        <pre><code># Extract from /etc/passwd and /etc/shadow
+unshadow passwd shadow > unshadowed.txt
+john unshadowed.txt
+
+# Extract from Windows SAM
+pwdump system sam > hashes.txt
+john --format=nt hashes.txt
+
+# Extract from memory dump
+volatility -f memory.dmp --profile=Win7SP1x64 hashdump
+john --format=nt hashes.txt
+
+# Extract from database
+# Use appropriate tools for each database type</code></pre>
+                    </div>
+                </div>
+
+                <div class="technique-card">
+                    <h3><i class="fas fa-network-wired"></i> Distributed Cracking</h3>
+                    <p>Use multiple machines to speed up the cracking process.</p>
+                    <div class="code-block">
+                        <pre><code># Split work across machines
+john --fork=4 hashes.txt
+
+# Use MPI for distributed cracking
+mpirun -np 4 john --format=nt hashes.txt
+
+# Network distributed cracking
+john --node=1/4 hashes.txt  # Machine 1 of 4
+john --node=2/4 hashes.txt  # Machine 2 of 4
+john --node=3/4 hashes.txt  # Machine 3 of 4
+john --node=4/4 hashes.txt  # Machine 4 of 4</code></pre>
+                    </div>
+                </div>
+
+                <div class="technique-card">
+                    <h3><i class="fas fa-chart-line"></i> Performance Optimization</h3>
+                    <p>Optimize John the Ripper for maximum performance.</p>
+                    <div class="code-block">
+                        <pre><code># Use multiple threads
+john --threads=8 hashes.txt
+
+# Use GPU acceleration (if available)
+john --format=nt --device=0,1 hashes.txt
+
+# Optimize for specific CPU
+john --format=nt --cpu=4 hashes.txt
+
+# Memory optimization
+john --format=nt --memory=4096 hashes.txt
+
+# Benchmark performance
+john --test</code></pre>
+                    </div>
+                </div>
+
+                <div class="technique-card">
+                    <h3><i class="fas fa-file-alt"></i> Custom Configurations</h3>
+                    <p>Create custom configuration files for specific use cases.</p>
+                    <div class="code-block">
+                        <pre><code># Custom john.conf
+[List.Rules:Custom]
+# Custom rules for specific patterns
+c $1 $2 $3 $4 $5 $6 $7 $8 $9 $0
+c $0 $1 $2 $3 $4 $5 $6 $7 $8 $9
+
+# Custom charset
+[List.External:Custom]
+int maxlength;
+int length;
+int pos[128];
+
+void init()
+{
+    int i;
+    maxlength = 8;
+    length = 0;
+    for (i = 0; i < 128; i++)
+        pos[i] = 0;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="best-practices">
+            <h2 class="section-title">BEST PRACTICES</h2>
+            
+            <div class="practices-list">
+                <div class="practice-item">
+                    <h3><i class="fas fa-shield-alt"></i> Legal and Ethical Use</h3>
+                    <p>Only use John the Ripper on systems you own or have explicit permission to test. Always follow legal and ethical guidelines.</p>
+                </div>
+
+                <div class="practice-item">
+                    <h3><i class="fas fa-save"></i> Session Management</h3>
+                    <p>Use session management to resume interrupted cracking sessions and avoid losing progress on long-running attacks.</p>
+                </div>
+
+                <div class="practice-item">
+                    <h3><i class="fas fa-tools"></i> Hash Format Detection</h3>
+                    <p>Always verify the hash format before starting attacks. Use --list=formats to see supported formats.</p>
+                </div>
+
+                <div class="practice-item">
+                    <h3><i class="fas fa-chart-bar"></i> Performance Monitoring</h3>
+                    <p>Monitor system resources during cracking sessions and adjust thread counts and memory usage accordingly.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../languages/index.html">Programming</a></li>
+                        <li><a href="index.html">Hacking Tools</a></li>
+                        <li><a href="../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="../articles/index.html">Articles</a></li>
+                        <li><a href="../downloads/index.html">Downloads</a></li>
+                        <li><a href="../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/terminal.js"></script>
+</body>
+</html> 

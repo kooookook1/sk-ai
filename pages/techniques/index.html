@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking Techniques - ZERO</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/emoji.css">
+    <link rel="stylesheet" href="../../css/comments.css">
+    <link rel="stylesheet" href="../../css/notifications.css">
+    <link rel="stylesheet" href="../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Learn ethical hacking techniques and penetration testing - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text">Loading Hacking Techniques...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../languages/index.html"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="HACKING TECHNIQUES">HACKING TECHNIQUES</h1>
+                <p>Master the art of ethical hacking with proven techniques and methodologies.</p>
+                <div class="cta-buttons">
+                    <a href="#technique-categories" class="btn primary-btn glow-effect">Explore Techniques <i class="fas fa-arrow-down"></i></a>
+                    <a href="#methodologies" class="btn secondary-btn glow-effect">Methodologies <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Technique Categories -->
+        <section id="technique-categories" class="featured-categories">
+            <h2 class="section-title">HACKING TECHNIQUE CATEGORIES</h2>
+            <div class="categories-grid">
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Network Penetration</h3>
+                    <p>Learn network scanning, enumeration, and exploitation techniques.</p>
+                    <span class="tooltip-text">Nmap, Wireshark, Metasploit, and more!</span>
+                    <a href="network/index.html" class="btn small-btn pulse-animation">Learn Network Hacking <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Web Application Hacking</h3>
+                    <p>Master web vulnerabilities like SQL injection, XSS, and CSRF.</p>
+                    <span class="tooltip-text">OWASP Top 10, Burp Suite, and web security!</span>
+                    <a href="web/index.html" class="btn small-btn pulse-animation">Learn Web Hacking <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Hacking</h3>
+                    <p>Explore mobile app security testing and reverse engineering.</p>
+                    <span class="tooltip-text">Android, iOS, APK analysis, and mobile security!</span>
+                    <a href="mobile/index.html" class="btn small-btn pulse-animation">Learn Mobile Hacking <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card tooltip">
+                    <div class="category-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3>Social Engineering</h3>
+                    <p>Understand human psychology and social manipulation techniques.</p>
+                    <span class="tooltip-text">Phishing, pretexting, and psychological manipulation!</span>
+                    <a href="social/index.html" class="btn small-btn pulse-animation">Learn Social Engineering <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodologies -->
+        <section id="methodologies" class="methodologies">
+            <h2 class="section-title">PENETRATION TESTING METHODOLOGIES</h2>
+            <div class="methodology-grid">
+                <div class="methodology-card">
+                    <h3>OSINT (Open Source Intelligence)</h3>
+                    <p>Gather information from publicly available sources to understand your target.</p>
+                    <ul>
+                        <li>Social media analysis</li>
+                        <li>Domain reconnaissance</li>
+                        <li>Email harvesting</li>
+                        <li>Company information gathering</li>
+                    </ul>
+                    <a href="osint/index.html" class="btn small-btn">Learn OSINT <i class="fas fa-search"></i></a>
+                </div>
+                <div class="methodology-card">
+                    <h3>Reconnaissance</h3>
+                    <p>Active and passive reconnaissance techniques to map the target environment.</p>
+                    <ul>
+                        <li>Network scanning</li>
+                        <li>Port enumeration</li>
+                        <li>Service identification</li>
+                        <li>Vulnerability assessment</li>
+                    </ul>
+                    <a href="recon/index.html" class="btn small-btn">Learn Reconnaissance <i class="fas fa-eye"></i></a>
+                </div>
+                <div class="methodology-card">
+                    <h3>Exploitation</h3>
+                    <p>Exploit discovered vulnerabilities to gain unauthorized access.</p>
+                    <ul>
+                        <li>Privilege escalation</li>
+                        <li>Persistence mechanisms</li>
+                        <li>Lateral movement</li>
+                        <li>Data exfiltration</li>
+                    </ul>
+                    <a href="exploitation/index.html" class="btn small-btn">Learn Exploitation <i class="fas fa-bug"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p>The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Navigation</h3>
+                        <ul>
+                            <li><a href="../../index.html">Home</a></li>
+                            <li><a href="../languages/index.html">Programming</a></li>
+                            <li><a href="../tools/index.html">Hacking Tools</a></li>
+                            <li><a href="../security/index.html">Cybersecurity</a></li>
+                            <li><a href="../ai/index.html">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="../tutorials/index.html">Tutorials</a></li>
+                            <li><a href="../articles/index.html">Articles</a></li>
+                            <li><a href="../downloads/index.html">Downloads</a></li>
+                            <li><a href="../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../js/script.js"></script>
+    <script src="../../js/emoji.js"></script>
+    <script src="../../js/comments.js"></script>
+    <script src="../../js/terminal.js"></script>
+</body>
+</html> 

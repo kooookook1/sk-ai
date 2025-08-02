@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Programming - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Learn Go programming for network security and system hacking - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../index.html" class="active"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="../../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+        <div class="settings">
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="iq">العراقية</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="language-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="GO PROGRAMMING">GO PROGRAMMING</h1>
+                <p>Master Go for network security, system programming, and high-performance hacking tools.</p>
+                <div class="cta-buttons">
+                    <a href="#basics" class="btn primary-btn glow-effect">Go Basics <i class="fas fa-arrow-down"></i></a>
+                    <a href="#security" class="btn secondary-btn glow-effect">Security Scripts <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <section id="basics" class="go-basics">
+            <h2 class="section-title">GO BASICS</h2>
+            
+            <div class="basics-grid">
+                <div class="basics-card">
+                    <h3><i class="fas fa-golang"></i> Setup & Environment</h3>
+                    <div class="code-block">
+                        <pre><code>// Install Go
+// Download from golang.org/dl
+// Set GOPATH and GOROOT environment variables
+
+// Verify installation
+go version
+go env
+
+// Initialize module
+go mod init myproject
+go mod tidy
+
+// Run program
+go run main.go
+
+// Build executable
+go build -o myapp main.go
+
+// Install dependencies
+go get github.com/gorilla/mux
+go get golang.org/x/crypto/bcrypt
+
+// Run tests
+go test ./...</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-code"></i> Core Syntax</h3>
+                    <div class="code-block">
+                        <pre><code>package main
+
+import (
+    "fmt"
+    "net/http"
+    "time"
+)
+
+// Struct definition
+type Hacker struct {
+    Name   string
+    Skills []string
+}
+
+// Method on struct
+func (h *Hacker) Hack() string {
+    return fmt.Sprintf("%s is hacking with: %v", h.Name, h.Skills)
+}
+
+// Function with multiple return values
+func divide(a, b int) (int, error) {
+    if b == 0 {
+        return 0, fmt.Errorf("division by zero")
+    }
+    return a / b, nil
+}
+
+// Goroutines and channels
+func scanPort(host string, port int, results chan string) {
+    address := fmt.Sprintf("%s:%d", host, port)
+    conn, err := net.DialTimeout("tcp", address, time.Second)
+    if err == nil {
+        conn.Close()
+        results <- fmt.Sprintf("Port %d is open", port)
+    }
+}
+
+func main() {
+    // Create hacker instance
+    skills := []string{"Go", "Network Security", "Exploitation"}
+    zero := &Hacker{Name: "ZERO", Skills: skills}
+    fmt.Println(zero.Hack())
+    
+    // Error handling
+    result, err := divide(10, 2)
+    if err != nil {
+        fmt.Printf("Error: %v\n", err)
+    } else {
+        fmt.Printf("Result: %d\n", result)
+    }
+    
+    // Concurrent port scanning
+    host := "localhost"
+    results := make(chan string)
+    
+    for port := 1; port <= 1024; port++ {
+        go scanPort(host, port, results)
+    }
+    
+    for i := 0; i < 1024; i++ {
+        select {
+        case result := <-results:
+            fmt.Println(result)
+        case <-time.After(time.Second):
+            break
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-network-wired"></i> Networking</h3>
+                    <div class="code-block">
+                        <pre><code>package main
+
+import (
+    "fmt"
+    "net"
+    "net/http"
+    "io/ioutil"
+    "time"
+)
+
+// HTTP client
+func makeRequest(url string) (string, error) {
+    client := &http.Client{
+        Timeout: time.Second * 10,
+    }
+    
+    resp, err := client.Get(url)
+    if err != nil {
+        return "", err
+    }
+    defer resp.Body.Close()
+    
+    body, err := ioutil.ReadAll(resp.Body)
+    if err != nil {
+        return "", err
+    }
+    
+    return string(body), nil
+}
+
+// TCP port scanner
+func scanPort(host string, port int) bool {
+    address := fmt.Sprintf("%s:%d", host, port)
+    conn, err := net.DialTimeout("tcp", address, time.Second)
+    if err != nil {
+        return false
+    }
+    defer conn.Close()
+    return true
+}
+
+// UDP port scanner
+func scanUDPPort(host string, port int) bool {
+    address := fmt.Sprintf("%s:%d", host, port)
+    conn, err := net.DialTimeout("udp", address, time.Second)
+    if err != nil {
+        return false
+    }
+    defer conn.Close()
+    return true
+}
+
+// DNS resolver
+func resolveDNS(domain string) ([]string, error) {
+    ips, err := net.LookupHost(domain)
+    if err != nil {
+        return nil, err
+    }
+    return ips, nil
+}
+
+// Simple HTTP server
+func startServer(port string) {
+    http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+        fmt.Fprintf(w, "Hello from ZERO!")
+    })
+    
+    fmt.Printf("Server starting on port %s\n", port)
+    http.ListenAndServe(":"+port, nil)
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="security" class="security-scripts">
+            <h2 class="section-title">SECURITY SCRIPTS</h2>
+            
+            <div class="scripts-grid">
+                <div class="script-card">
+                    <h3><i class="fas fa-bug"></i> Network Scanner</h3>
+                    <p>Advanced network scanning and reconnaissance</p>
+                    <div class="code-block">
+                        <pre><code>package main
+
+import (
+    "fmt"
+    "net"
+    "sync"
+    "time"
+    "strings"
+)
+
+type PortScanner struct {
+    host     string
+    startPort int
+    endPort   int
+    timeout   time.Duration
+    results   chan PortResult
+}
+
+type PortResult struct {
+    Port    int
+    Open    bool
+    Service string
+}
+
+func NewPortScanner(host string, startPort, endPort int) *PortScanner {
+    return &PortScanner{
+        host:      host,
+        startPort: startPort,
+        endPort:   endPort,
+        timeout:   time.Second * 2,
+        results:   make(chan PortResult, endPort-startPort+1),
+    }
+}
+
+func (ps *PortScanner) Scan() {
+    var wg sync.WaitGroup
+    
+    for port := ps.startPort; port <= ps.endPort; port++ {
+        wg.Add(1)
+        go func(p int) {
+            defer wg.Done()
+            ps.scanPort(p)
+        }(port)
+    }
+    
+    wg.Wait()
+    close(ps.results)
+}
+
+func (ps *PortScanner) scanPort(port int) {
+    address := fmt.Sprintf("%s:%d", ps.host, port)
+    conn, err := net.DialTimeout("tcp", address, ps.timeout)
+    
+    result := PortResult{
+        Port: port,
+        Open: err == nil,
+    }
+    
+    if err == nil {
+        conn.Close()
+        result.Service = ps.getServiceName(port)
+    }
+    
+    ps.results <- result
+}
+
+func (ps *PortScanner) getServiceName(port int) string {
+    services := map[int]string{
+        21:   "FTP",
+        22:   "SSH",
+        23:   "Telnet",
+        25:   "SMTP",
+        53:   "DNS",
+        80:   "HTTP",
+        110:  "POP3",
+        143:  "IMAP",
+        443:  "HTTPS",
+        993:  "IMAPS",
+        995:  "POP3S",
+        3306: "MySQL",
+        5432: "PostgreSQL",
+        6379: "Redis",
+        8080: "HTTP-Alt",
+    }
+    
+    if service, exists := services[port]; exists {
+        return service
+    }
+    return "Unknown"
+}
+
+func (ps *PortScanner) PrintResults() {
+    fmt.Printf("Scanning %s from port %d to %d\n", ps.host, ps.startPort, ps.endPort)
+    fmt.Println("==================================")
+    
+    for result := range ps.results {
+        if result.Open {
+            fmt.Printf("[+] Port %d is open - %s\n", result.Port, result.Service)
+        }
+    }
+}
+
+// Subdomain scanner
+func scanSubdomains(domain string, wordlist []string) {
+    var wg sync.WaitGroup
+    results := make(chan string, len(wordlist))
+    
+    for _, subdomain := range wordlist {
+        wg.Add(1)
+        go func(sub string) {
+            defer wg.Done()
+            fullDomain := fmt.Sprintf("%s.%s", sub, domain)
+            ips, err := net.LookupHost(fullDomain)
+            if err == nil && len(ips) > 0 {
+                results <- fullDomain
+            }
+        }(subdomain)
+    }
+    
+    wg.Wait()
+    close(results)
+    
+    fmt.Printf("Found subdomains for %s:\n", domain)
+    for subdomain := range results {
+        fmt.Printf("  %s\n", subdomain)
+    }
+}
+
+func main() {
+    // Port scanning example
+    scanner := NewPortScanner("localhost", 1, 1024)
+    go scanner.Scan()
+    scanner.PrintResults()
+    
+    // Subdomain scanning example
+    commonSubdomains := []string{"www", "admin", "api", "dev", "test", "mail", "ftp"}
+    scanSubdomains("example.com", commonSubdomains)
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-key"></i> Password Cracker</h3>
+                    <p>Hash cracking and brute force tools</p>
+                    <div class="code-block">
+                        <pre><code>package main
+
+import (
+    "crypto/md5"
+    "crypto/sha1"
+    "crypto/sha256"
+    "crypto/sha512"
+    "encoding/hex"
+    "fmt"
+    "sync"
+    "time"
+)
+
+type PasswordCracker struct {
+    wordlist []string
+    hashFunc func(string) string
+}
+
+func NewPasswordCracker(wordlist []string) *PasswordCracker {
+    return &PasswordCracker{
+        wordlist: wordlist,
+    }
+}
+
+func (pc *PasswordCracker) CrackHash(hash, algorithm string) (string, bool) {
+    pc.setHashFunction(algorithm)
+    
+    var wg sync.WaitGroup
+    results := make(chan string, 1)
+    
+    // Split wordlist into chunks for concurrent processing
+    chunkSize := len(pc.wordlist) / 10
+    if chunkSize == 0 {
+        chunkSize = 1
+    }
+    
+    for i := 0; i < len(pc.wordlist); i += chunkSize {
+        end := i + chunkSize
+        if end > len(pc.wordlist) {
+            end = len(pc.wordlist)
+        }
+        
+        wg.Add(1)
+        go func(words []string) {
+            defer wg.Done()
+            for _, word := range words {
+                if pc.hashFunc(word) == hash {
+                    select {
+                    case results <- word:
+                    default:
+                    }
+                    return
+                }
+            }
+        }(pc.wordlist[i:end])
+    }
+    
+    wg.Wait()
+    close(results)
+    
+    select {
+    case password := <-results:
+        return password, true
+    default:
+        return "", false
+    }
+}
+
+func (pc *PasswordCracker) setHashFunction(algorithm string) {
+    switch algorithm {
+    case "md5":
+        pc.hashFunc = func(s string) string {
+            hash := md5.Sum([]byte(s))
+            return hex.EncodeToString(hash[:])
+        }
+    case "sha1":
+        pc.hashFunc = func(s string) string {
+            hash := sha1.Sum([]byte(s))
+            return hex.EncodeToString(hash[:])
+        }
+    case "sha256":
+        pc.hashFunc = func(s string) string {
+            hash := sha256.Sum256([]byte(s))
+            return hex.EncodeToString(hash[:])
+        }
+    case "sha512":
+        pc.hashFunc = func(s string) string {
+            hash := sha512.Sum512([]byte(s))
+            return hex.EncodeToString(hash[:])
+        }
+    default:
+        pc.hashFunc = func(s string) string {
+            hash := md5.Sum([]byte(s))
+            return hex.EncodeToString(hash[:])
+        }
+    }
+}
+
+// Rainbow table generator
+func generateRainbowTable(algorithm string, maxLength int) map[string]string {
+    rainbowTable := make(map[string]string)
+    chars := "abcdefghijklmnopqrstuvwxyz0123456789"
+    
+    for length := 1; length <= maxLength; length++ {
+        generateCombinations(chars, length, "", func(word string) {
+            hash := hashString(word, algorithm)
+            rainbowTable[hash] = word
+        })
+    }
+    
+    return rainbowTable
+}
+
+func generateCombinations(chars string, length int, current string, callback func(string)) {
+    if len(current) == length {
+        callback(current)
+        return
+    }
+    
+    for _, char := range chars {
+        generateCombinations(chars, length, current+string(char), callback)
+    }
+}
+
+func hashString(input, algorithm string) string {
+    switch algorithm {
+    case "md5":
+        hash := md5.Sum([]byte(input))
+        return hex.EncodeToString(hash[:])
+    case "sha1":
+        hash := sha1.Sum([]byte(input))
+        return hex.EncodeToString(hash[:])
+    case "sha256":
+        hash := sha256.Sum256([]byte(input))
+        return hex.EncodeToString(hash[:])
+    case "sha512":
+        hash := sha512.Sum512([]byte(input))
+        return hex.EncodeToString(hash[:])
+    default:
+        hash := md5.Sum([]byte(input))
+        return hex.EncodeToString(hash[:])
+    }
+}
+
+// Password strength checker
+func checkPasswordStrength(password string) map[string]interface{} {
+    score := 0
+    feedback := []string{}
+    
+    // Length check
+    if len(password) >= 8 {
+        score++
+    } else {
+        feedback = append(feedback, "Password should be at least 8 characters")
+    }
+    
+    // Character variety checks
+    hasLower := false
+    hasUpper := false
+    hasDigit := false
+    hasSpecial := false
+    
+    for _, char := range password {
+        switch {
+        case char >= 'a' && char <= 'z':
+            hasLower = true
+        case char >= 'A' && char <= 'Z':
+            hasUpper = true
+        case char >= '0' && char <= '9':
+            hasDigit = true
+        default:
+            hasSpecial = true
+        }
+    }
+    
+    if hasLower {
+        score++
+    } else {
+        feedback = append(feedback, "Add lowercase letters")
+    }
+    
+    if hasUpper {
+        score++
+    } else {
+        feedback = append(feedback, "Add uppercase letters")
+    }
+    
+    if hasDigit {
+        score++
+    } else {
+        feedback = append(feedback, "Add numbers")
+    }
+    
+    if hasSpecial {
+        score++
+    } else {
+        feedback = append(feedback, "Add special characters")
+    }
+    
+    // Common password check
+    commonPasswords := []string{"password", "123456", "admin", "root", "test"}
+    for _, common := range commonPasswords {
+        if password == common {
+            score = 0
+            feedback = append(feedback, "Avoid common passwords")
+            break
+        }
+    }
+    
+    var strength string
+    switch {
+    case score < 2:
+        strength = "Weak"
+    case score < 4:
+        strength = "Medium"
+    default:
+        strength = "Strong"
+    }
+    
+    return map[string]interface{}{
+        "score":    score,
+        "strength": strength,
+        "feedback": feedback,
+    }
+}
+
+func main() {
+    // Example wordlist
+    wordlist := []string{"password", "123456", "admin", "root", "test", "qwerty"}
+    
+    // Create password cracker
+    cracker := NewPasswordCracker(wordlist)
+    
+    // Crack hash
+    hash := "5f4dcc3b5aa765d61d8327deb882cf99" // "password" in MD5
+    password, found := cracker.CrackHash(hash, "md5")
+    if found {
+        fmt.Printf("Password found: %s\n", password)
+    } else {
+        fmt.Println("Password not found")
+    }
+    
+    // Check password strength
+    strength := checkPasswordStrength("MyPassword123!")
+    fmt.Printf("Password strength: %s\n", strength["strength"])
+    fmt.Printf("Score: %d\n", strength["score"])
+    fmt.Printf("Feedback: %v\n", strength["feedback"])
+    
+    // Generate rainbow table
+    rainbowTable := generateRainbowTable("md5", 4)
+    fmt.Printf("Rainbow table generated with %d entries\n", len(rainbowTable))
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-lock"></i> Encryption Tools</h3>
+                    <p>Cryptographic functions and secure communication</p>
+                    <div class="code-block">
+                        <pre><code>package main
+
+import (
+    "crypto/aes"
+    "crypto/cipher"
+    "crypto/rand"
+    "crypto/rsa"
+    "crypto/sha256"
+    "crypto/x509"
+    "encoding/base64"
+    "encoding/hex"
+    "encoding/pem"
+    "fmt"
+    "golang.org/x/crypto/bcrypt"
+    "io"
+)
+
+// AES Encryption
+func encryptAES(plaintext, key []byte) (string, error) {
+    block, err := aes.NewCipher(key)
+    if err != nil {
+        return "", err
+    }
+    
+    ciphertext := make([]byte, aes.BlockSize+len(plaintext))
+    iv := ciphertext[:aes.BlockSize]
+    if _, err := io.ReadFull(rand.Reader, iv); err != nil {
+        return "", err
+    }
+    
+    stream := cipher.NewCFBEncrypter(block, iv)
+    stream.XORKeyStream(ciphertext[aes.BlockSize:], plaintext)
+    
+    return base64.StdEncoding.EncodeToString(ciphertext), nil
+}
+
+func decryptAES(encryptedText string, key []byte) ([]byte, error) {
+    ciphertext, err := base64.StdEncoding.DecodeString(encryptedText)
+    if err != nil {
+        return nil, err
+    }
+    
+    block, err := aes.NewCipher(key)
+    if err != nil {
+        return nil, err
+    }
+    
+    if len(ciphertext) < aes.BlockSize {
+        return nil, fmt.Errorf("ciphertext too short")
+    }
+    
+    iv := ciphertext[:aes.BlockSize]
+    ciphertext = ciphertext[aes.BlockSize:]
+    
+    stream := cipher.NewCFBDecrypter(block, iv)
+    stream.XORKeyStream(ciphertext, ciphertext)
+    
+    return ciphertext, nil
+}
+
+// RSA Key Generation
+func generateRSAKeyPair(bits int) (*rsa.PrivateKey, *rsa.PublicKey, error) {
+    privateKey, err := rsa.GenerateKey(rand.Reader, bits)
+    if err != nil {
+        return nil, nil, err
+    }
+    
+    return privateKey, &privateKey.PublicKey, nil
+}
+
+// RSA Encryption
+func encryptRSA(plaintext []byte, publicKey *rsa.PublicKey) (string, error) {
+    ciphertext, err := rsa.EncryptOAEP(sha256.New(), rand.Reader, publicKey, plaintext, nil)
+    if err != nil {
+        return "", err
+    }
+    
+    return base64.StdEncoding.EncodeToString(ciphertext), nil
+}
+
+func decryptRSA(encryptedText string, privateKey *rsa.PrivateKey) ([]byte, error) {
+    ciphertext, err := base64.StdEncoding.DecodeString(encryptedText)
+    if err != nil {
+        return nil, err
+    }
+    
+    plaintext, err := rsa.DecryptOAEP(sha256.New(), rand.Reader, privateKey, ciphertext, nil)
+    if err != nil {
+        return nil, err
+    }
+    
+    return plaintext, nil
+}
+
+// Password Hashing
+func hashPassword(password string) (string, error) {
+    bytes, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+    return string(bytes), err
+}
+
+func verifyPassword(password, hash string) bool {
+    err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password))
+    return err == nil
+}
+
+// Hash Functions
+func hashMD5(data string) string {
+    hash := md5.Sum([]byte(data))
+    return hex.EncodeToString(hash[:])
+}
+
+func hashSHA1(data string) string {
+    hash := sha1.Sum([]byte(data))
+    return hex.EncodeToString(hash[:])
+}
+
+func hashSHA256(data string) string {
+    hash := sha256.Sum256([]byte(data))
+    return hex.EncodeToString(hash[:])
+}
+
+// XOR Encryption
+func xorEncrypt(data, key []byte) []byte {
+    result := make([]byte, len(data))
+    for i := 0; i < len(data); i++ {
+        result[i] = data[i] ^ key[i%len(key)]
+    }
+    return result
+}
+
+// Generate Random Data
+func generateRandomBytes(length int) ([]byte, error) {
+    bytes := make([]byte, length)
+    _, err := rand.Read(bytes)
+    return bytes, err
+}
+
+func generateRandomString(length int) string {
+    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    bytes, _ := generateRandomBytes(length)
+    for i := range bytes {
+        bytes[i] = chars[bytes[i]%byte(len(chars))]
+    }
+    return string(bytes)
+}
+
+// Certificate Generation
+func generateSelfSignedCertificate() ([]byte, []byte, error) {
+    // This is a simplified example
+    // In practice, you'd use crypto/x509 for proper certificate generation
+    return []byte("certificate"), []byte("private_key"), nil
+}
+
+func main() {
+    message := "Secret message from ZERO"
+    key := []byte("ZERO_SECRET_KEY_32_CHARS_LONG")
+    
+    // AES Encryption
+    encrypted, err := encryptAES([]byte(message), key)
+    if err != nil {
+        fmt.Printf("AES encryption error: %v\n", err)
+        return
+    }
+    
+    decrypted, err := decryptAES(encrypted, key)
+    if err != nil {
+        fmt.Printf("AES decryption error: %v\n", err)
+        return
+    }
+    
+    fmt.Printf("AES Encrypted: %s\n", encrypted)
+    fmt.Printf("AES Decrypted: %s\n", string(decrypted))
+    
+    // RSA Encryption
+    privateKey, publicKey, err := generateRSAKeyPair(2048)
+    if err != nil {
+        fmt.Printf("RSA key generation error: %v\n", err)
+        return
+    }
+    
+    rsaEncrypted, err := encryptRSA([]byte(message), publicKey)
+    if err != nil {
+        fmt.Printf("RSA encryption error: %v\n", err)
+        return
+    }
+    
+    rsaDecrypted, err := decryptRSA(rsaEncrypted, privateKey)
+    if err != nil {
+        fmt.Printf("RSA decryption error: %v\n", err)
+        return
+    }
+    
+    fmt.Printf("RSA Encrypted: %s\n", rsaEncrypted)
+    fmt.Printf("RSA Decrypted: %s\n", string(rsaDecrypted))
+    
+    // Password Hashing
+    password := "mypassword123"
+    hashedPassword, err := hashPassword(password)
+    if err != nil {
+        fmt.Printf("Password hashing error: %v\n", err)
+        return
+    }
+    
+    isValid := verifyPassword(password, hashedPassword)
+    fmt.Printf("Password Hash: %s\n", hashedPassword)
+    fmt.Printf("Password Valid: %t\n", isValid)
+    
+    // XOR Encryption
+    xorEncrypted := xorEncrypt([]byte(message), key)
+    xorDecrypted := xorEncrypt(xorEncrypted, key)
+    fmt.Printf("XOR Encrypted: %s\n", base64.StdEncoding.EncodeToString(xorEncrypted))
+    fmt.Printf("XOR Decrypted: %s\n", string(xorDecrypted))
+    
+    // Random Generation
+    randomBytes, _ := generateRandomBytes(16)
+    randomString := generateRandomString(20)
+    fmt.Printf("Random Bytes: %s\n", hex.EncodeToString(randomBytes))
+    fmt.Printf("Random String: %s\n", randomString)
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources">
+            <h2 class="section-title">LEARNING RESOURCES</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3><i class="fas fa-book"></i> Essential Packages</h3>
+                    <ul>
+                        <li><strong>net/http</strong> - HTTP client and server</li>
+                        <li><strong>crypto</strong> - Cryptographic functions</li>
+                        <li><strong>encoding/json</strong> - JSON processing</li>
+                        <li><strong>database/sql</strong> - Database operations</li>
+                        <li><strong>testing</strong> - Unit testing</li>
+                        <li><strong>golang.org/x/crypto</strong> - Additional crypto</li>
+                        <li><strong>github.com/gorilla/mux</strong> - HTTP router</li>
+                        <li><strong>github.com/gin-gonic/gin</strong> - Web framework</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-link"></i> Useful Links</h3>
+                    <ul>
+                        <li><a href="https://golang.org/doc/" target="_blank">Go Documentation</a></li>
+                        <li><a href="https://pkg.go.dev/" target="_blank">Go Packages</a></li>
+                        <li><a href="https://tour.golang.org/" target="_blank">Go Tour</a></li>
+                        <li><a href="https://golang.org/pkg/" target="_blank">Standard Library</a></li>
+                        <li><a href="https://github.com/golang/go" target="_blank">Go Source Code</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../index.html">Programming</a></li>
+                        <li><a href="../../tools/index.html">Hacking Tools</a></li>
+                        <li><a href="../../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="../../articles/index.html">Articles</a></li>
+                        <li><a href="../../downloads/index.html">Downloads</a></li>
+                        <li><a href="../../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/terminal.js"></script>
+</body>
+</html> 

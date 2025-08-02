@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Programming - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Learn Java programming for enterprise security and application hacking - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../index.html" class="active"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="../../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+        <div class="settings">
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="iq">العراقية</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="language-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="JAVA PROGRAMMING">JAVA PROGRAMMING</h1>
+                <p>Master Java for enterprise security, web application hacking, and Android exploitation.</p>
+                <div class="cta-buttons">
+                    <a href="#basics" class="btn primary-btn glow-effect">Java Basics <i class="fas fa-arrow-down"></i></a>
+                    <a href="#security" class="btn secondary-btn glow-effect">Security Scripts <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <section id="basics" class="java-basics">
+            <h2 class="section-title">JAVA BASICS</h2>
+            
+            <div class="basics-grid">
+                <div class="basics-card">
+                    <h3><i class="fab fa-java"></i> Setup & Environment</h3>
+                    <div class="code-block">
+                        <pre><code>// Install Java JDK
+// Download from oracle.com or openjdk.org
+
+// Verify installation
+java -version
+javac -version
+
+// Set JAVA_HOME environment variable
+// Windows: set JAVA_HOME=C:\Program Files\Java\jdk-17
+// Linux/macOS: export JAVA_HOME=/usr/lib/jvm/java-17
+
+// Compile and run
+javac Hacker.java
+java Hacker
+
+// Using Maven
+mvn compile
+mvn exec:java -Dexec.mainClass="com.zero.Hacker"
+
+// Using Gradle
+gradle build
+gradle run</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-code"></i> Core Syntax</h3>
+                    <div class="code-block">
+                        <pre><code>import java.util.*;
+import java.net.*;
+import java.security.*;
+
+public class Hacker {
+    private String name;
+    private List&lt;String&gt; skills;
+    
+    public Hacker(String name, List&lt;String&gt; skills) {
+        this.name = name;
+        this.skills = new ArrayList&lt;&gt;(skills);
+    }
+    
+    public void hack() {
+        System.out.println(name + " is hacking with: " + 
+                          String.join(", ", skills));
+    }
+    
+    public String getName() {
+        return name;
+    }
+    
+    public static void main(String[] args) {
+        List&lt;String&gt; skills = Arrays.asList("Java", "Web Security", "Exploitation");
+        Hacker zero = new Hacker("ZERO", skills);
+        zero.hack();
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-network-wired"></i> Networking</h3>
+                    <div class="code-block">
+                        <pre><code>import java.net.*;
+import java.io.*;
+
+public class NetworkUtils {
+    
+    // HTTP Client
+    public static String makeHttpRequest(String url) throws IOException {
+        URL urlObj = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) urlObj.openConnection();
+        conn.setRequestMethod("GET");
+        
+        BufferedReader reader = new BufferedReader(
+            new InputStreamReader(conn.getInputStream())
+        );
+        
+        StringBuilder response = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            response.append(line);
+        }
+        reader.close();
+        
+        return response.toString();
+    }
+    
+    // Socket Programming
+    public static boolean testPort(String host, int port) {
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress(host, port), 1000);
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+    
+    // Port Scanner
+    public static void scanPorts(String host, int startPort, int endPort) {
+        System.out.println("Scanning " + host + " from port " + 
+                          startPort + " to " + endPort);
+        
+        for (int port = startPort; port &lt;= endPort; port++) {
+            if (testPort(host, port)) {
+                System.out.println("[+] Port " + port + " is open");
+            }
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="security" class="security-scripts">
+            <h2 class="section-title">SECURITY SCRIPTS</h2>
+            
+            <div class="scripts-grid">
+                <div class="script-card">
+                    <h3><i class="fas fa-bug"></i> SQL Injection Scanner</h3>
+                    <p>Detect SQL injection vulnerabilities in web applications</p>
+                    <div class="code-block">
+                        <pre><code>import java.net.*;
+import java.io.*;
+import java.util.*;
+
+public class SQLInjectionScanner {
+    
+    private static final String[] SQL_PAYLOADS = {
+        "' OR '1'='1",
+        "' UNION SELECT NULL--",
+        "'; DROP TABLE users--",
+        "' OR 1=1--",
+        "admin'--"
+    };
+    
+    private static final String[] SQL_ERRORS = {
+        "mysql_fetch_array",
+        "ORA-01756",
+        "SQL syntax",
+        "mysql_num_rows",
+        "PostgreSQL",
+        "SQLServer JDBC Driver"
+    };
+    
+    public static boolean testSQLInjection(String url, String parameter) {
+        for (String payload : SQL_PAYLOADS) {
+            try {
+                String testUrl = url + "?" + parameter + "=" + 
+                               URLEncoder.encode(payload, "UTF-8");
+                
+                String response = makeHttpRequest(testUrl);
+                
+                // Check for SQL error messages
+                for (String error : SQL_ERRORS) {
+                    if (response.toLowerCase().contains(error.toLowerCase())) {
+                        System.out.println("[VULNERABLE] SQL Injection found with payload: " + payload);
+                        return true;
+                    }
+                }
+                
+            } catch (Exception e) {
+                System.out.println("Error testing payload " + payload + ": " + e.getMessage());
+            }
+        }
+        return false;
+    }
+    
+    private static String makeHttpRequest(String url) throws IOException {
+        URL urlObj = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) urlObj.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
+        
+        BufferedReader reader = new BufferedReader(
+            new InputStreamReader(conn.getInputStream())
+        );
+        
+        StringBuilder response = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            response.append(line);
+        }
+        reader.close();
+        
+        return response.toString();
+    }
+    
+    public static void main(String[] args) {
+        String targetUrl = "https://vulnerable-site.com/login";
+        testSQLInjection(targetUrl, "username");
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-key"></i> Password Cracker</h3>
+                    <p>Brute force and dictionary attack implementation</p>
+                    <div class="code-block">
+                        <pre><code>import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.io.*;
+import java.util.*;
+
+public class PasswordCracker {
+    
+    private static final String[] HASH_ALGORITHMS = {"MD5", "SHA-1", "SHA-256"};
+    
+    public static String crackPassword(String hash, List&lt;String&gt; wordlist) {
+        for (String algorithm : HASH_ALGORITHMS) {
+            for (String word : wordlist) {
+                String hashedWord = hashString(word, algorithm);
+                if (hashedWord.equals(hash)) {
+                    return "Password found: " + word + " (" + algorithm + ")";
+                }
+            }
+        }
+        return "Password not found";
+    }
+    
+    public static String hashString(String input, String algorithm) {
+        try {
+            MessageDigest md = MessageDigest.getInstance(algorithm);
+            byte[] hashBytes = md.digest(input.getBytes());
+            
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hashBytes) {
+                String hex = Integer.toHexString(0xff & b);
+                if (hex.length() == 1) {
+                    hexString.append('0');
+                }
+                hexString.append(hex);
+            }
+            return hexString.toString();
+            
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("Hash algorithm not found: " + algorithm, e);
+        }
+    }
+    
+    public static List&lt;String&gt; loadWordlist(String filename) {
+        List&lt;String&gt; wordlist = new ArrayList&lt;&gt;();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                wordlist.add(line.trim());
+            }
+        } catch (IOException e) {
+            System.err.println("Error loading wordlist: " + e.getMessage());
+        }
+        return wordlist;
+    }
+    
+    public static void generateCommonPasswords() {
+        List&lt;String&gt; commonPasswords = Arrays.asList(
+            "password", "123456", "admin", "root", "test",
+            "qwerty", "letmein", "welcome", "monkey", "dragon"
+        );
+        
+        for (String password : commonPasswords) {
+            System.out.println("Password: " + password);
+            System.out.println("MD5: " + hashString(password, "MD5"));
+            System.out.println("SHA-1: " + hashString(password, "SHA-1"));
+            System.out.println("SHA-256: " + hashString(password, "SHA-256"));
+            System.out.println();
+        }
+    }
+    
+    public static void main(String[] args) {
+        // Example usage
+        String targetHash = "5f4dcc3b5aa765d61d8327deb882cf99"; // "password" in MD5
+        List&lt;String&gt; wordlist = Arrays.asList("password", "123456", "admin", "root");
+        
+        String result = crackPassword(targetHash, wordlist);
+        System.out.println(result);
+        
+        System.out.println("\nGenerating common password hashes:");
+        generateCommonPasswords();
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-spider"></i> Web Crawler</h3>
+                    <p>Advanced web crawling and reconnaissance</p>
+                    <div class="code-block">
+                        <pre><code>import java.net.*;
+import java.io.*;
+import java.util.*;
+import java.util.regex.*;
+import java.util.concurrent.*;
+
+public class WebCrawler {
+    
+    private Set&lt;String&gt; visitedUrls = new ConcurrentHashSet&lt;&gt;();
+    private Set&lt;String&gt; foundEmails = new ConcurrentHashSet&lt;&gt;();
+    private Set&lt;String&gt; foundLinks = new ConcurrentHashSet&lt;&gt;();
+    private ExecutorService executor = Executors.newFixedThreadPool(10);
+    
+    public void crawlWebsite(String startUrl, int maxPages) {
+        Queue&lt;String&gt; urlQueue = new LinkedList&lt;&gt;();
+        urlQueue.add(startUrl);
+        
+        while (!urlQueue.isEmpty() && visitedUrls.size() &lt; maxPages) {
+            String currentUrl = urlQueue.poll();
+            
+            if (visitedUrls.contains(currentUrl)) {
+                continue;
+            }
+            
+            visitedUrls.add(currentUrl);
+            System.out.println("Crawling: " + currentUrl);
+            
+            try {
+                String html = fetchPage(currentUrl);
+                extractEmails(html);
+                List&lt;String&gt; links = extractLinks(html, startUrl);
+                
+                for (String link : links) {
+                    if (!visitedUrls.contains(link) && link.startsWith(startUrl)) {
+                        urlQueue.add(link);
+                    }
+                }
+                
+            } catch (Exception e) {
+                System.err.println("Error crawling " + currentUrl + ": " + e.getMessage());
+            }
+        }
+        
+        executor.shutdown();
+        printResults();
+    }
+    
+    private String fetchPage(String url) throws IOException {
+        URL urlObj = new URL(url);
+        HttpURLConnection conn = (HttpURLConnection) urlObj.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
+        conn.setConnectTimeout(5000);
+        conn.setReadTimeout(5000);
+        
+        BufferedReader reader = new BufferedReader(
+            new InputStreamReader(conn.getInputStream())
+        );
+        
+        StringBuilder content = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            content.append(line).append("\n");
+        }
+        reader.close();
+        
+        return content.toString();
+    }
+    
+    private void extractEmails(String html) {
+        Pattern emailPattern = Pattern.compile(
+            "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"
+        );
+        Matcher matcher = emailPattern.matcher(html);
+        
+        while (matcher.find()) {
+            foundEmails.add(matcher.group());
+        }
+    }
+    
+    private List&lt;String&gt; extractLinks(String html, String baseUrl) {
+        List&lt;String&gt; links = new ArrayList&lt;&gt;();
+        Pattern linkPattern = Pattern.compile(
+            "href=[\"']([^\"']+)[\"']", Pattern.CASE_INSENSITIVE
+        );
+        Matcher matcher = linkPattern.matcher(html);
+        
+        while (matcher.find()) {
+            String link = matcher.group(1);
+            if (link.startsWith("http")) {
+                links.add(link);
+            } else if (link.startsWith("/")) {
+                try {
+                    URL base = new URL(baseUrl);
+                    links.add(base.getProtocol() + "://" + base.getHost() + link);
+                } catch (MalformedURLException e) {
+                    // Skip invalid URLs
+                }
+            }
+        }
+        
+        return links;
+    }
+    
+    private void printResults() {
+        System.out.println("\n=== CRAWLING RESULTS ===");
+        System.out.println("Visited URLs: " + visitedUrls.size());
+        System.out.println("Found Emails: " + foundEmails.size());
+        System.out.println("Found Links: " + foundLinks.size());
+        
+        System.out.println("\nEmails found:");
+        for (String email : foundEmails) {
+            System.out.println("  " + email);
+        }
+        
+        System.out.println("\nLinks found:");
+        for (String link : foundLinks) {
+            System.out.println("  " + link);
+        }
+    }
+    
+    public static void main(String[] args) {
+        WebCrawler crawler = new WebCrawler();
+        crawler.crawlWebsite("https://example.com", 10);
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-lock"></i> Encryption Tools</h3>
+                    <p>Cryptographic functions and secure communication</p>
+                    <div class="code-block">
+                        <pre><code>import javax.crypto.*;
+import javax.crypto.spec.*;
+import java.security.*;
+import java.util.Base64;
+import java.nio.charset.StandardCharsets;
+
+public class CryptoUtils {
+    
+    // AES Encryption
+    public static String encryptAES(String plaintext, String key) throws Exception {
+        SecretKeySpec secretKey = new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "AES");
+        Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
+        cipher.init(Cipher.ENCRYPT_MODE, secretKey);
+        
+        byte[] encryptedBytes = cipher.doFinal(plaintext.getBytes());
+        return Base64.getEncoder().encodeToString(encryptedBytes);
+    }
+    
+    public static String decryptAES(String encryptedText, String key) throws Exception {
+        SecretKeySpec secretKey = new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "AES");
+        Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
+        cipher.init(Cipher.DECRYPT_MODE, secretKey);
+        
+        byte[] encryptedBytes = Base64.getDecoder().decode(encryptedText);
+        byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+        return new String(decryptedBytes);
+    }
+    
+    // RSA Key Generation
+    public static KeyPair generateRSAKeyPair() throws NoSuchAlgorithmException {
+        KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
+        keyGen.initialize(2048);
+        return keyGen.generateKeyPair();
+    }
+    
+    // RSA Encryption
+    public static String encryptRSA(String plaintext, PublicKey publicKey) throws Exception {
+        Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
+        cipher.init(Cipher.ENCRYPT_MODE, publicKey);
+        
+        byte[] encryptedBytes = cipher.doFinal(plaintext.getBytes());
+        return Base64.getEncoder().encodeToString(encryptedBytes);
+    }
+    
+    public static String decryptRSA(String encryptedText, PrivateKey privateKey) throws Exception {
+        Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
+        cipher.init(Cipher.DECRYPT_MODE, privateKey);
+        
+        byte[] encryptedBytes = Base64.getDecoder().decode(encryptedText);
+        byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+        return new String(decryptedBytes);
+    }
+    
+    // Password Hashing with Salt
+    public static String hashPassword(String password, String salt) throws NoSuchAlgorithmException {
+        String saltedPassword = password + salt;
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] hashBytes = md.digest(saltedPassword.getBytes(StandardCharsets.UTF_8));
+        
+        StringBuilder hexString = new StringBuilder();
+        for (byte b : hashBytes) {
+            String hex = Integer.toHexString(0xff & b);
+            if (hex.length() == 1) {
+                hexString.append('0');
+            }
+            hexString.append(hex);
+        }
+        return hexString.toString();
+    }
+    
+    // Generate Random Salt
+    public static String generateSalt() {
+        SecureRandom random = new SecureRandom();
+        byte[] salt = new byte[16];
+        random.nextBytes(salt);
+        return Base64.getEncoder().encodeToString(salt);
+    }
+    
+    // XOR Encryption
+    public static String xorEncrypt(String plaintext, String key) {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i &lt; plaintext.length(); i++) {
+            char c = (char) (plaintext.charAt(i) ^ key.charAt(i % key.length()));
+            result.append(c);
+        }
+        return result.toString();
+    }
+    
+    public static void main(String[] args) {
+        try {
+            // AES Example
+            String message = "Secret message from ZERO";
+            String aesKey = "ZERO_SECRET_KEY_16"; // Must be 16, 24, or 32 bytes
+            
+            String encrypted = encryptAES(message, aesKey);
+            String decrypted = decryptAES(encrypted, aesKey);
+            
+            System.out.println("Original: " + message);
+            System.out.println("AES Encrypted: " + encrypted);
+            System.out.println("AES Decrypted: " + decrypted);
+            
+            // RSA Example
+            KeyPair keyPair = generateRSAKeyPair();
+            String rsaEncrypted = encryptRSA(message, keyPair.getPublic());
+            String rsaDecrypted = decryptRSA(rsaEncrypted, keyPair.getPrivate());
+            
+            System.out.println("RSA Encrypted: " + rsaEncrypted);
+            System.out.println("RSA Decrypted: " + rsaDecrypted);
+            
+            // Password Hashing
+            String password = "mypassword123";
+            String salt = generateSalt();
+            String hashedPassword = hashPassword(password, salt);
+            
+            System.out.println("Password: " + password);
+            System.out.println("Salt: " + salt);
+            System.out.println("Hashed: " + hashedPassword);
+            
+            // XOR Example
+            String xorKey = "ZERO_KEY";
+            String xorEncrypted = xorEncrypt(message, xorKey);
+            String xorDecrypted = xorEncrypt(xorEncrypted, xorKey);
+            
+            System.out.println("XOR Encrypted: " + xorEncrypted);
+            System.out.println("XOR Decrypted: " + xorDecrypted);
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources">
+            <h2 class="section-title">LEARNING RESOURCES</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3><i class="fas fa-book"></i> Essential Libraries</h3>
+                    <ul>
+                        <li><strong>Spring Security</strong> - Security framework</li>
+                        <li><strong>Apache HttpClient</strong> - HTTP client</li>
+                        <li><strong>Jsoup</strong> - HTML parser</li>
+                        <li><strong>Bouncy Castle</strong> - Cryptography</li>
+                        <li><strong>JUnit</strong> - Unit testing</li>
+                        <li><strong>Maven/Gradle</strong> - Build tools</li>
+                        <li><strong>Log4j</strong> - Logging framework</li>
+                        <li><strong>Jackson</strong> - JSON processing</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-link"></i> Useful Links</h3>
+                    <ul>
+                        <li><a href="https://docs.oracle.com/javase/" target="_blank">Java Documentation</a></li>
+                        <li><a href="https://spring.io/projects/spring-security" target="_blank">Spring Security</a></li>
+                        <li><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+                        <li><a href="https://www.owasp.org/index.php/Java_Security_Cheat_Sheet" target="_blank">Java Security Cheat Sheet</a></li>
+                        <li><a href="https://www.oracle.com/java/technologies/" target="_blank">Oracle Java</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../index.html">Programming</a></li>
+                        <li><a href="../../tools/index.html">Hacking Tools</a></li>
+                        <li><a href="../../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="../../articles/index.html">Articles</a></li>
+                        <li><a href="../../downloads/index.html">Downloads</a></li>
+                        <li><a href="../../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/terminal.js"></script>
+</body>
+</html> 

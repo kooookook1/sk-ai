@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Programming - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Learn JavaScript programming for web hacking and security - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="glitch" data-text="ZERO">ZERO</span>
+        </div>
+        <nav>
+            <ul class="main-nav">
+                <li><a href="../../../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../index.html" class="active"><i class="fas fa-code"></i> Programming</a></li>
+                <li><a href="../../tools/index.html"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                <li><a href="../../security/index.html"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                <li><a href="../../ai/index.html"><i class="fas fa-brain"></i> AI & ML</a></li>
+                <li><a href="../../tutorials/index.html"><i class="fas fa-book"></i> Tutorials</a></li>
+                <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </nav>
+        <div class="settings">
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="theme-switch" checked>
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="iq">العراقية</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="language-content">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="JAVASCRIPT PROGRAMMING">JAVASCRIPT PROGRAMMING</h1>
+                <p>Master JavaScript for web hacking, browser automation, and security testing.</p>
+                <div class="cta-buttons">
+                    <a href="#basics" class="btn primary-btn glow-effect">JS Basics <i class="fas fa-arrow-down"></i></a>
+                    <a href="#security" class="btn secondary-btn glow-effect">Security Scripts <i class="fas fa-arrow-down"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <section id="basics" class="js-basics">
+            <h2 class="section-title">JAVASCRIPT BASICS</h2>
+            
+            <div class="basics-grid">
+                <div class="basics-card">
+                    <h3><i class="fab fa-js"></i> Setup & Environment</h3>
+                    <div class="code-block">
+                        <pre><code>// Browser Console (F12)
+console.log("Hello, ZERO!");
+
+// Node.js Setup
+// Download from nodejs.org
+// Verify installation
+node --version
+npm --version
+
+// Create package.json
+npm init -y
+
+// Install dependencies
+npm install axios puppeteer cheerio
+
+// Run scripts
+node script.js</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-code"></i> Core Concepts</h3>
+                    <div class="code-block">
+                        <pre><code>// Variables and data types
+let name = "ZERO";
+const age = 25;
+var skills = ["JS", "Hacking", "Security"];
+
+// Functions
+const greet = (name) => `Hello, ${name}!`;
+
+// Classes
+class Hacker {
+    constructor(name, skills) {
+        this.name = name;
+        this.skills = skills;
+    }
+    
+    hack() {
+        return `${this.name} is hacking with ${this.skills}`;
+    }
+}
+
+// Async/Await
+async function fetchData(url) {
+    try {
+        const response = await fetch(url);
+        return await response.json();
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="basics-card">
+                    <h3><i class="fas fa-globe"></i> DOM Manipulation</h3>
+                    <div class="code-block">
+                        <pre><code>// Select elements
+const element = document.getElementById('target');
+const elements = document.querySelectorAll('.class');
+
+// Modify content
+element.innerHTML = 'Hacked!';
+element.style.color = 'red';
+
+// Event listeners
+element.addEventListener('click', (e) => {
+    console.log('Element clicked!');
+    e.preventDefault();
+});
+
+// Create elements
+const newDiv = document.createElement('div');
+newDiv.textContent = 'New element';
+document.body.appendChild(newDiv);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="security" class="security-scripts">
+            <h2 class="section-title">SECURITY SCRIPTS</h2>
+            
+            <div class="scripts-grid">
+                <div class="script-card">
+                    <h3><i class="fas fa-bug"></i> XSS Scanner</h3>
+                    <p>Detect Cross-Site Scripting vulnerabilities</p>
+                    <div class="code-block">
+                        <pre><code>// XSS Payload Generator
+const xssPayloads = [
+    '&lt;script&gt;alert("XSS")&lt;/script&gt;',
+    '&lt;img src=x onerror=alert("XSS")&gt;',
+    'javascript:alert("XSS")',
+    '&lt;svg onload=alert("XSS")&gt;&lt;/svg&gt;'
+];
+
+function scanForXSS(url) {
+    const payloads = xssPayloads.map(payload => 
+        encodeURIComponent(payload)
+    );
+    
+    payloads.forEach(payload => {
+        const testUrl = `${url}?param=${payload}`;
+        console.log(`Testing: ${testUrl}`);
+        
+        // Send request and check response
+        fetch(testUrl)
+            .then(response => response.text())
+            .then(html => {
+                if (html.includes(payload)) {
+                    console.log(`[VULNERABLE] XSS found with payload: ${payload}`);
+                }
+            });
+    });
+}
+
+// Usage
+scanForXSS('https://vulnerable-site.com/search');</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-database"></i> SQL Injection Tester</h3>
+                    <p>Test for SQL injection vulnerabilities</p>
+                    <div class="code-block">
+                        <pre><code>// SQL Injection Payloads
+const sqlPayloads = [
+    "' OR '1'='1",
+    "' UNION SELECT NULL--",
+    "'; DROP TABLE users--",
+    "' OR 1=1--",
+    "admin'--"
+];
+
+async function testSQLInjection(url, parameter) {
+    for (const payload of sqlPayloads) {
+        const testUrl = `${url}?${parameter}=${encodeURIComponent(payload)}`;
+        
+        try {
+            const response = await fetch(testUrl);
+            const text = await response.text();
+            
+            // Check for SQL error messages
+            const sqlErrors = [
+                'mysql_fetch_array',
+                'ORA-01756',
+                'SQL syntax',
+                'mysql_num_rows',
+                'PostgreSQL'
+            ];
+            
+            const hasError = sqlErrors.some(error => 
+                text.toLowerCase().includes(error.toLowerCase())
+            );
+            
+            if (hasError) {
+                console.log(`[VULNERABLE] SQL Injection found: ${payload}`);
+                return true;
+            }
+        } catch (error) {
+            console.log(`Error testing ${payload}: ${error.message}`);
+        }
+    }
+    return false;
+}
+
+// Usage
+testSQLInjection('https://target.com/login', 'username');</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-spider"></i> Web Crawler</h3>
+                    <p>Automated web crawling and reconnaissance</p>
+                    <div class="code-block">
+                        <pre><code>// Web Crawler with Puppeteer
+const puppeteer = require('puppeteer');
+
+async function crawlWebsite(url, maxPages = 10) {
+    const browser = await puppeteer.launch({ headless: true });
+    const page = await browser.newPage();
+    const visited = new Set();
+    const results = [];
+    
+    async function crawlPage(currentUrl) {
+        if (visited.has(currentUrl) || visited.size >= maxPages) {
+            return;
+        }
+        
+        visited.add(currentUrl);
+        console.log(`Crawling: ${currentUrl}`);
+        
+        try {
+            await page.goto(currentUrl, { waitUntil: 'networkidle2' });
+            
+            // Extract links
+            const links = await page.evaluate(() => {
+                return Array.from(document.querySelectorAll('a'))
+                    .map(a => a.href)
+                    .filter(href => href.startsWith('http'));
+            });
+            
+            // Extract forms
+            const forms = await page.evaluate(() => {
+                return Array.from(document.querySelectorAll('form'))
+                    .map(form => ({
+                        action: form.action,
+                        method: form.method,
+                        inputs: Array.from(form.querySelectorAll('input'))
+                            .map(input => ({
+                                name: input.name,
+                                type: input.type,
+                                value: input.value
+                            }))
+                    }));
+            });
+            
+            // Extract emails
+            const emails = await page.evaluate(() => {
+                const emailRegex = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g;
+                return document.body.innerText.match(emailRegex) || [];
+            });
+            
+            results.push({
+                url: currentUrl,
+                links: links,
+                forms: forms,
+                emails: emails
+            });
+            
+            // Recursively crawl found links
+            for (const link of links.slice(0, 5)) {
+                if (link.includes(new URL(url).hostname)) {
+                    await crawlPage(link);
+                }
+            }
+            
+        } catch (error) {
+            console.log(`Error crawling ${currentUrl}: ${error.message}`);
+        }
+    }
+    
+    await crawlPage(url);
+    await browser.close();
+    return results;
+}
+
+// Usage
+crawlWebsite('https://target.com', 5);</code></pre>
+                    </div>
+                </div>
+
+                <div class="script-card">
+                    <h3><i class="fas fa-key"></i> Password Generator</h3>
+                    <p>Generate strong passwords and test strength</p>
+                    <div class="code-block">
+                        <pre><code>// Password Generator
+function generatePassword(length = 16, options = {}) {
+    const {
+        uppercase = true,
+        lowercase = true,
+        numbers = true,
+        symbols = true
+    } = options;
+    
+    let chars = '';
+    if (uppercase) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if (lowercase) chars += 'abcdefghijklmnopqrstuvwxyz';
+    if (numbers) chars += '0123456789';
+    if (symbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    
+    let password = '';
+    for (let i = 0; i < length; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    
+    return password;
+}
+
+// Password Strength Checker
+function checkPasswordStrength(password) {
+    let score = 0;
+    const feedback = [];
+    
+    // Length check
+    if (password.length >= 8) score += 1;
+    else feedback.push('Password should be at least 8 characters');
+    
+    // Character variety checks
+    if (/[a-z]/.test(password)) score += 1;
+    else feedback.push('Add lowercase letters');
+    
+    if (/[A-Z]/.test(password)) score += 1;
+    else feedback.push('Add uppercase letters');
+    
+    if (/[0-9]/.test(password)) score += 1;
+    else feedback.push('Add numbers');
+    
+    if (/[^A-Za-z0-9]/.test(password)) score += 1;
+    else feedback.push('Add special characters');
+    
+    // Common password check
+    const commonPasswords = ['password', '123456', 'admin', 'qwerty'];
+    if (commonPasswords.includes(password.toLowerCase())) {
+        score = 0;
+        feedback.push('Avoid common passwords');
+    }
+    
+    const strength = score < 2 ? 'Weak' : score < 4 ? 'Medium' : 'Strong';
+    
+    return {
+        score: score,
+        strength: strength,
+        feedback: feedback
+    };
+}
+
+// Usage
+const password = generatePassword(20);
+console.log('Generated password:', password);
+console.log('Strength:', checkPasswordStrength(password));</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="advanced-topics">
+            <h2 class="section-title">ADVANCED TOPICS</h2>
+            
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <h3><i class="fas fa-lock"></i> Crypto API</h3>
+                    <div class="code-block">
+                        <pre><code>// Web Crypto API for encryption
+async function encryptData(data, password) {
+    const encoder = new TextEncoder();
+    const dataBuffer = encoder.encode(data);
+    
+    // Generate key from password
+    const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(password),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveBits', 'deriveKey']
+    );
+    
+    const key = await crypto.subtle.deriveKey(
+        {
+            name: 'PBKDF2',
+            salt: encoder.encode('salt'),
+            iterations: 100000,
+            hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        true,
+        ['encrypt']
+    );
+    
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encrypted = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: iv },
+        key,
+        dataBuffer
+    );
+    
+    return {
+        encrypted: Array.from(new Uint8Array(encrypted)),
+        iv: Array.from(iv)
+    };
+}
+
+async function decryptData(encryptedData, password) {
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    
+    const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(password),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveBits', 'deriveKey']
+    );
+    
+    const key = await crypto.subtle.deriveKey(
+        {
+            name: 'PBKDF2',
+            salt: encoder.encode('salt'),
+            iterations: 100000,
+            hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        true,
+        ['decrypt']
+    );
+    
+    const decrypted = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: new Uint8Array(encryptedData.iv) },
+        key,
+        new Uint8Array(encryptedData.encrypted)
+    );
+    
+    return decoder.decode(decrypted);
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <h3><i class="fas fa-robot"></i> Browser Automation</h3>
+                    <div class="code-block">
+                        <pre><code>// Automated form filling and testing
+async function automateFormTesting(url) {
+    const browser = await puppeteer.launch({ headless: false });
+    const page = await browser.newPage();
+    
+    await page.goto(url);
+    
+    // Fill forms with test data
+    await page.evaluate(() => {
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach((input, index) => {
+            switch(input.type) {
+                case 'text':
+                case 'email':
+                    input.value = `test${index}@example.com`;
+                    break;
+                case 'password':
+                    input.value = 'password123';
+                    break;
+                case 'number':
+                    input.value = '123';
+                    break;
+            }
+        });
+    });
+    
+    // Submit forms and capture responses
+    const forms = await page.$$('form');
+    for (const form of forms) {
+        try {
+            await form.submit();
+            await page.waitForNavigation();
+            
+            // Check for error messages or success
+            const errorMessages = await page.evaluate(() => {
+                return Array.from(document.querySelectorAll('.error, .alert'))
+                    .map(el => el.textContent);
+            });
+            
+            if (errorMessages.length > 0) {
+                console.log('Form errors:', errorMessages);
+            }
+            
+        } catch (error) {
+            console.log('Form submission error:', error.message);
+        }
+    }
+    
+    await browser.close();
+}
+
+// Usage
+automateFormTesting('https://target.com/contact');</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources">
+            <h2 class="section-title">LEARNING RESOURCES</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3><i class="fas fa-book"></i> Essential Libraries</h3>
+                    <ul>
+                        <li><strong>puppeteer</strong> - Browser automation</li>
+                        <li><strong>axios</strong> - HTTP client</li>
+                        <li><strong>cheerio</strong> - Server-side jQuery</li>
+                        <li><strong>crypto-js</strong> - Cryptographic functions</li>
+                        <li><strong>express</strong> - Web framework</li>
+                        <li><strong>socket.io</strong> - Real-time communication</li>
+                        <li><strong>lodash</strong> - Utility functions</li>
+                        <li><strong>moment</strong> - Date manipulation</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3><i class="fas fa-link"></i> Useful Links</h3>
+                    <ul>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">MDN JavaScript Guide</a></li>
+                        <li><a href="https://nodejs.org/docs/" target="_blank">Node.js Documentation</a></li>
+                        <li><a href="https://pptr.dev/" target="_blank">Puppeteer Documentation</a></li>
+                        <li><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+                        <li><a href="https://portswigger.net/web-security" target="_blank">Web Security Academy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+                <p>The ultimate resource for hackers and programmers</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="../../../index.html">Home</a></li>
+                        <li><a href="../index.html">Programming</a></li>
+                        <li><a href="../../tools/index.html">Hacking Tools</a></li>
+                        <li><a href="../../security/index.html">Cybersecurity</a></li>
+                        <li><a href="../../ai/index.html">AI & ML</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="../../tutorials/index.html">Tutorials</a></li>
+                        <li><a href="../../articles/index.html">Articles</a></li>
+                        <li><a href="../../downloads/index.html">Downloads</a></li>
+                        <li><a href="../../forum/index.html">Community Forum</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                        <li><a href="../../contact.html"><i class="fas fa-envelope"></i> Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/terminal.js"></script>
+</body>
+</html> 

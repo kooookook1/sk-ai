@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows Hacking Tools - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Windows Hacking Tools - ZERO">
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text" data-i18n="loading.initializing">Initializing System...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../../index.html" data-i18n="header.home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../../languages/index.html" data-i18n="header.programming"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../../tools/index.html" class="active" data-i18n="header.hackingTools"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../../security/index.html" data-i18n="header.cybersecurity"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../../ai/index.html" data-i18n="header.ai"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../../tutorials/index.html" data-i18n="header.tutorials"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../../contact.html" data-i18n="header.contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="WINDOWS HACKING TOOLS">WINDOWS HACKING TOOLS</h1>
+                <p>Powerful hacking and penetration testing tools optimized for Windows operating systems.</p>
+                <div class="cta-buttons">
+                    <a href="#tools" class="btn primary-btn glow-effect">Browse Tools <i class="fas fa-arrow-down"></i></a>
+                    <a href="../index.html" class="btn secondary-btn glow-effect">All Platforms <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="tools-section">
+            <h2 class="section-title">WINDOWS HACKING ARSENAL</h2>
+            <div class="tool-filters">
+                <button class="filter-btn active" data-filter="all">All Tools</button>
+                <button class="filter-btn" data-filter="reverse-engineering">Reverse Engineering</button>
+                <button class="filter-btn" data-filter="network">Network Analysis</button>
+                <button class="filter-btn" data-filter="password">Password Cracking</button>
+                <button class="filter-btn" data-filter="forensics">Digital Forensics</button>
+                <button class="filter-btn" data-filter="web">Web Hacking</button>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Network Analysis Tools -->
+                <div class="tool-card" data-category="network">
+                    <div class="tool-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Wireshark</h3>
+                    <p>The world's foremost and widely-used network protocol analyzer that lets you see what's happening on your network at a microscopic level.</p>
+                    <div class="tool-actions">
+                        <a href="wireshark.html" class="btn small-btn">Learn More</a>
+                        <a href="https://www.wireshark.org/download.html" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+                
+                <div class="tool-card" data-category="network">
+                    <div class="tool-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Nmap</h3>
+                    <p>Network discovery and security auditing utility. Useful for network inventory, managing service upgrade schedules, and monitoring host/service uptime.</p>
+                    <div class="tool-actions">
+                        <a href="nmap.html" class="btn small-btn">Learn More</a>
+                        <a href="https://nmap.org/download.html" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <!-- Reverse Engineering Tools -->
+                <div class="tool-card" data-category="reverse-engineering">
+                    <div class="tool-icon"><i class="fas fa-bug"></i></div>
+                    <h3>Ghidra</h3>
+                    <p>A powerful software reverse engineering framework developed by NSA. Features include disassembly, assembly, decompilation, and more.</p>
+                    <div class="tool-actions">
+                        <a href="ghidra.html" class="btn small-btn">Learn More</a>
+                        <a href="https://ghidra-sre.org/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="reverse-engineering">
+                    <div class="tool-icon"><i class="fas fa-file-code"></i></div>
+                    <h3>IDA Pro</h3>
+                    <p>Multi-processor disassembler and debugger. The standard tool for analyzing malicious code, performing vulnerability research, and more.</p>
+                    <div class="tool-actions">
+                        <a href="ida-pro.html" class="btn small-btn">Learn More</a>
+                        <a href="https://hex-rays.com/ida-pro/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <!-- Password Cracking Tools -->
+                <div class="tool-card" data-category="password">
+                    <div class="tool-icon"><i class="fas fa-key"></i></div>
+                    <h3>Hashcat</h3>
+                    <p>World's fastest and most advanced password recovery utility supporting over 300 hash types and optimized for high-performance GPU computing.</p>
+                    <div class="tool-actions">
+                        <a href="hashcat.html" class="btn small-btn">Learn More</a>
+                        <a href="https://hashcat.net/hashcat/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="password">
+                    <div class="tool-icon"><i class="fas fa-unlock"></i></div>
+                    <h3>Mimikatz</h3>
+                    <p>A post-exploitation tool that extracts plaintexts passwords, hash, PIN codes and kerberos tickets from memory.</p>
+                    <div class="tool-actions">
+                        <a href="mimikatz.html" class="btn small-btn">Learn More</a>
+                        <a href="https://github.com/gentilkiwi/mimikatz/releases" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <!-- Web Hacking Tools -->
+                <div class="tool-card" data-category="web">
+                    <div class="tool-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Burp Suite</h3>
+                    <p>An integrated platform for performing security testing of web applications. Includes various tools with numerous interfaces for greater control.</p>
+                    <div class="tool-actions">
+                        <a href="burp-suite.html" class="btn small-btn">Learn More</a>
+                        <a href="https://portswigger.net/burp/communitydownload" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="web">
+                    <div class="tool-icon"><i class="fas fa-database"></i></div>
+                    <h3>SQLMap</h3>
+                    <p>Automatic SQL injection and database takeover tool that performs detailed database fingerprinting, data extraction, and server access.</p>
+                    <div class="tool-actions">
+                        <a href="sqlmap.html" class="btn small-btn">Learn More</a>
+                        <a href="https://sqlmap.org/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <!-- Exploitation Framework -->
+                <div class="tool-card" data-category="network">
+                    <div class="tool-icon"><i class="fas fa-user-secret"></i></div>
+                    <h3>Metasploit Framework</h3>
+                    <p>Advanced open-source platform for developing, testing, and executing exploits against remote targets.</p>
+                    <div class="tool-actions">
+                        <a href="metasploit.html" class="btn small-btn">Learn More</a>
+                        <a href="https://www.metasploit.com/download" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <!-- Digital Forensics Tools -->
+                <div class="tool-card" data-category="forensics">
+                    <div class="tool-icon"><i class="fas fa-search"></i></div>
+                    <h3>Autopsy</h3>
+                    <p>Digital forensics platform and GUI for The Sleuth Kit. Analyze disks and smartphones to recover photos, documents, and browsing history.</p>
+                    <div class="tool-actions">
+                        <a href="autopsy.html" class="btn small-btn">Learn More</a>
+                        <a href="https://www.autopsy.com/download/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+
+                <div class="tool-card" data-category="forensics">
+                    <div class="tool-icon"><i class="fas fa-memory"></i></div>
+                    <h3>Volatility</h3>
+                    <p>Advanced memory forensics framework for extracting digital artifacts from volatile memory (RAM) samples.</p>
+                    <div class="tool-actions">
+                        <a href="volatility.html" class="btn small-btn">Learn More</a>
+                        <a href="https://www.volatilityfoundation.org/releases" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+                
+                <!-- Network Analysis -->
+                <div class="tool-card" data-category="network">
+                    <div class="tool-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Angry IP Scanner</h3>
+                    <p>Fast and friendly IP scanner that can scan thousands of IPs per minute and provide detailed reports on active hosts.</p>
+                    <div class="tool-actions">
+                        <a href="angryip.html" class="btn small-btn">Learn More</a>
+                        <a href="https://angryip.org/download/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+                
+                <!-- Password Cracking -->
+                <div class="tool-card" data-category="password">
+                    <div class="tool-icon"><i class="fas fa-unlock-alt"></i></div>
+                    <h3>Cain & Abel</h3>
+                    <p>Password recovery tool for Microsoft Windows that can recover various kinds of passwords using network packet sniffing, dictionary attacks, and more.</p>
+                    <div class="tool-actions">
+                        <a href="cain-abel.html" class="btn small-btn">Learn More</a>
+                        <a href="https://sectools.org/tool/cain/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+                
+                <!-- Reverse Engineering -->
+                <div class="tool-card" data-category="reverse-engineering">
+                    <div class="tool-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>x64dbg</h3>
+                    <p>Open-source binary debugger for Windows, focused on user experience and powerful features like dynamic analysis and memory inspection.</p>
+                    <div class="tool-actions">
+                        <a href="x64dbg.html" class="btn small-btn">Learn More</a>
+                        <a href="https://x64dbg.com/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+                
+                <!-- Web Hacking -->
+                <div class="tool-card" data-category="web">
+                    <div class="tool-icon"><i class="fas fa-spider"></i></div>
+                    <h3>OWASP ZAP</h3>
+                    <p>One of the world's most popular free security tools, actively maintained by a dedicated team of volunteers, and ideal for web application security testing.</p>
+                    <div class="tool-actions">
+                        <a href="owasp-zap.html" class="btn small-btn">Learn More</a>
+                        <a href="https://www.zaproxy.org/download/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+                
+                <!-- Digital Forensics -->
+                <div class="tool-card" data-category="forensics">
+                    <div class="tool-icon"><i class="fas fa-hdd"></i></div>
+                    <h3>FTK Imager</h3>
+                    <p>Data preview and imaging tool that lets you acquire forensic images of evidence and create a perfect copy without altering the original data.</p>
+                    <div class="tool-actions">
+                        <a href="ftk-imager.html" class="btn small-btn">Learn More</a>
+                        <a href="https://accessdata.com/product-download/" target="_blank" class="btn small-btn secondary-btn">Download</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+            <div class="disclaimer-content">
+                <h2><i class="fas fa-exclamation-triangle"></i> <span data-i18n="disclaimer.title">IMPORTANT DISCLAIMER</span></h2>
+                <p data-i18n="disclaimer.content">All tools and information provided on this website are for educational purposes only. The use of these tools for unauthorized access to computer systems is illegal and punishable by law. Always obtain proper authorization before testing security measures. We are not responsible for any misuse of the information provided.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p data-i18n="footer.resource">The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.navigation">Navigation</h3>
+                        <ul>
+                            <li><a href="../../../index.html" data-i18n="header.home">Home</a></li>
+                            <li><a href="../../languages/index.html" data-i18n="header.programming">Programming</a></li>
+                            <li><a href="../../tools/index.html" data-i18n="header.hackingTools">Hacking Tools</a></li>
+                            <li><a href="../../security/index.html" data-i18n="header.cybersecurity">Cybersecurity</a></li>
+                            <li><a href="../../ai/index.html" data-i18n="header.ai">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.resources">Resources</h3>
+                        <ul>
+                            <li><a href="../../tutorials/index.html" data-i18n="header.tutorials">Tutorials</a></li>
+                            <li><a href="../../articles/index.html">Articles</a></li>
+                            <li><a href="../../downloads/index.html">Downloads</a></li>
+                            <li><a href="../../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.contact">Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../../contact.html"><i class="fas fa-envelope"></i> <span data-i18n="header.contact">Contact Form</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/interactive.js"></script>
+    <script>
+        // Tool filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const toolCards = document.querySelectorAll('.tool-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Show/hide tools based on filter
+                    toolCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

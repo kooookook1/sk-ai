@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptography Tools - ZERO</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/emoji.css">
+    <link rel="stylesheet" href="../../../css/comments.css">
+    <link rel="stylesheet" href="../../../css/notifications.css">
+    <link rel="stylesheet" href="../../../css/interactive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .crypto-tools {
+            margin-top: 40px;
+        }
+        
+        .tool-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tool-button {
+            background-color: var(--background-color-lighter);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .tool-button:hover {
+            background-color: var(--background-color-light);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--shadow-color);
+        }
+        
+        .tool-button.active {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+        }
+        
+        .tool-container {
+            background-color: var(--background-color-lighter);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .tool-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tool-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .tool-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .tool-description {
+            color: var(--text-color-muted);
+            margin-bottom: 20px;
+        }
+        
+        .input-group, .output-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label, .output-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Share Tech Mono', monospace;
+            resize: vertical;
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--shadow-color);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .info-box {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-left: 3px solid var(--info-color);
+            padding: 10px 15px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--text-color-muted);
+        }
+        
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            transform: scale(1.1);
+            color: var(--accent-color);
+        }
+        
+        .options-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .terminal-style {
+            background-color: var(--terminal-bg);
+            color: var(--terminal-color);
+            padding: 10px;
+            font-family: 'Share Tech Mono', monospace;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .hash-result {
+            word-break: break-all;
+            margin: 0;
+            padding: 10px;
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+            display: none;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .tool-selector {
+                flex-direction: column;
+            }
+            
+            .tool-button {
+                width: 100%;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .options-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="glitch" data-text="ZERO">ZERO</div>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-text" data-i18n="loading.initializing">Initializing System...</div>
+                <div class="loading-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="ZERO">ZERO</span>
+            </div>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="../../../index.html" data-i18n="header.home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="../../languages/index.html" data-i18n="header.programming"><i class="fas fa-code"></i> Programming</a></li>
+                    <li><a href="../../tools/index.html" class="active" data-i18n="header.hackingTools"><i class="fas fa-tools"></i> Hacking Tools</a></li>
+                    <li><a href="../../security/index.html" data-i18n="header.cybersecurity"><i class="fas fa-shield-alt"></i> Cybersecurity</a></li>
+                    <li><a href="../../ai/index.html" data-i18n="header.ai"><i class="fas fa-brain"></i> AI & ML</a></li>
+                    <li><a href="../../tutorials/index.html" data-i18n="header.tutorials"><i class="fas fa-book"></i> Tutorials</a></li>
+                    <li><a href="../../contact.html" data-i18n="header.contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="settings">
+                <div class="theme-toggle">
+                    <i class="fas fa-sun"></i>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="language-selector">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="iq">العراقية</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="glitch-title" data-text="CRYPTOGRAPHY TOOLS">CRYPTOGRAPHY TOOLS</h1>
+                <p>Powerful encryption, decryption, and hash analysis tools that run right in your browser.</p>
+                <div class="cta-buttons">
+                    <a href="#crypto-tools" class="btn primary-btn glow-effect">Start Using Tools <i class="fas fa-arrow-down"></i></a>
+                    <a href="../index.html" class="btn secondary-btn glow-effect">Back to Tools <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="matrix-rain"></div>
+            </div>
+        </section>
+
+        <!-- Cryptography Tools Section -->
+        <section id="crypto-tools" class="crypto-tools">
+            <div class="container">
+                <h2 class="section-title">INTERACTIVE CRYPTOGRAPHIC TOOLS</h2>
+                
+                <div class="tool-selector">
+                    <button class="tool-button active" data-tool="base64">Base64 Encoder/Decoder</button>
+                    <button class="tool-button" data-tool="hash">Hash Generator</button>
+                    <button class="tool-button" data-tool="jwt">JWT Decoder</button>
+                    <button class="tool-button" data-tool="caesar">Caesar Cipher</button>
+                    <button class="tool-button" data-tool="vigenere">Vigenère Cipher</button>
+                    <button class="tool-button" data-tool="aes">AES Encryption/Decryption</button>
+                    <button class="tool-button" data-tool="rsa">RSA Encryption/Decryption</button>
+                </div>
+                
+                <!-- Base64 Tool -->
+                <div id="base64-tool" class="tool-container active">
+                    <div class="tool-header">
+                        <h3 class="tool-title">Base64 Encoder/Decoder</h3>
+                        <button class="copy-btn" data-target="base64-output" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <p class="tool-description">Encode text to Base64 or decode Base64 to text. Useful for encoding binary data in ASCII format.</p>
+                    
+                    <div class="input-group">
+                        <label for="base64-input">Input:</label>
+                        <textarea id="base64-input" placeholder="Enter text to encode or Base64 to decode"></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="base64-encode" class="btn primary-btn">Encode to Base64</button>
+                        <button id="base64-decode" class="btn secondary-btn">Decode from Base64</button>
+                        <button id="base64-clear" class="btn">Clear</button>
+                    </div>
+                    
+                    <div class="output-group">
+                        <label for="base64-output">Output:</label>
+                        <textarea id="base64-output" readonly></textarea>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><i class="fas fa-info-circle"></i> Base64 is an encoding scheme used to represent binary data in ASCII format, often used in email attachments and web data transfers.</p>
+                    </div>
+                </div>
+                
+                <!-- Hash Generator Tool -->
+                <div id="hash-tool" class="tool-container">
+                    <div class="tool-header">
+                        <h3 class="tool-title">Hash Generator</h3>
+                        <button class="copy-btn" data-target="hash-output" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <p class="tool-description">Generate hash values using different hashing algorithms (MD5, SHA-1, SHA-256, SHA-512).</p>
+                    
+                    <div class="options-group">
+                        <label>Select Hash Algorithm:</label>
+                        <div class="option-item">
+                            <input type="radio" id="md5" name="hash-algorithm" value="MD5" checked>
+                            <label for="md5">MD5</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" id="sha1" name="hash-algorithm" value="SHA-1">
+                            <label for="sha1">SHA-1</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" id="sha256" name="hash-algorithm" value="SHA-256">
+                            <label for="sha256">SHA-256</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" id="sha512" name="hash-algorithm" value="SHA-512">
+                            <label for="sha512">SHA-512</label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="hash-input">Text to hash:</label>
+                        <textarea id="hash-input" placeholder="Enter text to generate hash"></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="hash-generate" class="btn primary-btn">Generate Hash <i class="loading" id="hash-loading"></i></button>
+                        <button id="hash-clear" class="btn">Clear</button>
+                    </div>
+                    
+                    <div class="output-group">
+                        <label id="hash-output-label" for="hash-output">Hash Output (MD5):</label>
+                        <div class="terminal-style">
+                            <p id="hash-output" class="hash-result">Hash will appear here...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><i class="fas fa-info-circle"></i> Hashing is a one-way function - you can't retrieve the original input from a hash value. Each algorithm has different security properties and output lengths.</p>
+                    </div>
+                </div>
+                
+                <!-- JWT Decoder Tool -->
+                <div id="jwt-tool" class="tool-container">
+                    <div class="tool-header">
+                        <h3 class="tool-title">JWT Decoder</h3>
+                        <button class="copy-btn" data-target="jwt-output" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <p class="tool-description">Decode and analyze JSON Web Tokens (JWT) to inspect their headers, payload, and signature components.</p>
+                    
+                    <div class="input-group">
+                        <label for="jwt-input">JWT Token:</label>
+                        <textarea id="jwt-input" placeholder="Enter JWT token (format: xxxxx.yyyyy.zzzzz)"></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="jwt-decode" class="btn primary-btn">Decode JWT</button>
+                        <button id="jwt-clear" class="btn">Clear</button>
+                    </div>
+                    
+                    <div class="output-group">
+                        <label for="jwt-header">Header:</label>
+                        <div class="terminal-style">
+                            <pre id="jwt-header" class="hash-result">JWT header will appear here...</pre>
+                        </div>
+                    </div>
+                    
+                    <div class="output-group">
+                        <label for="jwt-payload">Payload:</label>
+                        <div class="terminal-style">
+                            <pre id="jwt-payload" class="hash-result">JWT payload will appear here...</pre>
+                        </div>
+                    </div>
+                    
+                    <div class="output-group">
+                        <label for="jwt-signature">Signature:</label>
+                        <div class="terminal-style">
+                            <pre id="jwt-signature" class="hash-result">JWT signature verification info will appear here...</pre>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><i class="fas fa-info-circle"></i> JSON Web Tokens are commonly used for authentication and secure information exchange. They contain a header, a payload with claims, and a signature.</p>
+                    </div>
+                </div>
+
+                <!-- Caesar Cipher Tool -->
+                <div id="caesar-tool" class="tool-container">
+                    <div class="tool-header">
+                        <h3 class="tool-title">Caesar Cipher</h3>
+                        <button class="copy-btn" data-target="caesar-output" title="Copy to clipboard"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <p class="tool-description">Encrypt or decrypt text using the classic Caesar cipher with customizable shift value.</p>
+                    
+                    <div class="input-group">
+                        <label for="caesar-input">Input Text:</label>
+                        <textarea id="caesar-input" placeholder="Enter text to encrypt or decrypt"></textarea>
+                    </div>
+                    
+                    <div class="options-group">
+                        <label>Shift Value:</label>
+                        <input type="number" id="caesar-shift" value="3" min="1" max="25" class="form-control">
+                        
+                        <div class="option-item">
+                            <input type="radio" id="caesar-encrypt" name="caesar-operation" value="encrypt" checked>
+                            <label for="caesar-encrypt">Encrypt</label>
+                        </div>
+                        <div class="option-item">
+                            <input type="radio" id="caesar-decrypt" name="caesar-operation" value="decrypt">
+                            <label for="caesar-decrypt">Decrypt</label>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="caesar-process" class="btn primary-btn">Process</button>
+                        <button id="caesar-clear" class="btn">Clear</button>
+                    </div>
+                    
+                    <div class="output-group">
+                        <label for="caesar-output">Output:</label>
+                        <textarea id="caesar-output" readonly></textarea>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><i class="fas fa-info-circle"></i> Caesar cipher is a substitution cipher where each letter is shifted a certain number of places down the alphabet. It's one of the simplest encryption techniques.</p>
+                    </div>
+                </div>
+                
+                <!-- More tools would be added here in the same format -->
+            </div>
+        </section>
+        
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+            <div class="disclaimer-content">
+                <h2><i class="fas fa-exclamation-triangle"></i> <span data-i18n="disclaimer.title">IMPORTANT DISCLAIMER</span></h2>
+                <p data-i18n="disclaimer.content">All tools and information provided on this website are for educational purposes only. The use of these tools for unauthorized access to computer systems is illegal and punishable by law. Always obtain proper authorization before testing security measures. We are not responsible for any misuse of the information provided.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glitch" data-text="ZERO">ZERO</span>
+                    <p data-i18n="footer.resource">The ultimate resource for hackers and programmers</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.navigation">Navigation</h3>
+                        <ul>
+                            <li><a href="../../../index.html" data-i18n="header.home">Home</a></li>
+                            <li><a href="../../languages/index.html" data-i18n="header.programming">Programming</a></li>
+                            <li><a href="../../tools/index.html" data-i18n="header.hackingTools">Hacking Tools</a></li>
+                            <li><a href="../../security/index.html" data-i18n="header.cybersecurity">Cybersecurity</a></li>
+                            <li><a href="../../ai/index.html" data-i18n="header.ai">AI & ML</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.resources">Resources</h3>
+                        <ul>
+                            <li><a href="../../tutorials/index.html" data-i18n="header.tutorials">Tutorials</a></li>
+                            <li><a href="../../articles/index.html">Articles</a></li>
+                            <li><a href="../../downloads/index.html">Downloads</a></li>
+                            <li><a href="../../forum/index.html">Community Forum</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3 data-i18n="footer.contact">Contact</h3>
+                        <ul>
+                            <li><a href="https://t.me/ZERO_Contact" target="_blank"><i class="fab fa-telegram"></i> Telegram</a></li>
+                            <li><a href="../../contact.html"><i class="fas fa-envelope"></i> <span data-i18n="header.contact">Contact Form</span></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2025 ZERO. All Rights Reserved. The content on this website is for educational purposes only.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/emoji.js"></script>
+    <script src="../../../js/comments.js"></script>
+    <script src="../../../js/interactive.js"></script>
+    
+    <!-- Cryptography Tools Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tool selection functionality
+            const toolButtons = document.querySelectorAll('.tool-button');
+            const toolContainers = document.querySelectorAll('.tool-container');
+            
+            toolButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const toolId = this.getAttribute('data-tool');
+                    
+                    // Remove active class from all buttons and containers
+                    toolButtons.forEach(btn => btn.classList.remove('active'));
+                    toolContainers.forEach(container => container.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding container
+                    this.classList.add('active');
+                    document.getElementById(toolId + '-tool').classList.add('active');
+                });
+            });
+            
+            // Base64 Tool Functionality
+            const base64Input = document.getElementById('base64-input');
+            const base64Output = document.getElementById('base64-output');
+            const base64EncodeBtn = document.getElementById('base64-encode');
+            const base64DecodeBtn = document.getElementById('base64-decode');
+            const base64ClearBtn = document.getElementById('base64-clear');
+            
+            base64EncodeBtn.addEventListener('click', function() {
+                try {
+                    const input = base64Input.value;
+                    const encoded = btoa(encodeURIComponent(input).replace(/%([0-9A-F]{2})/g, (match, p1) => {
+                        return String.fromCharCode(parseInt(p1, 16));
+                    }));
+                    base64Output.value = encoded;
+                } catch (e) {
+                    base64Output.value = "Error: " + e.message;
+                }
+            });
+            
+            base64DecodeBtn.addEventListener('click', function() {
+                try {
+                    const input = base64Input.value;
+                    const decoded = decodeURIComponent(Array.prototype.map.call(atob(input), c => {
+                        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                    }).join(''));
+                    base64Output.value = decoded;
+                } catch (e) {
+                    base64Output.value = "Error: Invalid Base64 input or " + e.message;
+                }
+            });
+            
+            base64ClearBtn.addEventListener('click', function() {
+                base64Input.value = '';
+                base64Output.value = '';
+            });
+            
+            // Hash Tool Functionality
+            const hashInput = document.getElementById('hash-input');
+            const hashOutput = document.getElementById('hash-output');
+            const hashGenerateBtn = document.getElementById('hash-generate');
+            const hashClearBtn = document.getElementById('hash-clear');
+            const hashLoading = document.getElementById('hash-loading');
+            const hashOutputLabel = document.getElementById('hash-output-label');
+            
+            async function generateHash(algorithm, text) {
+                const encoder = new TextEncoder();
+                const data = encoder.encode(text);
+                let hashBuffer;
+                
+                switch(algorithm) {
+                    case 'MD5':
+                        // Note: Web Crypto API doesn't support MD5 natively
+                        // This is a simplified version for educational purposes
+                        hashOutput.textContent = "MD5 is not supported in Web Crypto API for security reasons.";
+                        return;
+                    case 'SHA-1':
+                        hashBuffer = await crypto.subtle.digest('SHA-1', data);
+                        break;
+                    case 'SHA-256':
+                        hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                        break;
+                    case 'SHA-512':
+                        hashBuffer = await crypto.subtle.digest('SHA-512', data);
+                        break;
+                    default:
+                        hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                }
+                
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                return hashHex;
+            }
+            
+            hashGenerateBtn.addEventListener('click', async function() {
+                try {
+                    const text = hashInput.value;
+                    if (!text) {
+                        hashOutput.textContent = "Please enter text to hash";
+                        return;
+                    }
+                    
+                    const algorithm = document.querySelector('input[name="hash-algorithm"]:checked').value;
+                    hashLoading.style.display = 'inline-block';
+                    hashOutput.textContent = "Generating...";
+                    
+                    // For educational purposes - artificial delay to show loading
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                    
+                    const hash = await generateHash(algorithm, text);
+                    hashOutput.textContent = hash || "Error generating hash";
+                    hashOutputLabel.textContent = `Hash Output (${algorithm}):`;
+                } catch (e) {
+                    hashOutput.textContent = "Error: " + e.message;
+                } finally {
+                    hashLoading.style.display = 'none';
+                }
+            });
+            
+            hashClearBtn.addEventListener('click', function() {
+                hashInput.value = '';
+                hashOutput.textContent = 'Hash will appear here...';
+            });
+            
+            // JWT Decoder Functionality
+            const jwtInput = document.getElementById('jwt-input');
+            const jwtHeader = document.getElementById('jwt-header');
+            const jwtPayload = document.getElementById('jwt-payload');
+            const jwtSignature = document.getElementById('jwt-signature');
+            const jwtDecodeBtn = document.getElementById('jwt-decode');
+            const jwtClearBtn = document.getElementById('jwt-clear');
+            
+            function parseJwt(token) {
+                try {
+                    const parts = token.split('.');
+                    if (parts.length !== 3) {
+                        throw new Error("Invalid JWT format. Expected format: xxxxx.yyyyy.zzzzz");
+                    }
+                    
+                    // Decode header and payload
+                    const header = JSON.parse(atob(parts[0]));
+                    const payload = JSON.parse(atob(parts[1]));
+                    
+                    return {
+                        header,
+                        payload,
+                        signature: parts[2]
+                    };
+                } catch (e) {
+                    throw new Error("Invalid JWT: " + e.message);
+                }
+            }
+            
+            jwtDecodeBtn.addEventListener('click', function() {
+                try {
+                    const token = jwtInput.value.trim();
+                    if (!token) {
+                        throw new Error("Please enter a JWT token");
+                    }
+                    
+                    const decoded = parseJwt(token);
+                    
+                    jwtHeader.textContent = JSON.stringify(decoded.header, null, 2);
+                    jwtPayload.textContent = JSON.stringify(decoded.payload, null, 2);
+                    
+                    // Check token expiration
+                    let signatureInfo = "Signature: " + decoded.signature.substring(0, 10) + "...";
+                    
+                    if (decoded.payload.exp) {
+                        const expDate = new Date(decoded.payload.exp * 1000);
+                        const now = new Date();
+                        if (expDate < now) {
+                            signatureInfo += "\n\nToken expired on: " + expDate.toLocaleString();
+                        } else {
+                            signatureInfo += "\n\nToken expires on: " + expDate.toLocaleString();
+                        }
+                    }
+                    
+                    jwtSignature.textContent = signatureInfo;
+                } catch (e) {
+                    jwtHeader.textContent = "Error: " + e.message;
+                    jwtPayload.textContent = "Error: Unable to decode payload";
+                    jwtSignature.textContent = "Error: Unable to analyze signature";
+                }
+            });
+            
+            jwtClearBtn.addEventListener('click', function() {
+                jwtInput.value = '';
+                jwtHeader.textContent = 'JWT header will appear here...';
+                jwtPayload.textContent = 'JWT payload will appear here...';
+                jwtSignature.textContent = 'JWT signature verification info will appear here...';
+            });
+            
+            // Caesar Cipher Functionality
+            const caesarInput = document.getElementById('caesar-input');
+            const caesarOutput = document.getElementById('caesar-output');
+            const caesarShift = document.getElementById('caesar-shift');
+            const caesarProcessBtn = document.getElementById('caesar-process');
+            const caesarClearBtn = document.getElementById('caesar-clear');
+            
+            function caesarCipher(text, shift, encrypt = true) {
+                // If decrypting, reverse the shift
+                if (!encrypt) shift = (26 - shift) % 26;
+                
+                return text.replace(/[a-zA-Z]/g, function(char) {
+                    // Get ASCII code of the character
+                    const code = char.charCodeAt(0);
+                    
+                    // Handle uppercase and lowercase letters separately
+                    let base = (code >= 65 && code <= 90) ? 65 : 97;
+                    
+                    // Apply Caesar shift (modulo 26 to stay within alphabet)
+                    return String.fromCharCode(((code - base + shift) % 26) + base);
+                });
+            }
+            
+            caesarProcessBtn.addEventListener('click', function() {
+                try {
+                    const text = caesarInput.value;
+                    const shift = parseInt(caesarShift.value) % 26;
+                    const operation = document.querySelector('input[name="caesar-operation"]:checked').value;
+                    
+                    if (!text) {
+                        caesarOutput.value = "Please enter text to process";
+                        return;
+                    }
+                    
+                    const result = caesarCipher(text, shift, operation === 'encrypt');
+                    caesarOutput.value = result;
+                } catch (e) {
+                    caesarOutput.value = "Error: " + e.message;
+                }
+            });
+            
+            caesarClearBtn.addEventListener('click', function() {
+                caesarInput.value = '';
+                caesarOutput.value = '';
+            });
+            
+            // Copy Button Functionality
+            document.querySelectorAll('.copy-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    
+                    // Check if it's a textarea, pre element, or other
+                    let text;
+                    if (targetElement.tagName === 'TEXTAREA') {
+                        text = targetElement.value;
+                    } else if (targetElement.tagName === 'PRE') {
+                        text = targetElement.textContent;
+                    } else {
+                        text = targetElement.textContent;
+                    }
+                    
+                    // Create a temporary textarea element to copy from
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.setAttribute('readonly', '');
+                    textarea.style.position = 'absolute';
+                    textarea.style.left = '-9999px';
+                    document.body.appendChild(textarea);
+                    
+                    // Select and copy the text
+                    textarea.select();
+                    document.execCommand('copy');
+                    
+                    // Remove the temporary element
+                    document.body.removeChild(textarea);
+                    
+                    // Show a success message
+                    const icon = this.querySelector('i');
+                    const originalClass = icon.className;
+                    icon.className = 'fas fa-check';
+                    setTimeout(() => {
+                        icon.className = originalClass;
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
